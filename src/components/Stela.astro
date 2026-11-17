@@ -1,0 +1,60 @@
+---
+// One record in the Hall of Records: a stone slab with a screenshot (or a drawing) set into it.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Diagram from "./Diagram.astro";
+
+interface Props {
+  href: string;
+  kind: string;
+  title: string;
+  text: string;
+  image?: { src: ImageMetadata; alt: string };
+  diagram?: "agents" | "analytics";
+  filters?: string[];
+  /** wide screenshots are shown whole, set into the slab, instead of cropped */
+  wide?: boolean;
+}
+const { href, kind, title, text, image, diagram, filters = [], wide = false } = Astro.props;
+---
+<li class="stela" data-filters={filters.join(" ")}>
+  <a href={href} class="stela__link">
+    <div class="stela__slab">
+      <div class:list={["stela__shot", { "stela__shot--wide": wide }]}>
+        {image ? (
+          <Image src={image.src} alt={image.alt} widths={[280, 420, 560]} sizes="(max-width: 560px) 86vw, (max-width: 1000px) 44vw, 280px" />
+        ) : diagram ? (
+          <Diagram kind={diagram} compact />
+        ) : null}
+      </div>
+    </div>
+    <span class="ann stela__kind">{kind}</span>
+    <h3>{title}</h3>
+    <p>{text}</p>
+  </a>
+</li>
+
+<style>
+  .stela__link { display: block; text-decoration: none; color: inherit; }
+  .stela__slab {
+    position: relative; aspect-ratio: 300 / 470; padding: 54px 18px 18px; overflow: hidden;
+    border-radius: 999px 999px 6px 6px / 160px 160px 6px 6px;
+    background: linear-gradient(180deg, #16302d, #0d2220);
+    border: 1px solid rgba(158, 216, 198, 0.16);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
+    transition: filter 0.35s ease, box-shadow 0.35s ease;
+  }
+  .stela__slab::before { content: ""; position: absolute; left: 50%; top: 20px; transform: translateX(-50%); width: 44px; height: 16px; border: 1px solid rgba(158, 216, 198, 0.3); border-radius: 999px; }
+  .stela__shot { height: 100%; border-radius: 4px; overflow: hidden; background: #0b1514; box-shadow: 0 0 0 1px rgba(158, 216, 198, 0.15); display: grid; place-items: center; }
+  .stela__shot :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .stela__shot--wide { padding: 10px; background: radial-gradient(circle at 50% 45%, rgba(158,216,198,.08), transparent 70%), #0b1514; }
+  .stela__shot--wide :global(img) { height: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 10px 30px -10px rgba(0,0,0,.8); }
+  .stela__kind { display: block; margin-top: 18px; font-size: 10px; }
+  .stela h3 { font-size: 22px; margin: 8px 0 4px; color: var(--zz-papyrus); }
+  .stela p { margin: 0; color: var(--zz-lichen); font-size: 14.5px; line-height: 1.45; }
+  .stela.torch .stela__slab { box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.3), 0 0 80px -10px rgba(158, 216, 198, 0.3); }
+  :global(.lit) > .stela:not(.torch) .stela__slab { filter: brightness(0.45) saturate(0.6); }
+  :global(.lit) > .stela:not(.torch) h3, :global(.lit) > .stela:not(.torch) p { opacity: 0.5; }
+  .stela[hidden] { display: none; }
+  @media (max-width: 560px) { .stela__slab { aspect-ratio: 300 / 420; } }
+</style>

@@ -1,0 +1,55 @@
+---
+// Drawings for case studies that have no screenshot to show.
+//   agents:    three scheduled agents handing work along, writing to ledgers
+//   analytics: raw business files to a health score and a report
+interface Props {
+  kind: "agents" | "analytics";
+  compact?: boolean;
+}
+const { kind, compact = false } = Astro.props;
+const agents = [
+  { t: "Discovery", d: "Tue–Thu · proposes hypotheses" },
+  { t: "Engineering", d: "turns them into checked tests" },
+  { t: "Review", d: "Sun · reads results, updates lessons" },
+];
+const steps = ["Raw files", "Clean and map", "Metrics", "Leaks and fraud signals", "Health score", "Client report"];
+---
+{kind === "agents" ? (
+  <svg class={compact ? "dg dg--compact" : "dg"} viewBox="0 0 320 420" role="img" aria-label="Three agents in sequence: discovery, engineering and review, each writing to shared ledgers, with a person approving at the end">
+    <defs><marker id="dg-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9ED8C6" /></marker></defs>
+    {agents.map((a, i) => (
+      <g transform={`translate(30 ${30 + i * 112})`}>
+        <rect width="260" height="74" rx="14" fill="rgba(22,64,60,.65)" stroke="rgba(158,216,198,.45)" />
+        <circle cx="34" cy="37" r="16" fill="none" stroke="#B8F0DE" />
+        <text x="34" y="42" text-anchor="middle" class="dg__n">{i + 1}</text>
+        <text x="62" y="33" class="dg__t">{a.t}</text>
+        <text x="62" y="53" class="dg__d">{a.d}</text>
+      </g>
+    ))}
+    <path d="M160 104 V138 M160 216 V250" stroke="#9ED8C6" marker-end="url(#dg-a)" />
+    <path d="M160 328 V362" stroke="#9ED8C6" marker-end="url(#dg-a)" />
+    <rect x="30" y="364" width="260" height="40" rx="20" fill="none" stroke="rgba(158,216,198,.35)" stroke-dasharray="3 4" />
+    <text x="160" y="389" text-anchor="middle" class="dg__d">Ledgers · lessons · a to-do page for the human</text>
+  </svg>
+) : (
+  <svg class={compact ? "dg dg--compact" : "dg"} viewBox="0 0 320 420" role="img" aria-label="Analytics steps from raw files to cleaning, metrics, leaks and fraud signals, a health score and a client report">
+    <defs><marker id="dg-b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9ED8C6" /></marker></defs>
+    {steps.map((s, i) => (
+      <g transform={`translate(${60 - i * 6} ${24 + i * 64})`}>
+        <rect width={200 + i * 12} height="44" rx="8" fill={i === steps.length - 1 ? "rgba(184,240,222,.16)" : "rgba(22,64,60,.6)"} stroke="rgba(158,216,198,.45)" />
+        <text x={(200 + i * 12) / 2} y="28" text-anchor="middle" class="dg__t">{s}</text>
+      </g>
+    ))}
+    {steps.slice(0, -1).map((_, i) => (
+      <path d={`M160 ${68 + i * 64} V${86 + i * 64}`} stroke="#9ED8C6" marker-end="url(#dg-b)" />
+    ))}
+  </svg>
+)}
+
+<style>
+  .dg { width: 100%; height: auto; max-width: 420px; display: block; margin: 0 auto; }
+  .dg--compact { max-width: none; height: 100%; }
+  .dg__t { font: 600 15px var(--zz-font-body); fill: var(--zz-papyrus); }
+  .dg__d { font: 400 11.5px var(--zz-font-body); fill: var(--zz-lichen); }
+  .dg__n { font: 700 14px var(--zz-font-heading); fill: var(--zz-glow); }
+</style>

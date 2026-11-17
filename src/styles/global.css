@@ -135,3 +135,18 @@ img, svg { display: block; max-width: 100%; }
   font-family: "ZZ Glyphs", serif; font-size: 0.5em; line-height: 1; white-space: nowrap;
   color: var(--zz-verdigris); opacity: 0.8;
 }
+
+/* Portcullis: between pages, the new page drops into place like a stone door.
+   Uses the browser's own cross-document view transitions (no JavaScript); browsers
+   without support simply change page. Off for reduced motion. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 280ms ease-in both portcullis-out; }
+::view-transition-new(root) { animation: 520ms cubic-bezier(0.22, 0.9, 0.2, 1) both portcullis-in; }
+@keyframes portcullis-out { to { opacity: 0.35; filter: brightness(0.5); } }
+@keyframes portcullis-in {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
