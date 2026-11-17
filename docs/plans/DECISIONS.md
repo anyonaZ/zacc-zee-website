@@ -2,6 +2,17 @@
 
 The record of what Zacc approved, changed or turned down. Newest first. The plan PDFs in this folder are the detail; this file says which parts of them stand.
 
+## 17 November 2026, later: Zacc's answers
+
+- **Domain name:** within budget; Zacc will buy one. Until then the site runs on its free Cloudflare Pages address.
+- **No new running costs for now**, because the site does not earn yet. The paid features (Ask ZaccZee, the Guardian, M-Pesa deposits on proposals) may still be **built, but switched off** behind a setting, so they can be turned on later without new work. Switched off, they cost nothing.
+- **First three articles:** (1) putting AI agents to work, (2) taking M-Pesa payments safely, (3) finding profit leaks in shop data.
+- **CRM case study:** Switchlink has not paid for the system, so it is shown **without Switchlink's name or logo**. A matching ZaccZee logo replaces theirs in the screenshots.
+- **The shared door:** it takes **3 seekers**. The Big Void opens for everyone once three seekers have reached the Queen's Chamber.
+- **POS receipt photo:** not available for now. The POS case study uses the till screenshot only.
+- **HYPOLAB tablet screenshots:** received (Week, Leads, Cards, Drafts, Journal, Data), saved in `docs/screenshots/from-zacc`.
+- **HANDOFF.md:** kept at the repository root and updated after every change.
+
 ## 17 November 2026: plan v2 and the feature addendum
 
 ### Plan v2: approved
@@ -49,13 +60,13 @@ Rule from Zacc: **any feature that costs money is out for now.** Everything must
 Alpha Harness Lean (dashboard, data explorer, research labs, tools, tasks) and the i12farm map view (Kenya and Nairobi). Saved in [`docs/screenshots/from-zacc`](../screenshots/from-zacc). Still wanted: HypoLab on the tablet, and a photo of a printed POS receipt.
 
 ### Still open
-- **Domain name.** It costs money, so until one is bought the site runs on its free Cloudflare Pages address. Lead emails to Zacc work without a domain; the automatic reply to clients waits for one.
+- ~~Domain name~~ answered above.
 - **City shown on the site** (`contact.yml` has no `address`).
-- **Switchlink's permission** to show the CRM with their name and logo.
+- ~~Switchlink's permission~~ answered above: shown without their name or logo.
 - **What may be said publicly about WorldQuant BRAIN work.** Until decided, describe the tools only: no alphas, data or results.
 - **Price bands** (KES) for the project estimator.
-- **The collective-door number**: how many seekers must reach the Queen's Chamber before the Big Void opens.
-- **First three articles.** Suggested: putting AI agents to work, taking M-Pesa payments safely, finding profit leaks in shop data.
+- ~~The collective-door number~~ answered above: 3.
+- ~~First three articles~~ answered above.
 
 ## Earlier
 - **17 November 2026:** [plan v1](2026-11-17_plan-v1.pdf) written. Superseded by v2 wherever they differ.
