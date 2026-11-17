@@ -64,7 +64,8 @@ Alpha Harness Lean (dashboard, data explorer, research labs, tools, tasks) and t
 - **City shown on the site** (`contact.yml` has no `address`).
 - ~~Switchlink's permission~~ answered above: shown without their name or logo.
 - **What may be said publicly about WorldQuant BRAIN work.** Until decided, describe the tools only: no alphas, data or results.
-- **Price bands** (KES) for the project estimator.
+- **Price bands** (KES) for the project estimator. Until they are set, the estimator shows timelines only.
+- **Proposed in phase 3, to confirm:** the budget choices in the project form, the typical lengths on the Services page, keeping briefs for 12 months (privacy notice), and an optional booking link. Details in HANDOFF.md, section 7.
 - ~~The collective-door number~~ answered above: 3.
 - ~~First three articles~~ answered above.
 

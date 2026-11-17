@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local testing with `npm run dev:functions`. Never commit .dev.vars.
+# Turnstile test secret: always passes. Use the real one only in Cloudflare.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# Leave RESEND_API_KEY empty locally: leads are still saved in the local database.
+RESEND_API_KEY=
+LEAD_TO_EMAIL=
+IP_SALT=any-long-random-text

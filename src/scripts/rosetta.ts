@@ -1,17 +1,16 @@
 // Rosetta reveal: headings marked [data-rosetta] appear first as hieroglyphs and
 // translate into English letter by letter, once per visit.
 // The English text stays in the page for screen readers and search engines;
-// the effect is skipped for reduced motion and data saving.
+// the effect is skipped for reduced motion, data saving and Quiet mode.
+import { calm } from "./prefs";
 
 const SIGNS = [..."𓊃𓄿𓂧𓍯𓎡𓎼𓈖𓇌𓂋𓐍𓏛𓏏𓅱𓆓𓋴"];
 const KEY = "zz-rosetta-seen";
 
 function skip(): boolean {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   let seen = false;
   try { seen = sessionStorage.getItem(KEY) === "1"; } catch { /* storage may be blocked */ }
-  return reduce || Boolean(conn?.saveData) || seen;
+  return calm() || seen;
 }
 
 function translate(el: HTMLElement): void {

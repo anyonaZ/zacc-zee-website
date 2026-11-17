@@ -1,0 +1,179 @@
+---
+import Base from "../../layouts/Base.astro";
+import { questions } from "../../config/readiness";
+
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
+---
+<Base title="AI readiness check" description="Ten questions about how your company works. See your AI readiness score and the three tasks most worth automating first, right away and for free.">
+  <section class="rd">
+    <div class="wrap rd__wrap">
+      <header class="rd__head">
+        <p class="ann">AI readiness check</p>
+        <h1>Where could AI save your company time?</h1>
+        <p class="rd__lead">Ten questions about how your company works, about three minutes. You see your score and the three tasks most worth automating straight away. Your answers stay in your browser unless you choose to send them.</p>
+      </header>
+
+      <noscript><p class="rd__noscript">The check needs JavaScript to work out your result. You can <a href="/start?type=ai">tell us about your company</a> instead.</p></noscript>
+
+      <form class="rd__quiz" data-quiz>
+        <ol>
+          {questions.map((q, qi) => (
+            <li>
+              <fieldset>
+                <legend><span class="rd__n">{String(qi + 1).padStart(2, "0")}</span>{q.text}</legend>
+                <div class="rd__opts">
+                  {q.options.map((o, oi) => (
+                    <label class="rd__opt"><input type="radio" name={q.id} value={oi} required={oi === 0} /><span>{o.label}</span></label>
+                  ))}
+                </div>
+              </fieldset>
+            </li>
+          ))}
+        </ol>
+        <div class="rd__go">
+          <p class="ann" data-count aria-live="polite">0 of {questions.length} answered</p>
+          <button type="submit" class="cart cart--glow">See my result</button>
+        </div>
+      </form>
+
+      <section class="rd__result" data-result hidden tabindex="-1" aria-labelledby="rd-result-title">
+        <div class="rd__print-head" aria-hidden="true">ZACCZEE · TECH — AI readiness result</div>
+        <h2 id="rd-result-title" class="sr-only">Your result</h2>
+        <div class="rd__score">
+          <svg viewBox="0 0 200 150" class="rd__pyr" aria-hidden="true">
+            <defs>
+              <clipPath id="rd-tri"><path d="M100 8 L192 142 L8 142 Z" /></clipPath>
+              <linearGradient id="rd-fill" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1A6B5F" /><stop offset="1" stop-color="#9ED8C6" /></linearGradient>
+            </defs>
+            <path d="M100 8 L192 142 L8 142 Z" fill="rgba(158,216,198,.06)" stroke="rgba(158,216,198,.45)" />
+            <g clip-path="url(#rd-tri)"><rect x="0" width="200" height="150" y="150" fill="url(#rd-fill)" data-fill /></g>
+            {[1, 2, 3, 4].map((i) => <line x1="0" x2="200" y1={142 - i * 26.8} y2={142 - i * 26.8} stroke="rgba(7,19,18,.5)" clip-path="url(#rd-tri)" />)}
+          </svg>
+          <div>
+            <p class="ann">Your readiness</p>
+            <p class="rd__num"><span data-score>0</span><small>/100</small></p>
+            <p class="rd__level" data-level></p>
+            <p class="rd__leveltext" data-level-text></p>
+          </div>
+        </div>
+
+        <h3 class="rd__toph">The three tasks most worth automating first</h3>
+        <ol class="rd__top" data-top></ol>
+        <p class="rd__note" data-note hidden></p>
+        <p class="rd__caveat">A guide from your answers, not a promise. A readiness session checks these against how your company really works and puts a value on each.</p>
+
+        <div class="rd__actions">
+          <button type="button" class="cart cart--line cart--small" data-print>Save as PDF or print</button>
+          <a class="cart cart--line cart--small" href="/start?from=readiness" data-discuss>Discuss it with us</a>
+          <button type="button" class="cart cart--line cart--small" data-again>Change my answers</button>
+        </div>
+
+        <form class="rd__send" data-send-form>
+          <h3>Send me this result, and book a readiness session</h3>
+          <p>We will reply within one working day to arrange a short session.</p>
+          <input type="hidden" name="kind" value="readiness" />
+          <input type="hidden" name="page" value="/ai/readiness" />
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="rd__fields">
+            <label><span>Your name</span><input type="text" name="name" required maxlength="120" autocomplete="name" /></label>
+            <label><span>Email</span><input type="email" name="email" required maxlength="200" autocomplete="email" /></label>
+            <label><span>Company <small>(optional)</small></span><input type="text" name="company" maxlength="200" autocomplete="organization" /></label>
+          </div>
+          <label class="rd__consent">
+            <input type="checkbox" name="consent" value="yes" required />
+            <span>ZaccZee Tech may use these details and my answers to reply about a readiness session. They are stored with providers outside Kenya, as the <a href="/privacy">privacy notice</a> explains.</span>
+          </label>
+          {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-theme="dark" data-appearance="interaction-only" data-action="readiness"></div>}
+          <button type="submit" class="cart cart--gold">Send my result</button>
+          <p class="rd__msg" role="status" data-send-msg hidden></p>
+        </form>
+      </section>
+    </div>
+  </section>
+</Base>
+
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  import { startReadiness } from "../../scripts/readiness";
+  startReadiness();
+</script>
+
+<style>
+  .rd { padding: 150px 0 110px; background: radial-gradient(900px 600px at 20% 0%, rgba(22, 64, 60, 0.45), transparent 70%), var(--zz-abyss); }
+  .rd__wrap { max-width: 900px; }
+  .rd h1 { font-size: clamp(36px, 5vw, 58px); color: var(--zz-verdigris); margin: 16px 0 16px; }
+  .rd__lead { color: var(--zz-lichen); font-size: 18px; }
+  .rd__noscript { padding: 18px 20px; border-radius: 14px; border: 1px solid var(--zz-line); }
+  .rd__noscript a { color: var(--zz-glow); }
+  .rd__quiz ol { list-style: none; margin: 40px 0 0; padding: 0; }
+  .rd__quiz li { padding: 26px 0; border-top: 1px solid var(--zz-line-faint); }
+  .rd__quiz fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .rd__quiz legend { display: flex; gap: 14px; align-items: baseline; font: 600 19px/1.35 var(--zz-font-heading); color: var(--zz-papyrus); margin-bottom: 14px; padding: 0; }
+  .rd__n { flex: none; color: var(--zz-glow); font-size: 14px; letter-spacing: 0.1em; }
+  .rd__opts { display: flex; flex-wrap: wrap; gap: 10px; padding-left: 36px; }
+  .rd__opt { position: relative; cursor: pointer; }
+  .rd__opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .rd__opt span { display: block; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--zz-edge); color: var(--zz-papyrus); font-size: 15px; transition: border-color 0.2s ease, background-color 0.2s ease; }
+  .rd__opt:hover span { border-color: rgba(184, 240, 222, 0.6); }
+  .rd__opt input:checked + span { background: rgba(158, 216, 198, 0.16); border-color: var(--zz-glow); color: var(--zz-glow); }
+  .rd__opt input:focus-visible + span { outline: 2px solid var(--zz-glow); outline-offset: 2px; }
+  .rd__go { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 26px; border-top: 1px solid var(--zz-line-faint); }
+  .rd__result { margin-top: 20px; padding: clamp(24px, 4vw, 44px); border-radius: 24px; background: var(--zz-glass); border: 1px solid rgba(158, 216, 198, 0.16); }
+  .rd__result:focus { outline: none; }
+  .rd__print-head { display: none; }
+  .rd__score { display: grid; grid-template-columns: 220px 1fr; gap: 34px; align-items: center; }
+  .rd__pyr { width: 100%; height: auto; }
+  .rd__pyr [data-fill] { transition: y 1.2s cubic-bezier(0.22, 0.9, 0.2, 1); }
+  .rd__num { font: 700 64px/1 var(--zz-font-heading); color: var(--zz-glow); margin: 10px 0 8px; }
+  .rd__num small { font-size: 22px; color: var(--zz-lichen); margin-left: 4px; }
+  .rd__level { font: 700 24px var(--zz-font-heading); color: var(--zz-papyrus); margin-bottom: 8px; }
+  .rd__leveltext { color: var(--zz-lichen); margin: 0; }
+  .rd__toph { font-size: 22px; color: var(--zz-verdigris); margin: 40px 0 16px; }
+  .rd__top { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: t; }
+  .rd__top :global(li) { counter-increment: t; position: relative; padding: 20px 22px 18px 64px; border-radius: 16px; background: var(--zz-well); border: 1px solid rgba(158, 216, 198, 0.14); }
+  .rd__top :global(li)::before { content: counter(t); position: absolute; left: 20px; top: 20px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--zz-verdigris); color: var(--zz-temple-night); font: 700 14px var(--zz-font-heading); }
+  .rd__top :global(b) { display: block; color: var(--zz-papyrus); font: 600 17.5px var(--zz-font-heading); margin-bottom: 6px; }
+  .rd__top :global(p) { margin: 0 0 6px; color: var(--zz-lichen); font-size: 15px; }
+  .rd__top :global(.pilot) { color: var(--zz-papyrus); }
+  .rd__note { margin: 16px 0 0; padding: 14px 16px; border-left: 2px solid var(--zz-verdigris); color: var(--zz-papyrus); font-size: 15px; }
+  .rd__caveat { color: var(--zz-lichen); font-size: 14px; margin: 18px 0 0; }
+  .rd__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+  .rd__send { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--zz-line-faint); }
+  .rd__send h3 { font-size: 22px; color: var(--zz-papyrus); margin-bottom: 8px; }
+  .rd__send > p { color: var(--zz-lichen); }
+  .rd__fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 16px; }
+  .rd__fields label { display: grid; gap: 6px; font-size: 14.5px; font-weight: 600; color: var(--zz-papyrus); }
+  .rd__fields small { font-weight: 400; color: var(--zz-lichen); }
+  .rd__fields input { font: 16px var(--zz-font-body); color: var(--zz-papyrus); background: var(--zz-field); border: 1px solid var(--zz-edge); border-radius: 12px; padding: 12px 14px; width: 100%; }
+  .rd__fields input:focus { outline: 2px solid var(--zz-glow); border-color: transparent; }
+  .rd__consent { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; color: var(--zz-lichen); margin-bottom: 20px; }
+  .rd__consent input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--zz-verdigris); }
+  .rd__consent a { color: var(--zz-verdigris); }
+  .rd__msg { margin: 16px 0 0; padding: 14px 16px; border-radius: 12px; background: rgba(158, 216, 198, 0.1); color: var(--zz-papyrus); }
+  .rd__msg.is-error { background: rgba(232, 168, 124, 0.1); border: 1px solid rgba(232, 168, 124, 0.45); }
+  .rd__msg a { color: var(--zz-glow); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .cf-turnstile { margin-bottom: 16px; }
+  @media (max-width: 760px) {
+    .rd { padding-top: 110px; }
+    .rd__opts { padding-left: 0; }
+    .rd__score { grid-template-columns: 1fr; justify-items: start; gap: 18px; }
+    .rd__pyr { width: 180px; }
+    .rd__fields { grid-template-columns: 1fr; }
+  }
+
+  /* Save as PDF or print: the result only, on white, with the company name at the top */
+  @media print {
+    :global(header.top), :global(footer.foot), :global(.xsec), :global(button.rail), :global(button.bar), :global(.eye-cursor), :global(.skip) { display: none !important; }
+    .rd { padding: 0; background: #fff; }
+    .rd__head, .rd__quiz, .rd__actions, .rd__send, noscript { display: none !important; }
+    .rd__result { border: 0; background: #fff; padding: 0; margin: 0; color: #14201F; }
+    .rd__print-head { display: block; font: 700 12px Arial, sans-serif; letter-spacing: 0.2em; color: #16403C; padding-bottom: 14px; margin-bottom: 20px; border-bottom: 2px solid #1A6B5F; }
+    .rd__num, .rd__toph { color: #1A6B5F; }
+    .rd__level, .rd__top :global(b), .rd__top :global(.pilot), .rd__note { color: #14201F; }
+    .rd__leveltext, .rd__top :global(p), .rd__caveat, .rd__num small, .ann { color: #5F6B69 !important; }
+    .rd__top :global(li) { background: #fff; border: 1px solid #D9E0DD; break-inside: avoid; }
+    .rd__pyr [data-fill] { transition: none; }
+  }
+</style>

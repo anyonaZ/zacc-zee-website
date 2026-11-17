@@ -1,7 +1,88 @@
 ---
 import Base from "../layouts/Base.astro";
-import PageStub from "../components/PageStub.astro";
+import PageHero from "../components/PageHero.astro";
+import CallToAction from "../components/CallToAction.astro";
+import { contact } from "../config/site";
+
+// FOR ZACC TO CHECK: the founder story below is written from the repositories.
+// Edit freely; keep it plain (brand voice rules: no explanation of the logo or its meaning).
+const founder = contact.fullName || "The founder";
+const first = founder.split(/\s+/)[0];
+
+const built = [
+  { t: "A farm marketplace", d: "maps, M-Pesa checkout, held payments and payouts, in English and Kiswahili", href: "/work/i12farm" },
+  { t: "A CRM for a payments company", d: "roles, KYC, credit products and a disbursement ledger for field sales teams", href: "/work/field-sales-crm" },
+  { t: "A point-of-sale system", d: "for a small shop, printing receipts on a thermal printer", href: "/work/point-of-sale" },
+  { t: "AI research agents", d: "three scheduled agents that plan, carry out and review a research week", href: "/work/research-ai-agents" },
+  { t: "An Android research app", d: "a full Python engine running inside a tablet app, built and signed automatically", href: "/work/hypolab" },
+  { t: "Business analytics", d: "profit leaks, fraud signals and health scores for shops and restaurants", href: "/work/biz-metrics" },
+];
+
+const principles = [
+  { t: "Build in phases", d: "Every phase ends with something that works, so nobody waits months to find out." },
+  { t: "Free tools first", d: "Paid services only when they earn their cost. Low running costs are part of the design." },
+  { t: "Record everything", d: "Every project carries a handbook of what was built, how and why. The next person never starts from zero." },
+  { t: "Plain words", d: "If we cannot explain it simply, we do not understand it well enough yet." },
+  { t: "You own it", d: "Code, accounts and data are yours from the first day." },
+];
 ---
-<Base title="About" description="The person behind ZaccZee Tech, and the principles we build by.">
-  <PageStub title="About" lead="The person behind ZaccZee Tech, and the principles we build by." phase={3} />
+<Base title="About" description={`ZaccZee Tech is a software company founded by ${founder}. We build apps, payment systems, data tools and AI agents for businesses, in clear phases.`}>
+  <PageHero ann="About" title="A small company that builds carefully" rosetta
+    lead="ZaccZee Tech builds software for businesses: apps and platforms, payment systems, data tools and AI agents. We stay small on purpose, so the person you talk to is the person who builds." />
+
+  <section class="section story" aria-labelledby="story-title">
+    <div class="wrap story__grid">
+      <div class="story__text">
+        <p class="ann">The founder</p>
+        <h2 id="story-title">{founder}</h2>
+        {contact.title && <p class="story__role">{contact.title}, {contact.company}</p>}
+        <p>{first} is a full-stack developer who works across the whole system: the screens people use, the payments and records behind them, and the data and AI that make them smarter.</p>
+        <p>Most of the work is for Kenyan businesses, where a system has to handle M-Pesa, patchy mobile data and phones that are not new. Alongside client work, {first} runs his own quantitative research with AI agents that plan and review each week, and builds the tools for it, including a research workstation tuned to run on a two-core laptop.</p>
+        <p>That research habit shapes how every project is run: test an idea small, measure it honestly, write down what was learned, then build on it.</p>
+        <p class="story__links"><a href="https://github.com/anyonaZ" rel="noopener">GitHub →</a> <a href="/work">Case studies →</a></p>
+      </div>
+      <div class="story__built">
+        <p class="ann">Things {first} has built</p>
+        <ul>
+          {built.map((b) => <li><a href={b.href}><b>{b.t}</b><span>{b.d}</span></a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section principles course" aria-labelledby="principles-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="principles-title">How we choose to work</h2>
+        <p>Five rules we keep on every project, including our own.</p>
+      </div>
+      <ol class="principles__list">{principles.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <CallToAction />
 </Base>
+
+<style>
+  .story { background: var(--zz-temple-night); }
+  .story__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; align-items: start; }
+  .story h2 { font-size: clamp(30px, 4vw, 44px); color: var(--zz-verdigris); margin: 14px 0 8px; }
+  .story__role { color: var(--zz-glow); font-weight: 600; }
+  .story__text p { color: var(--zz-lichen); font-size: 17.5px; max-width: 640px; }
+  .story__links { display: flex; gap: 26px; }
+  .story__links a { color: var(--zz-glow); font-weight: 600; text-decoration: none; }
+  .story__built ul { list-style: none; margin: 14px 0 0; padding: 0; }
+  .story__built a { display: block; padding: 14px 16px; margin: 0 -16px; border-radius: 12px; text-decoration: none; transition: background-color 0.2s ease; }
+  .story__built a:hover { background: rgba(158, 216, 198, 0.07); }
+  .story__built li + li { border-top: 1px solid var(--zz-line-faint); }
+  .story__built b { display: block; color: var(--zz-papyrus); font: 600 17px var(--zz-font-heading); margin-bottom: 2px; }
+  .story__built span { color: var(--zz-lichen); font-size: 15px; }
+  .principles { background: var(--zz-abyss); }
+  .principles__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; counter-reset: p; }
+  .principles__list li { counter-increment: p; padding: 24px 22px; border-radius: var(--radius); background: var(--zz-glass); border: 1px solid rgba(158, 216, 198, 0.14); }
+  .principles__list li::before { content: counter(p, decimal-leading-zero); display: block; color: var(--zz-glow); font: 700 14px var(--zz-font-heading); margin-bottom: 14px; }
+  .principles h3 { font-size: 18px; color: var(--zz-papyrus); margin-bottom: 8px; }
+  .principles p { color: var(--zz-lichen); font-size: 14.5px; margin: 0; }
+  @media (max-width: 1000px) { .story__grid { grid-template-columns: 1fr; gap: 40px; } .principles__list { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .principles__list { grid-template-columns: 1fr; } }
+</style>

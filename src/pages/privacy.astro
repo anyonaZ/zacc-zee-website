@@ -1,10 +1,106 @@
 ---
 import Base from "../layouts/Base.astro";
-import PageStub from "../components/PageStub.astro";
+import PageHero from "../components/PageHero.astro";
+import { contact } from "../config/site";
+
+// Written for Kenya's Data Protection Act, 2019. FOR ZACC: have a lawyer review it
+// before launch, and confirm the 12-month retention period (see HANDOFF.md).
+const updated = "17 November 2026";
+const email = contact.emailUrl ? contact.email : "";
 ---
-<Base title="Privacy" description="How ZaccZee Tech handles personal data on this website.">
-  <PageStub title="Privacy" lead="This website does not use cookies and does not collect personal data yet." phase={3}>
-    <p class="note">A full privacy notice, written for Kenya's Data Protection Act 2019, arrives with the project form in phase 3.</p>
-  </PageStub>
+<Base title="Privacy" description="How ZaccZee Tech collects, uses and protects personal data sent through this website, under Kenya's Data Protection Act, 2019.">
+  <PageHero ann="Privacy notice" title="Your data, in plain words"
+    lead="This website collects personal data only when you choose to send it: a project brief, or your AI readiness result. It uses no cookies and no tracking." />
+
+  <section class="notice">
+    <div class="wrap notice__inner">
+      <p class="notice__date">Last updated {updated}</p>
+
+      <h2>Who we are</h2>
+      <p>{contact.company}{contact.fullName && `, run by ${contact.fullName},`} is responsible for the personal data collected through this website, as the data controller under Kenya’s Data Protection Act, 2019. {email ? <>You can reach us about your data at <a href={contact.emailUrl}>{email}</a>.</> : "You can reach us about your data through the contact details at the foot of every page."}</p>
+
+      <h2>What we collect, and why</h2>
+      <table>
+        <thead><tr><th>When</th><th>What</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>You send a project brief</td>
+            <td>Your name, email, phone or WhatsApp number if you give it, how you prefer to be contacted, your company, sector, size and country, and what you tell us about the project.</td>
+            <td>To reply to you and prepare for a conversation about your project. We rely on your consent, given on the form, and on steps you asked us to take before a possible contract.</td>
+          </tr>
+          <tr>
+            <td>You take the AI readiness check</td>
+            <td>Nothing, unless you choose to send it. Your answers are scored in your own browser. If you send your result, we receive your name, email, company and your answers.</td>
+            <td>To send you the result and follow up about a readiness session, with your consent.</td>
+          </tr>
+          <tr>
+            <td>Any form is sent</td>
+            <td>Cloudflare Turnstile checks that a person, not a program, is sending it, using technical details of your browser and connection. We keep a scrambled (hashed) form of your network address for one day.</td>
+            <td>To stop spam and repeated sends.</td>
+          </tr>
+          <tr>
+            <td>You use the site</td>
+            <td>A half-filled brief and your Daylight or Quiet setting are kept in your own browser, not sent to us. Pages you open may be saved on your device so they can be read offline.</td>
+            <td>So you do not lose your answers if the signal drops, and the site remembers how you like it. You can clear them in your browser settings at any time.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>We do not use cookies, advertising or tracking, and we do not sell or share your data for marketing. If we add visitor statistics later, we will use a service that sets no cookies and does not identify you, and update this notice first.</p>
+
+      <h2>Who else handles it</h2>
+      <p>We use a small number of service providers, each only for the job listed:</p>
+      <ul>
+        <li><b>Cloudflare</b>: hosts this website, stores the briefs and readiness results you send, and runs the spam check.</li>
+        <li><b>Resend</b>: delivers the emails that tell us a brief has arrived, and any email we send you about it.</li>
+        <li><b>Our email provider</b>: holds the emails we exchange with you.</li>
+      </ul>
+      <p>These providers store data on servers outside Kenya, which is a transfer of personal data out of Kenya. We use them on the basis of your consent, which you give when you send a form, and of the safeguards in their terms of service. We never send your data anywhere else unless the law requires it.</p>
+
+      <h2>How long we keep it</h2>
+      <p>Briefs and readiness results are kept for 12 months from the day you send them and then deleted automatically; we delete the emails about them within the same period. If you become a client, what is needed for the project is kept as part of the project records for as long as the work and the law require. The scrambled network addresses are deleted after one day.</p>
+
+      <h2>Your rights</h2>
+      <p>Under the Data Protection Act you have the right to:</p>
+      <ul>
+        <li>be told how your personal data is used (this notice);</li>
+        <li>see the personal data we hold about you;</li>
+        <li>object to our use of all or part of it;</li>
+        <li>have false or misleading data corrected, and data deleted;</li>
+        <li>withdraw your consent at any time, without affecting what was done before;</li>
+        <li>receive your data in a common format, to take it elsewhere.</li>
+      </ul>
+      <p>To use any of these rights, {email ? <>write to <a href={contact.emailUrl}>{email}</a></> : "contact us"}. We will answer as quickly as we can, and always within the time the law allows. If you are not satisfied with our answer, you can complain to the Office of the Data Protection Commissioner at <a href="https://www.odpc.go.ke" rel="noopener">www.odpc.go.ke</a>.</p>
+
+      <h2>Keeping it safe</h2>
+      <p>The site is served only over an encrypted connection. Briefs are stored in a database that only we can reach, and each provider is given only what its job needs.</p>
+
+      <h2>Children</h2>
+      <p>This website is meant for businesses and adults. Please do not send us a child’s personal data.</p>
+
+      <h2>Changes to this notice</h2>
+      <p>If we change how we handle personal data, we will update this page and the date at the top before the change takes effect.</p>
+    </div>
+  </section>
 </Base>
-<style>.note { margin-top: 30px; color: var(--zz-lichen); }</style>
+
+<style>
+  .notice { background: var(--zz-papyrus); color: var(--zz-ink); padding: 80px 0 100px; }
+  .notice__inner { max-width: 820px; font-size: 17px; line-height: 1.7; }
+  .notice__date { color: var(--zz-stone); font-size: 14.5px; }
+  .notice h2 { font-size: 26px; color: var(--zz-oxide-teal); margin: 44px 0 14px; }
+  .notice a { color: var(--zz-oxide-teal); font-weight: 600; }
+  .notice b { color: var(--zz-deep-patina); }
+  .notice ul { padding-left: 22px; }
+  .notice li { margin-bottom: 6px; }
+  .notice table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; margin: 8px 0 22px; }
+  .notice th { background: var(--zz-deep-patina); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; }
+  .notice td { padding: 12px; border-bottom: 1px solid var(--zz-mist); vertical-align: top; }
+  .notice td:first-child { font-weight: 600; color: var(--zz-deep-patina); width: 22%; }
+  .notice tr:nth-child(even) td { background: rgba(217, 224, 221, 0.45); }
+  @media (max-width: 700px) {
+    .notice table, .notice tbody, .notice tr, .notice td { display: block; width: auto !important; }
+    .notice thead { display: none; }
+    .notice tr { border-bottom: 1px solid var(--zz-mist); padding: 8px 0; }
+    .notice td { border: 0; padding: 6px 0; }
+  }
+</style>

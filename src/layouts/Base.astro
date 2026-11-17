@@ -1,6 +1,7 @@
 ---
 import "../styles/brand-tokens.css";
 import "../styles/global.css";
+import "../styles/daylight.css";
 import Header from "../components/Header.astro";
 import CrossSection from "../components/CrossSection.astro";
 import Footer from "../components/Footer.astro";
@@ -13,8 +14,10 @@ interface Props {
   current?: string;
   /** The home hero shows the logo, so the header shows only the wordmark there */
   heroLogo?: boolean;
+  /** Keep the page out of search results (thank-you and offline pages) */
+  noindex?: boolean;
 }
-const { title, description = site.description, current = Astro.url.pathname, heroLogo = false } = Astro.props;
+const { title, description = site.description, current = Astro.url.pathname, heroLogo = false, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: software, data and AI`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -27,6 +30,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#071312" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <!-- Daylight and Quiet modes: applied before the first paint so the page never flashes -->
+    <script is:inline>
+      try {
+        var d = document.documentElement;
+        if (localStorage.getItem("zz-theme") === "daylight") { d.dataset.theme = "daylight"; document.querySelector('meta[name="theme-color"]').content = "#F4EFE4"; }
+        if (localStorage.getItem("zz-quiet") === "on") d.dataset.quiet = "on";
+      } catch (e) {}
+      // Quiet mode also skips the portcullis between pages
+      ["pageswap", "pagereveal"].forEach(function (t) {
+        addEventListener(t, function (e) { if (document.documentElement.dataset.quiet && e.viewTransition) e.viewTransition.skipTransition(); });
+      });
+    </script>
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/brand/icons/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/brand/icons/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/brand/icons/apple-touch-icon.png" />
@@ -48,6 +65,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script>
       import "../scripts/rosetta";
       import "../scripts/cursor";
+      import "../scripts/modes";
+      // The installable site: pages and files are kept for reading offline (see public/sw.js)
+      if ("serviceWorker" in navigator && import.meta.env.PROD && location.protocol === "https:") {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
     </script>
   </body>
 </html>

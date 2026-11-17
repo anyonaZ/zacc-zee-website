@@ -18,23 +18,28 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
 - **Hidden content is never committed in plain text.** It lives in `vault/` (ignored by Git) and is encrypted before commit.
 - **Brand:** ten Verdigris colours unchanged (`src/styles/brand-tokens.css` is synced, never edited), plus five web tones in `global.css` (Abyss, Verdigris Glow, Lichen, Electrum, Patina Glass). One gold element per screen; on the home hero it is the gilded capstone, so the hero's main button is Verdigris Glow. Logo files are never recoloured; one logo per screen (the header shows only the wordmark on Home because the hero carries the logo).
 - **Every effect has a plain fallback:** reduced motion and Save-Data get a still frame; the English text is always in the page; decorative glyphs are hidden from screen readers.
-- **Budgets:** home page JavaScript under 60 KB compressed (now about 3 KB); WCAG 2.1 AA (axe-core finds no violations on Home, Work and all eight case studies).
+- **Budgets:** home page JavaScript under 60 KB compressed (now about 3 KB; the form pages 3 to 5 KB); WCAG 2.1 AA (axe-core finds no violations on any public page, in both the dark theme and Daylight).
+- **Brand voice on public pages:** no explanation of the logo, Thoth, "Know Thyself" or ancient knowledge (brand repo, `docs/voice-and-tone.md`). The About page stays plain.
+- **No `wrangler.toml` in the repository root.** It would make the file the source of truth for the Cloudflare Pages project, lock the dashboard variables and force the contact details into Git. The live project is set up in the dashboard; `wrangler.local.toml` is for the laptop only.
+- **Leads are saved before they are emailed**, so a failed email or a used-up free email allowance never loses a brief.
 - **Work happens on branches with a pull request for Zacc to merge.** Keep this file current in every PR.
 
 ## 3. State (17 November 2026)
 
 - Plans approved; see `DECISIONS.md` (latest answers: domain in budget, paid features built but off, first three articles chosen, shared door needs 3 seekers, CRM shown without Switchlink's identity).
-- `main`: plans, mock-ups, screenshots and **phase 1** (merged in PR #1): Astro 7 site, brand sync, home page with the pyramid hero, cross-section menu, eye cursor, footer moon, placeholder pages.
-- Branch `phase-2-work` (PR open): **phase 2 built**:
-  - Case studies are a content collection: one Markdown file each in `src/content/work/`, schema in `src/content.config.ts`.
-  - Eight case studies: i12farm, Field-sales CRM, Research AI agents, Alpha Harness Lean, HYPOLAB, Biz Metrics, Point of sale, Lead-generation websites. Written from the repositories; no invented outcomes.
-  - `/work`: the Hall of Records with all eight as stone records, sector filters (hidden without JavaScript, so everything shows), torch lighting, and a "From the lab" note on licence-plate detection.
-  - `/work/<slug>`: case-study page with a dark header (facts, stack, cover in a device frame), a papyrus reading area with an "At a glance" panel, a screens gallery in phone, tablet and desktop frames, notes and credits, and a link to the next record.
-  - The home page's Hall of Records now reads the featured case studies from the collection.
-  - Portcullis page transitions: CSS-only cross-document view transitions, off for reduced motion.
-  - Drawings stand in where there are no screenshots (Research AI agents, Biz Metrics).
-- The private preview artifact ("ZaccZee Tech website: preview") now holds every page with working links.
-- Not yet done: deployment to Cloudflare Pages (needs Zacc's Cloudflare account); the animated logo (the hero uses the clean logo with our own canvas rain).
+- `main`: plans, mock-ups, screenshots, **phase 1** (PR #1: Astro site, brand sync, home page with the pyramid hero, cross-section menu, eye cursor, footer moon) and **phase 2** (PR #2: the Hall of Records, eight case studies as a content collection, portcullis page transitions).
+- Branch `phase-3-selling` (PR open): **phase 3 built**:
+  - **Selling pages:** Services (three services with deliverables, typical length, proof and "Discuss this"), AI for business (where AI helps first, the three-step offer, guardrails, proof, questions), How we work (five phases as pyramid courses, what you own, habits), About (founder story from the repositories, five principles; no photo, no WorldQuant), Privacy (written for Kenya's Data Protection Act, 2019).
+  - **Start a project** (`/start`): four steps (idea, business, scope, details), progress drawn as a pyramid of four courses, a draft kept on the device, a review before sending, prefill from "Discuss this", the estimator and the readiness check, and a WhatsApp or email fallback carrying the whole brief if sending fails. Without JavaScript it is one plain form that still works. The thank-you page sets the project's name in a cartouche (`src/scripts/signs.ts` spells it in the brand's fifteen signs, decoration only).
+  - **Form back end** (`functions/api/lead.ts`, Cloudflare Pages Function): Turnstile, a honeypot field, at most 5 sends an hour per visitor (only a salted hash of the address, kept a day), saves to D1 (`migrations/0001_leads.sql`), emails Zacc through Resend with reply-to set to the visitor. Visitor emails are built but **off** (`CLIENT_EMAILS`) until a domain is verified in Resend. Leads older than 12 months are deleted on each new send. Tested locally with Wrangler: save, redirect without JavaScript, JSON, honeypot, consent check, rate limit.
+  - **Project estimator** (`/estimate`): five questions give a timeline in phases and the project's name in a cartouche; "Use as my brief" carries it into the form. **No prices are shown** until Zacc sets the bands in `src/config/pricing.ts`.
+  - **AI readiness check** (`/ai/readiness`): ten questions, scored in the browser, a score drawn as a filling pyramid, the three tasks most worth automating with a pilot for each, Save as PDF (print styles), and an optional "send me this result" that reaches Zacc as a lead.
+  - **Daylight and Quiet modes** (footer switches, remembered on the device, applied before the first paint): Daylight remaps the web tones to papyrus (`src/styles/daylight.css`); the home hero, the Hall, case-study headers, call-to-action bands, the menu and the footer stay dark. Quiet stops the rain, the Rosetta reveal, the eye cursor and the portcullis (`src/scripts/prefs.ts` is the one check every animation uses).
+  - **Installable and offline:** `public/manifest.webmanifest`, `public/sw.js` (pages network-first with the last copy kept for offline reading, built files cache-first, `/offline` for pages never opened; forms are never cached). Registered only on HTTPS in production.
+  - Left for phase 5 on purpose: the T hairline beside the founder story (About) and the scroll acrostic in the phase titles (How we work; see the comment in that page before renaming a phase).
+  - Pages are now built as `about.html` rather than `about/index.html`, so Cloudflare serves `/about` with no redirect.
+- The private preview artifact ("ZaccZee Tech website: preview") holds every page. Its forms cannot send (there is no server behind it), so they show the WhatsApp and email fallback.
+- Not yet done: deployment to Cloudflare Pages and the form back end set-up (needs Zacc's Cloudflare and Resend accounts; steps in the README); the animated logo.
 
 ### Case-study content notes
 - **Field-sales CRM:** client named only as "a Kenyan payments company"; screenshots re-branded; product and statement names kept generic so the client cannot be identified.
@@ -64,6 +69,17 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
 | `src/components/Stela.astro`, `Frame.astro`, `Diagram.astro` | A stone record, a device frame for screenshots, and the stand-in drawings |
 | `src/scripts/hall.ts` | Torch lighting and filters for the Hall of Records |
 | `public/brand/`, `public/fonts/` | Synced logos and icons; the hieroglyph font subset and its licence |
+| `src/config/offer.ts` | The three services, what each delivers, typical length and proof; the brief form's project types |
+| `src/config/pricing.ts` | Estimator rules (weeks, factors) and price bands (null until Zacc sets them); the brief form's budget choices |
+| `src/config/readiness.ts` | The readiness check's ten questions, scoring, levels and the six tasks it can suggest |
+| `src/pages/services.astro`, `ai/index.astro`, `how-we-work.astro`, `about.astro`, `privacy.astro` | The selling pages and the privacy notice |
+| `src/pages/start/index.astro`, `start/thanks.astro`, `src/scripts/brief.ts` | The project brief and its cartouche ending |
+| `src/pages/estimate.astro`, `src/scripts/estimate.ts` | The estimator |
+| `src/pages/ai/readiness.astro`, `src/scripts/readiness.ts` | The AI readiness check |
+| `src/components/PageHero.astro`, `Cartouche.astro` | The dark band at the top of inner pages; a name in a cartouche |
+| `src/scripts/prefs.ts`, `modes.ts`, `src/styles/daylight.css` | When to keep still; the Daylight and Quiet switches; the Daylight theme |
+| `functions/api/lead.ts`, `migrations/`, `wrangler.local.toml`, `.dev.vars.example` | The form back end, its database, and local testing (see README) |
+| `public/manifest.webmanifest`, `public/sw.js`, `src/pages/offline.astro` | The installable site and offline reading |
 
 Run it: see the README (`npm install`, `npm run brand`, `npm run dev`).
 
@@ -74,19 +90,26 @@ Run it: see the README (`npm install`, `npm run brand`, `npm run dev`).
 | Phase | Scope | Status |
 |---|---|---|
 | 1. Foundation and signature UI | Astro, brand sync, tokens, cross-section navigation, home page (capstone, rain, muon specks, Rosetta reveal) | Done (PR #1, merged) |
-| 2. Work | Hall of Records page, case-study template, eight case studies with screenshots, portcullis transitions | Built, in PR |
-| 3. Selling pages (next) | Services, AI for business, How we work, About, Start a project + form back end; estimator, AI readiness check, Daylight/Quiet modes, installable | Not started |
-| 4. Writing | Index, article page, sigils, share images, RSS, Keystatic editor, sealed scrolls; first three articles | Not started |
+| 2. Work | Hall of Records page, case-study template, eight case studies with screenshots, portcullis transitions | Done (PR #2, merged) |
+| 3. Selling pages | Services, AI for business, How we work, About, Privacy, Start a project + form back end; estimator, AI readiness check, Daylight/Quiet modes, installable | Built, in PR |
+| 4. Writing (next) | Index, article page, sigils, share images, RSS, Keystatic editor, sealed scrolls; first three articles | Not started |
 | 5. The Inner Pyramid | Map, instruments, chambers, thresholds, time/place doors, sealing; Two Truths, living sky, voice door, empty coffer, cartouche keepsake, hidden pixels | Not started |
 | 6. Polish and launch | Speed, accessibility, search, analytics, domain, launch | Not started |
 | 7. After launch | Proposals, portal, demos, Kiswahili, Workshop, seekers' lights, collective door (3 seekers), muon game, dated scrolls, physical keys, AR; paid features built but off | Not started |
 
 ## 6. Next steps
 
-1. Zacc reviews the preview and merges the phase 2 PR.
-2. Zacc connects the repo to Cloudflare Pages (settings in the README) so every PR gets a live preview link.
-3. Phase 3: Services, AI for business, How we work, About, Start a project with the form back end (free tiers: Turnstile, D1, Resend), the estimator, the AI readiness check, Daylight and Quiet modes, and the installable site.
+1. Zacc reviews the preview and the phase 3 PR, and answers the open questions below (the price bands matter most).
+2. Zacc connects the repo to Cloudflare Pages and sets up the form back end, following the README: D1 database and binding, Turnstile widget and keys, a Resend API key, `LEAD_TO_EMAIL`. Then send a test brief from the preview link.
+3. Once the domain is bought and verified in Resend: set `LEAD_FROM_EMAIL` and switch `CLIENT_EMAILS` on, so visitors get a confirmation and their readiness result.
+4. Phase 4, Writing: index, article page, sigils, share images, RSS, Keystatic editor, sealed and glimpsed scrolls, and the first three articles (AI agents at work, taking M-Pesa payments safely, profit leaks in shop data).
 
 ## 7. Open questions for Zacc
 
-City shown on the site; what may be said about WorldQuant BRAIN work; KES price bands for the estimator; which domain to buy.
+- **KES price bands** for the estimator (`src/config/pricing.ts`, `price` per kind of project). Until then it shows timelines only.
+- **Budget choices** in the brief form are proposals (under 100,000; 100,000 to 300,000; 300,000 to 750,000; 750,000 to 2,000,000; over 2,000,000; not sure yet). Confirm or change.
+- **Typical lengths** on the Services page and in the estimator are proposals from the portfolio. Confirm or change.
+- **Privacy notice:** confirm 12 months for keeping briefs, and have a lawyer read it before launch. Also check whether ZaccZee Tech must register with the ODPC as a data controller (registration is not required below KES 5 million turnover with fewer than 10 employees, unless the processing is in a listed category).
+- **Booking link:** a free Cal.com (or similar) page, if wanted, set as `PUBLIC_BOOKING_URL`.
+- **About page:** check the founder story (written from the repositories).
+- Still open from before: the city shown on the site; what may be said about WorldQuant BRAIN work; which domain to buy.

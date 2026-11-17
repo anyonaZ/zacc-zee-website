@@ -1,7 +1,101 @@
 ---
+import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
-import PageStub from "../components/PageStub.astro";
+import PageHero from "../components/PageHero.astro";
+import CallToAction from "../components/CallToAction.astro";
+import { services, alsoOffer } from "../config/offer";
+
+const work = await getCollection("work");
+const title = (slug: string) => work.find((w) => w.id === slug)?.data.title ?? slug;
 ---
-<Base title="Services" description="Web and mobile apps, payment platforms, AI agents and data analysis, and what you receive with each.">
-  <PageStub title="Services" lead="Web and mobile apps, payment platforms, AI agents and data analysis, and what you receive with each." phase={3} />
+<Base title="Services" description="Web and mobile apps with M-Pesa payments, AI agents and automation, and data analysis: what you receive with each, and how long it usually takes.">
+  <PageHero ann="Services" title="What you can hire us for" rosetta
+    lead="Three kinds of work, often in the same project: the product, the data behind it, and the AI that makes it faster. Each one is delivered in phases, with a price agreed for each phase." />
+
+  <section class="svc-list" aria-label="Services">
+    <div class="wrap">
+      {services.map((s) => (
+        <article class="svc" id={s.id} aria-labelledby={`svc-${s.id}`}>
+          <div class="svc__head">
+            <span class="svc__n">{s.n}</span>
+            <h2 id={`svc-${s.id}`}>{s.title}</h2>
+            <p class="svc__text">{s.text}</p>
+            <p class="svc__for">{s.for}</p>
+          </div>
+          <div class="svc__body">
+            <p class="ann">What you receive</p>
+            <ul class="svc__get">{s.deliverables.map((d) => <li>{d}</li>)}</ul>
+            <dl class="svc__facts">
+              <div><dt class="ann">Typical length</dt><dd>{s.weeks}</dd></div>
+              <div><dt class="ann">See it in our work</dt><dd>{s.proof.map((p, i) => <>{i > 0 && ", "}<a href={`/work/${p}`}>{title(p)}</a></>)}</dd></div>
+            </dl>
+            <a class="cart cart--line cart--small" href={`/start?type=${s.id}`}>Discuss this</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="also" aria-labelledby="also-title">
+    <div class="wrap">
+      <h2 id="also-title">We also do</h2>
+      <ul class="also__row">
+        {alsoOffer.map((a) => (
+          <li>
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+            {a.proof && <a href={`/work/${a.proof}`}>See {title(a.proof)} →</a>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="estimate course" aria-labelledby="estimate-title">
+    <div class="wrap estimate__inner">
+      <div>
+        <p class="ann">Before you call</p>
+        <h2 id="estimate-title">How long would it take?</h2>
+        <p>Answer five quick questions and see a rough timeline, broken into phases. It takes about a minute, and you can send the result to us as your brief.</p>
+      </div>
+      <a class="cart cart--glow" href="/estimate">Estimate a project</a>
+    </div>
+  </section>
+
+  <CallToAction />
 </Base>
+
+<style>
+  .svc-list { background: var(--zz-temple-night); padding: 30px 0 90px; }
+  .svc { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 56px; padding: 64px 0; border-top: 1px solid var(--zz-line-faint); }
+  .svc:first-child { border-top: 0; }
+  .svc__n { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: rgba(158, 216, 198, 0.08); border: 1px solid rgba(158, 216, 198, 0.22); color: var(--zz-glow); font: 700 17px var(--zz-font-heading); }
+  .svc h2 { font-size: clamp(28px, 3.4vw, 40px); color: var(--zz-verdigris); margin: 22px 0 14px; }
+  .svc__text { font-size: 19px; color: var(--zz-papyrus); }
+  .svc__for { color: var(--zz-lichen); }
+  .svc__body { padding: 30px; border-radius: var(--radius); background: var(--zz-glass); border: 1px solid rgba(158, 216, 198, 0.14); }
+  .svc__body .ann { color: var(--zz-verdigris); }
+  .svc__get { list-style: none; margin: 14px 0 26px; padding: 0; }
+  .svc__get li { position: relative; padding: 11px 0 11px 28px; border-top: 1px solid rgba(158, 216, 198, 0.1); color: var(--zz-papyrus); font-size: 16px; }
+  .svc__get li::before { content: ""; position: absolute; left: 4px; top: 19px; width: 10px; height: 9px; background: var(--zz-verdigris); clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: 0.8; }
+  .svc__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 0 0 26px; }
+  .svc__facts dd { margin: 8px 0 0; color: var(--zz-papyrus); font-size: 15.5px; }
+  .svc__facts a { color: var(--zz-glow); }
+  .also { background: var(--zz-abyss); padding: 80px 0; }
+  .also h2 { font-size: clamp(26px, 3vw, 34px); color: var(--zz-verdigris); margin-bottom: 30px; }
+  .also__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .also__row li { padding: 26px; border-radius: var(--radius); border: 1px solid var(--zz-line-faint); }
+  .also h3 { font-size: 20px; color: var(--zz-papyrus); margin-bottom: 10px; }
+  .also p { color: var(--zz-lichen); font-size: 15.5px; }
+  .also a { color: var(--zz-verdigris); font-weight: 600; text-decoration: none; font-size: 15px; }
+  .estimate { background: radial-gradient(700px 300px at 85% 50%, rgba(158, 216, 198, 0.1), transparent 70%), var(--zz-temple-night); padding: 90px 0 80px; }
+  .estimate__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 30px; }
+  .estimate .ann { color: var(--zz-verdigris); }
+  .estimate h2 { font-size: clamp(28px, 3.4vw, 40px); color: var(--zz-papyrus); margin: 12px 0 12px; }
+  .estimate p { color: var(--zz-papyrus); opacity: 0.85; max-width: 600px; margin: 0; }
+  @media (max-width: 900px) {
+    .svc { grid-template-columns: 1fr; gap: 26px; padding: 48px 0; }
+    .also__row { grid-template-columns: 1fr; }
+    .svc__facts { grid-template-columns: 1fr; }
+  }
+</style>

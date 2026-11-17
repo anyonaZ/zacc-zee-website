@@ -1,0 +1,248 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Diagram from "../../components/Diagram.astro";
+import { services } from "../../config/offer";
+
+const ai = services.find((s) => s.id === "ai")!;
+
+const uses = [
+  {
+    area: "Sales and customer service",
+    items: [
+      "Answer common questions on WhatsApp and your website, day and night",
+      "Ask new enquiries the right questions and book calls",
+      "Hand the conversation to a person whenever it needs one",
+    ],
+  },
+  {
+    area: "Finance and operations",
+    items: [
+      "Read invoices, statements and KYC documents into your system",
+      "Match payments to customers and chase what is overdue",
+      "Flag unusual transactions for a person to check",
+    ],
+  },
+  {
+    area: "Management and reporting",
+    items: [
+      "A daily summary of sales, stock and cash in plain words",
+      "Weekly and monthly reports drafted for you to approve",
+      "Answers to questions like “which branch slowed down this month?”",
+    ],
+  },
+  {
+    area: "Knowledge and research",
+    items: [
+      "Answer staff questions from your own policies, prices and manuals",
+      "Gather and summarise market news, tenders and competitors",
+      "Keep a written record of what was found and why",
+    ],
+  },
+];
+
+const steps = [
+  {
+    title: "AI readiness session",
+    get: "A short review of where time and money go in your company, and a list of tasks worth automating, ranked by value.",
+    decide: "You decide whether one of them is worth a pilot.",
+    when: "About a week",
+  },
+  {
+    title: "Pilot agent",
+    get: "One AI agent on one process, working on your real data, measured against how the work is done today.",
+    decide: "You see the hours and errors saved before spending more.",
+    when: "3 to 6 weeks",
+  },
+  {
+    title: "Rollout and care",
+    get: "Access rules, review steps, logs, staff training, and a monthly report on time and money saved.",
+    decide: "You can pause or switch it off at any time.",
+    when: "Monthly, for as long as you want",
+  },
+];
+
+const guardrails = [
+  { t: "People approve what matters", d: "The agent drafts; a person approves anything that leaves the company, changes a record or moves money." },
+  { t: "Only the access it needs", d: "Each agent sees only the data its task needs, with its own login that can be switched off." },
+  { t: "Everything is logged", d: "Every question, answer and action is recorded, so you can check what happened and why." },
+  { t: "Your data stays yours", d: "We choose AI providers and settings that do not train on your data, and tell you where it is processed." },
+  { t: "Measured, or stopped", d: "Each agent is compared with how the work was done before. If it does not save time or money, it goes." },
+];
+
+const faq = [
+  {
+    q: "Will AI replace my staff?",
+    a: "It takes over the repetitive part of a job: typing in documents, answering the same question for the tenth time, putting a report together. Your staff check its work, handle the exceptions and spend more time with customers.",
+  },
+  {
+    q: "What does it cost to run?",
+    a: "There are two parts. The set-up is priced per phase, agreed before each phase starts. Running costs are what the AI provider charges for each use, plus hosting. We measure them during the pilot, so you know the monthly cost before you decide on a rollout.",
+  },
+  {
+    q: "Is our customers’ data safe?",
+    a: "Each agent gets the least access its task needs, everything it does is logged, and nothing it drafts reaches a customer without the review steps you choose. Where data must not leave your premises, the agent can run on an open model on your own server. We also help you meet Kenya’s Data Protection Act for the new processing.",
+  },
+  {
+    q: "Do we need a lot of data first?",
+    a: "No. A pilot uses the records you already have, even if they live in spreadsheets, M-Pesa statements and WhatsApp chats. Sometimes the first useful step is simply getting them into one place.",
+  },
+  {
+    q: "Does it work on WhatsApp?",
+    a: "Yes, through WhatsApp’s official business platform. It has its own charges, which we include in the running-cost estimate.",
+  },
+  {
+    q: "How long does a pilot take?",
+    a: `${ai.weeks}. You see it working on your own data at the end of each phase.`,
+  },
+];
+---
+<Base title="AI for business" description="How ZaccZee Tech puts AI agents to work inside a company: where AI helps first, a readiness session, a measured pilot, guardrails, and answers to common questions.">
+  <PageHero ann="AI for business" title="AI agents that do real work, with people in control" rosetta
+    lead="Most companies know AI could help, but not where to start or how to keep it safe. We find the tasks worth automating, prove one on your real data, and roll it out only once it pays for itself.">
+    <div class="hero-btns">
+      <a class="cart cart--gold" href="/ai/readiness">Take the 3-minute readiness check</a>
+      <a class="cart cart--line" href="/start?type=ai">Book a readiness session</a>
+    </div>
+  </PageHero>
+
+  <section class="section uses" aria-labelledby="uses-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="uses-title">Where AI helps first</h2>
+        <p>Start with work that is repeated every day, follows rules, and takes hours. These are the tasks we see most often.</p>
+      </div>
+      <ul class="uses__grid">
+        {uses.map((u) => (
+          <li>
+            <h3>{u.area}</h3>
+            <ul>{u.items.map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section steps course" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="steps-title">Three steps, each one small enough to say yes to</h2>
+        <p>You only move to the next step when the last one has shown its value.</p>
+      </div>
+      <ol class="steps__row">
+        {steps.map((s, i) => (
+          <li>
+            <span class="steps__n">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.get}</p>
+            <p class="steps__decide">{s.decide}</p>
+            <p class="ann">{s.when}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section guard" aria-labelledby="guard-title">
+    <div class="wrap guard__grid">
+      <div>
+        <p class="ann">Guardrails</p>
+        <h2 id="guard-title">You stay in control</h2>
+        <p class="guard__lead">The worry we hear most is losing control: of customers, of data, of money. Every agent we set up follows these rules.</p>
+      </div>
+      <ul class="guard__list">
+        {guardrails.map((g) => <li><h3>{g.t}</h3><p>{g.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section proof" aria-labelledby="proof-title">
+    <div class="wrap proof__grid">
+      <div>
+        <p class="ann">Proof</p>
+        <h2 id="proof-title">We run agents in our own work</h2>
+        <p>Every week, three scheduled AI agents plan, carry out and review our own research. Each has one job, writes down everything it decides, and follows lessons learned from earlier weeks. A person approves what matters.</p>
+        <p>We have also built document processing for a payments company’s CRM, which reads payment-account statements to keep credit records up to date: the kind of work an agent can take over.</p>
+        <p class="proof__links"><a href="/work/research-ai-agents">The research agents →</a> <a href="/work/field-sales-crm">The field-sales CRM →</a></p>
+      </div>
+      <div class="proof__art"><Diagram kind="agents" /></div>
+    </div>
+  </section>
+
+  <section class="section faq" aria-labelledby="faq-title">
+    <div class="wrap faq__inner">
+      <h2 id="faq-title">Questions we are often asked</h2>
+      <div class="faq__list">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section next course" aria-labelledby="next-title">
+    <div class="wrap next__inner">
+      <p class="ann">Where to start</p>
+      <h2 id="next-title">Find your first task worth automating</h2>
+      <p>Ten questions about how your company works. You get a score and the three tasks most worth automating, right away.</p>
+      <div class="hero-btns">
+        <a class="cart cart--gold" href="/ai/readiness">Take the readiness check</a>
+        <a class="cart cart--line" href="/start?type=ai">Or tell us about it</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .uses { background: var(--zz-temple-night); }
+  .uses__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .uses__grid > li { padding: 26px; border-radius: var(--radius); background: var(--zz-glass); border: 1px solid rgba(158, 216, 198, 0.14); }
+  .uses h3 { font-size: 19px; color: var(--zz-papyrus); margin-bottom: 14px; }
+  .uses__grid ul { list-style: none; margin: 0; padding: 0; }
+  .uses__grid ul li { padding: 9px 0; border-top: 1px solid rgba(158, 216, 198, 0.1); color: var(--zz-lichen); font-size: 15px; line-height: 1.5; }
+  .steps { background: radial-gradient(700px 300px at 20% 0%, rgba(158, 216, 198, 0.08), transparent 70%), var(--zz-abyss); }
+  .steps__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: s; }
+  .steps__row li { position: relative; padding: 30px 28px; border-radius: var(--radius); border: 1px solid var(--zz-line); }
+  .steps__n { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--zz-verdigris); color: var(--zz-temple-night); font: 700 15px var(--zz-font-heading); margin-bottom: 18px; }
+  .steps h3 { font-size: 22px; color: var(--zz-papyrus); margin-bottom: 12px; }
+  .steps p { color: var(--zz-lichen); font-size: 15.5px; }
+  .steps .steps__decide { color: var(--zz-papyrus); }
+  .steps .ann { margin: 18px 0 0; }
+  .guard { background: var(--zz-temple-night); }
+  .guard__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 60px; align-items: start; }
+  .guard h2 { font-size: clamp(30px, 4vw, 44px); color: var(--zz-verdigris); margin: 14px 0 16px; }
+  .guard__lead { color: var(--zz-lichen); }
+  .guard__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .guard__list li { padding: 22px 24px; border-radius: 14px; background: var(--zz-glass); border-left: 2px solid var(--zz-verdigris); }
+  .guard__list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .guard__list h3 { font-size: 17px; color: var(--zz-papyrus); margin-bottom: 8px; }
+  .guard__list p { color: var(--zz-lichen); font-size: 15px; margin: 0; }
+  .proof { background: var(--zz-abyss); }
+  .proof__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .proof h2 { font-size: clamp(30px, 4vw, 44px); color: var(--zz-verdigris); margin: 14px 0 18px; }
+  .proof p { color: var(--zz-lichen); }
+  .proof__links { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+  .proof__links a { color: var(--zz-glow); font-weight: 600; text-decoration: none; }
+  .faq { background: var(--zz-temple-night); }
+  .faq__inner { max-width: 860px; }
+  .faq h2 { font-size: clamp(28px, 3.6vw, 40px); color: var(--zz-verdigris); margin-bottom: 28px; }
+  .faq details { border-top: 1px solid var(--zz-line-faint); }
+  .faq details:last-child { border-bottom: 1px solid var(--zz-line-faint); }
+  .faq summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative; font: 600 18px var(--zz-font-heading); color: var(--zz-papyrus); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 6px; top: 16px; font-size: 24px; color: var(--zz-verdigris); transition: transform 0.2s ease; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { color: var(--zz-lichen); margin: 0 0 22px; max-width: 760px; }
+  .next { background: var(--zz-deep-patina); text-align: center; }
+  .next__inner { max-width: 720px; }
+  .next .ann { color: var(--zz-verdigris); }
+  .next h2 { font-size: clamp(30px, 4vw, 46px); color: var(--zz-papyrus); margin: 14px 0 14px; }
+  .next p { color: var(--zz-papyrus); opacity: 0.85; }
+  .next .hero-btns { justify-content: center; }
+  @media (max-width: 1000px) { .uses__grid { grid-template-columns: 1fr 1fr; } .steps__row { grid-template-columns: 1fr; } .guard__grid, .proof__grid { grid-template-columns: 1fr; gap: 36px; } }
+  @media (max-width: 640px) { .uses__grid, .guard__list { grid-template-columns: 1fr; } }
+</style>
