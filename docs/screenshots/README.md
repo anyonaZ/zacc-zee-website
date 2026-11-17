@@ -9,12 +9,12 @@ File names start with the screen size: `desk-` is 1440 Ã— 900, `phone-` is 390 Ã
 | Folder | Project | Before publishing |
 |---|---|---|
 | `i12farm/` | i12farm | `desk-farm*` and `phone-farm` show the seed farm with a real farmer's name: do not publish them. Everything else is demo data |
-| `crm/` | Switchlink field-sales CRM | Switchlink's name and logo are in the sidebar. Publish only with Switchlink's permission, or remove the logo and name |
+| `crm/` | Field-sales CRM (built for Switchlink) | Shown without the client's identity: Switchlink's logo and name were replaced with a ZaccZee logo and "Field Sales CRM" in every screenshot (17 Nov 2026). Ready |
 | `hypolab/` | HYPOLAB (sandbox mode) | Ready |
 | `phoenix/` | Phoenix Finance website | The contact page shows Zacc's phone and email; fine for his own site |
 | `advisor/` | Insurance advisor website | Do not use `*get-a-quote*` until the quote page is fixed (raw code shows at the top) |
 | `pos/` | Point of sale | Ready |
 | `plate-detection/` | Licence-plate detection | Training curves only. The prediction grid is deliberately left out: it shows real number plates on watermarked listing photos |
-| `from-zacc/` | Alpha Harness Lean, i12farm map | Alpha Harness screens show Zacc's name and email in the footer and live account figures: crop the footer, and prefer the Research Labs and Tools screens. The i12farm map screens show Zacc's signed-in name in the header: crop it |
+| `from-zacc/` | Alpha Harness Lean, i12farm map, HYPOLAB on the tablet | Alpha Harness screens show Zacc's name and email in the footer and live account figures: crop the footer, and prefer the Research Labs and Tools screens. The i12farm map screens show Zacc's signed-in name in the header: crop it. HYPOLAB tablet screens are in Live mode: `cards` and `leads` are safe; `week` and `journal` show real account figures, and `data` and `drafts` show BRAIN dataset and card names, so hold those until it is decided what may be said about BRAIN |
 
-Still wanted from Zacc: HypoLab on the tablet, and a photo of a printed POS receipt.
+Not available for now: a photo of a printed POS receipt.

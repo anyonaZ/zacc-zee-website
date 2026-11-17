@@ -1,0 +1,50 @@
+---
+import { headerLinks } from "../config/nav";
+
+interface Props {
+  current: string;
+  heroLogo: boolean;
+}
+const { current, heroLogo } = Astro.props;
+const isCurrent = (href: string) => current === href || current.startsWith(`${href}/`);
+---
+<header class="top">
+  <div class="top__inner">
+    <a class="top__home" href="/" aria-label="ZaccZee Tech, home">
+      {heroLogo ? (
+        <span class="top__word">ZACCZEE · TECH</span>
+      ) : (
+        <img src="/brand/logo-dark.svg" alt="" width="150" height="30" class="top__logo" />
+      )}
+    </a>
+    <nav class="top__nav" aria-label="Main">
+      {headerLinks.map((l) => (
+        <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>{l.label}</a>
+      ))}
+    </nav>
+    <a class="cart cart--line cart--small top__cta" href="/start">Start a project</a>
+  </div>
+</header>
+
+<style>
+  .top { position: absolute; inset: 0 0 auto 0; z-index: 30; }
+  .top__inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 84px;
+    padding-inline: var(--gutter);
+    padding-right: calc(var(--gutter) + 56px);
+  }
+  .top__home { text-decoration: none; display: inline-flex; align-items: center; }
+  .top__word { font: 700 14px var(--zz-font-heading); letter-spacing: 0.34em; color: var(--zz-verdigris); }
+  .top__logo { height: 30px; width: auto; }
+  .top__nav { margin-left: auto; display: flex; gap: 28px; font-size: 14.5px; }
+  .top__nav a { color: var(--zz-lichen); text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; }
+  .top__nav a:hover { color: var(--zz-glow); }
+  .top__nav a[aria-current="page"] { color: var(--zz-glow); border-bottom-color: rgba(184, 240, 222, 0.5); }
+  @media (max-width: 960px) {
+    .top__inner { height: 68px; padding-right: var(--gutter); }
+    .top__nav, .top__cta { display: none; }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+// A plain placeholder for a page that is not built yet, so no link on the site is broken.
+import { contact } from "../config/site";
+
+interface Props {
+  title: string;
+  lead: string;
+  phase: number;
+}
+const { title, lead, phase } = Astro.props;
+---
+<section class="stub">
+  <div class="wrap stub__inner">
+    <p class="ann">Being built · phase {phase}</p>
+    <h1>{title}</h1>
+    <p class="stub__lead">{lead}</p>
+    <p class="stub__note">This page is still being built. In the meantime, the quickest way to reach us is below.</p>
+    <div class="stub__btns">
+      {contact.whatsappUrl && <a class="cart cart--gold" href={contact.whatsappUrl} rel="noopener">Message on WhatsApp</a>}
+      {contact.emailUrl && <a class="cart cart--line" href={contact.emailUrl}>Email us</a>}
+      <a class="cart cart--line" href="/">Back to home</a>
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .stub { min-height: 80svh; padding: 170px 0 90px; background: radial-gradient(800px 500px at 70% 30%, rgba(22, 64, 60, 0.5), transparent 70%), var(--zz-abyss); }
+  .stub__inner { max-width: 760px; }
+  .stub h1 { font-size: clamp(38px, 5vw, 60px); color: var(--zz-verdigris); margin: 16px 0 18px; }
+  .stub__lead { font-size: 19px; color: var(--zz-papyrus); }
+  .stub__note { color: var(--zz-lichen); }
+  .stub__btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+</style>

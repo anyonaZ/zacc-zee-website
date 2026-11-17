@@ -1,0 +1,62 @@
+---
+const services = [
+  {
+    n: "01",
+    title: "Products and platforms",
+    text: "Web apps, Android apps and back-office systems, from first sketch to launch.",
+    items: ["Marketplaces and booking", "M-Pesa and bank payments", "CRMs and internal tools"],
+  },
+  {
+    n: "02",
+    title: "AI agents and automation",
+    text: "AI set up inside the way your company already works, with people in control.",
+    items: ["Customer and sales assistants", "Reading documents and statements", "Research and reporting agents"],
+  },
+  {
+    n: "03",
+    title: "Data and analytics",
+    text: "Turn sales, stock and payment records into decisions you can act on this week.",
+    items: ["Profit leaks and fraud signals", "Health scores and forecasts", "Branded client reports"],
+  },
+];
+---
+<section class="section services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="services-title">Three ways we help a business grow</h2>
+      <p>One team for the product, the data behind it and the AI that makes it faster.</p>
+    </div>
+    <ul class="cards">
+      {services.map((s) => (
+        <li class="card">
+          <span class="card__n">{s.n}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+          <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+        </li>
+      ))}
+    </ul>
+    <p class="services__more"><a href="/services">All services →</a></p>
+  </div>
+</section>
+
+<style>
+  .services { background: var(--zz-temple-night); }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card {
+    position: relative; padding: 30px; border-radius: var(--radius); overflow: hidden;
+    background: var(--zz-glass); border: 1px solid rgba(158, 216, 198, 0.14);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .card:hover { border-color: rgba(184, 240, 222, 0.4); box-shadow: 0 0 60px -20px rgba(158, 216, 198, 0.35); }
+  .card__n { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; margin-bottom: 22px; background: rgba(158,216,198,.08); border: 1px solid rgba(158,216,198,.2); color: var(--zz-glow); font: 700 16px var(--zz-font-heading); }
+  .card h3 { font-size: 22px; color: var(--zz-papyrus); margin-bottom: 10px; }
+  .card p { color: var(--zz-lichen); font-size: 16px; margin-bottom: 18px; }
+  .card ul { list-style: none; margin: 0; padding: 0; font-size: 14.5px; color: var(--zz-verdigris); }
+  .card ul li { padding: 7px 0; border-top: 1px solid rgba(158,216,198,.1); }
+  .services__more { margin: 28px 0 0; }
+  .services__more a { color: var(--zz-verdigris); text-decoration: none; font-weight: 600; }
+  .services__more a:hover { color: var(--zz-glow); }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+</style>

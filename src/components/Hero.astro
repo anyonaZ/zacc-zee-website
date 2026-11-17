@@ -1,0 +1,123 @@
+---
+// Home hero: the survey-drawn pyramid with its gilded capstone (the one gold on this
+// screen), hieroglyph rain falling only inside it, muon specks in the dark, and the
+// headline translating itself from hieroglyphs (see scripts/rosetta.ts).
+---
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="hero__muons" data-muons aria-hidden="true"></canvas>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="ann hero__eyebrow">Software · Data · AI — Kenya and beyond</p>
+      <h1 id="hero-title" data-rosetta>We build the systems your business will <em>run on</em>.</h1>
+      <p class="hero__lead">Web and mobile apps, payment platforms and AI agents for companies that plan to grow. Built in clear phases and handed over with everything you need.</p>
+      <div class="hero__ctas">
+        <a class="cart cart--glow" href="/start">Start a project</a>
+        <a class="cart cart--line" href="/work">See the work</a>
+      </div>
+    </div>
+
+    <figure class="pyr" aria-label="ZaccZee Tech. The Tech you need is with us">
+      <div class="pyr__box">
+        <canvas class="pyr__rain" data-rain aria-hidden="true"></canvas>
+        <svg class="pyr__draw" viewBox="0 0 820 560" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="hero-gold" x1="0" x2="1"><stop offset="0" stop-color="#9C7428" /><stop offset=".5" stop-color="#F3D98B" /><stop offset=".62" stop-color="#FFF1BF" /><stop offset="1" stop-color="#D9B04C" /></linearGradient>
+            <radialGradient id="hero-halo"><stop offset="0" stop-color="#F3D98B" stop-opacity=".5" /><stop offset="1" stop-color="#F3D98B" stop-opacity="0" /></radialGradient>
+            <clipPath id="hero-tri"><path d="M410 0 L820 522 L0 522 Z" /></clipPath>
+          </defs>
+          <g clip-path="url(#hero-tri)" stroke="rgba(158,216,198,.07)">
+            {Array.from({ length: 19 }, (_, i) => <line x1="0" x2="820" y1={30 + i * 26} y2={30 + i * 26} />)}
+          </g>
+          <path d="M410 0 L820 522 L0 522 Z" fill="none" stroke="rgba(158,216,198,.55)" stroke-width="1.2" vector-effect="non-scaling-stroke" />
+          <line x1="410" y1="0" x2="410" y2="522" stroke="rgba(158,216,198,.14)" stroke-dasharray="2 6" vector-effect="non-scaling-stroke" />
+          <circle cx="410" cy="20" r="80" fill="url(#hero-halo)" class="pyr__halo" />
+          <path d="M410 0 L432 28 L388 28 Z" fill="url(#hero-gold)" class="pyr__cap" />
+        </svg>
+        <div class="pyr__mark">
+          <img src="/brand/logo-dark.svg" alt="ZaccZee Tech" width="340" height="68" fetchpriority="high" />
+          <p class="pyr__tag">The Tech you need is with us</p>
+        </div>
+      </div>
+      <!-- annotations outside the stone -->
+      <svg class="pyr__notes" viewBox="0 0 820 640" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="-120" y1="522" x2="980" y2="522" stroke="rgba(158,216,198,.35)" vector-effect="non-scaling-stroke" />
+        <path d="M70 522 A70 70 0 0 0 43 466" fill="none" stroke="rgba(158,216,198,.45)" vector-effect="non-scaling-stroke" />
+        <path d="M270 522 L322 562 L408 562" fill="none" stroke="rgba(158,216,198,.2)" stroke-dasharray="3 5" vector-effect="non-scaling-stroke" />
+        <rect x="408" y="552" width="44" height="18" fill="none" stroke="rgba(158,216,198,.2)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" />
+        <line x1="0" y1="600" x2="820" y2="600" stroke="rgba(158,216,198,.22)" vector-effect="non-scaling-stroke" />
+        <line x1="0" y1="592" x2="0" y2="608" stroke="rgba(158,216,198,.22)" vector-effect="non-scaling-stroke" />
+        <line x1="820" y1="592" x2="820" y2="608" stroke="rgba(158,216,198,.22)" vector-effect="non-scaling-stroke" />
+      </svg>
+      <span class="pyr__angle ann">51°50′</span>
+      <span class="pyr__ground ann">Ground</span>
+      <span class="pyr__stars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </figure>
+  </div>
+  <div class="wrap hero__proof">
+    <span class="ann">Recent work</span>
+    <span>M-Pesa marketplace</span>
+    <span>Field-sales CRM</span>
+    <span>Research AI agents</span>
+    <span>Android research app</span>
+  </div>
+  <p class="hero__descend ann" aria-hidden="true">Descend ↓</p>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: max(100svh, 760px);
+    padding: 150px 0 60px;
+    overflow: hidden;
+    background:
+      radial-gradient(900px 600px at 68% 55%, rgba(26, 107, 95, 0.3), transparent 65%),
+      radial-gradient(700px 500px at 8% 8%, rgba(22, 64, 60, 0.45), transparent 70%),
+      var(--zz-abyss);
+  }
+  .hero__muons { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: center; }
+  .hero__eyebrow { margin-bottom: 24px; }
+  .hero h1 { font-size: clamp(40px, 5.2vw, 66px); line-height: 1.02; letter-spacing: -0.025em; color: var(--zz-papyrus); max-width: 560px; }
+  .hero h1 em { font-style: normal; color: var(--zz-glow); text-shadow: 0 0 30px rgba(158, 216, 198, 0.35); }
+  .hero__lead { font-size: clamp(17px, 1.4vw, 19px); color: var(--zz-lichen); max-width: 480px; margin: 26px 0 36px; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  .pyr { position: relative; margin: 0; padding: 0 0 120px; }
+  .pyr__box { position: relative; aspect-ratio: 820 / 522; }
+  .pyr__rain { position: absolute; inset: 0; width: 100%; height: 100%; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: rgba(12, 31, 30, 0.55); }
+  .pyr__draw { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .pyr__cap { filter: drop-shadow(0 0 6px rgba(255, 241, 191, 0.55)); }
+  .pyr__halo { animation: halo 6s ease-in-out infinite; transform-origin: 410px 20px; }
+  @keyframes halo { 50% { opacity: 0.55; } }
+  .pyr__mark { position: absolute; left: 50%; bottom: 13%; transform: translateX(-50%); width: 46%; text-align: center; }
+  .pyr__mark img { width: 100%; height: auto; filter: drop-shadow(0 0 30px rgba(158, 216, 198, 0.25)); }
+  .pyr__tag { margin: 12px 0 0; font: 500 clamp(9px, 0.85vw, 11.5px) var(--zz-font-heading); letter-spacing: 0.36em; text-transform: uppercase; color: var(--zz-verdigris); white-space: nowrap; }
+  .pyr__notes { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 820 / 640; height: auto; overflow: visible; pointer-events: none; }
+  .pyr__angle { position: absolute; left: 10.5%; top: calc(100% - 120px - 7%); font-size: 10px; letter-spacing: 0.12em; }
+  .pyr__ground { position: absolute; right: -40px; top: calc(100% - 120px + 6px); font-size: 9.5px; }
+  .pyr__stars { position: absolute; right: -10px; top: -60px; width: 40px; height: 24px; }
+  .pyr__stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--zz-glow); box-shadow: 0 0 6px var(--zz-glow); }
+  .pyr__stars i:nth-child(1) { left: 0; top: 18px; }
+  .pyr__stars i:nth-child(2) { left: 14px; top: 10px; }
+  .pyr__stars i:nth-child(3) { left: 29px; top: 2px; }
+
+  .hero__proof { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 8px; font: 600 13.5px var(--zz-font-body); color: var(--zz-papyrus); }
+  .hero__proof .ann { color: rgba(169, 184, 180, 0.7); }
+  .hero__descend { position: absolute; left: var(--gutter); bottom: 22px; }
+
+  @media (max-width: 960px) {
+    .hero { padding-top: 92px; min-height: auto; }
+    .hero__grid { grid-template-columns: 1fr; gap: 8px; }
+    .pyr { order: -1; padding-bottom: 40px; width: min(100%, 520px); margin-inline: auto; }
+    .pyr__notes, .pyr__angle, .pyr__ground, .pyr__stars { display: none; }
+    .pyr__mark { width: 58%; }
+    .hero__ctas .cart { flex: 1 1 100%; }
+    .hero__proof { display: none; }
+    .hero__descend { display: none; }
+  }
+</style>
+
+<script>
+  import { startHero } from "../scripts/hero";
+  startHero();
+</script>

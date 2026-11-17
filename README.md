@@ -2,16 +2,38 @@
 
 The company website for ZaccZee Tech: a portfolio that wins clients for app builds and AI adoption, with a hidden labyrinth inside it.
 
-**Status:** plans approved on 17 November 2026; building starts with phase 1. No site code yet.
+**Status:** phase 1 (foundation and home page) built; see [HANDOFF.md](HANDOFF.md) for where things stand.
 
+- [HANDOFF.md](HANDOFF.md): read first. State, rules, structure and next steps.
 - [docs/plans](docs/plans): the build plans, the decision record and the mock-ups. Start with [DECISIONS.md](docs/plans/DECISIONS.md).
 - [docs/screenshots](docs/screenshots): project screenshots for the case studies, with notes on what may be published.
 
-Brand files (logos, colours, fonts, voice rules and contact details) come from the private repository [anyonaZ/zacc-zee-brand](https://github.com/anyonaZ/zacc-zee-brand).
+## Run it on your laptop
 
-## Planned technology
+You need Node 22 or newer, and the private brand repository cloned **next to** this one:
 
-Astro (static pages), plain CSS with the brand tokens, hosted on Cloudflare Pages. Free plans only for now.
+```bash
+git clone https://github.com/anyonaZ/zacc-zee-brand ../zacc-zee-brand
+npm install
+npm run brand     # copies logos and colours, writes contact details to .env.local
+npm run dev       # http://localhost:4321
+```
+
+Other commands:
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Builds the site into `dist/` |
+| `npm run preview` | Serves the built site |
+| `npm run check` | Type and template checks |
+| `BRAND_DIR=/path npm run brand` | Uses a brand repository somewhere else |
+
+Contact details never go into this repository. `npm run brand` writes them to `.env.local`, which Git ignores.
+
+## Hosting (Cloudflare Pages, free plan)
+
+- Build command `npm run build`, output folder `dist`, Node version 22.
+- Environment variables, copied from `contact.yml` in the brand repo: `PUBLIC_CONTACT_COMPANY`, `PUBLIC_CONTACT_PHONE`, `PUBLIC_CONTACT_EMAIL`, and when they are filled in, `PUBLIC_CONTACT_WHATSAPP`, `PUBLIC_CONTACT_WEBSITE`, `PUBLIC_CONTACT_ADDRESS`. Add `SITE_URL` once the domain is bought.
 
 ## Hidden content
 

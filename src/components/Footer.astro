@@ -1,0 +1,83 @@
+---
+import { contact, detailsLine, site } from "../config/site";
+import { courses } from "../config/nav";
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <img src="/brand/icon-dark.svg" alt="" width="64" height="64" class="foot__icon" />
+      <p class="foot__tag">{site.tagline}</p>
+      <p class="foot__lead">Web and mobile apps, payment platforms, data and AI agents, built in clear phases.</p>
+    </div>
+    <nav class="foot__links" aria-label="Footer">
+      <p class="ann">Pages</p>
+      <ul>
+        {courses.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+        <li><a href="/privacy">Privacy</a></li>
+      </ul>
+    </nav>
+    <div class="foot__contact">
+      <p class="ann">Talk to us</p>
+      <ul>
+        {contact.whatsappUrl && <li><a href={contact.whatsappUrl} rel="noopener">WhatsApp</a></li>}
+        {contact.emailUrl && <li><a href={contact.emailUrl}>{contact.email}</a></li>}
+        {contact.phoneUrl && <li><a href={contact.phoneUrl}>{contact.phone}</a></li>}
+      </ul>
+    </div>
+    <div class="foot__moon" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="40" height="40" class="moon" data-moon>
+        <circle cx="20" cy="20" r="15" fill="rgba(158,216,198,.08)" stroke="rgba(158,216,198,.35)" />
+        <path data-moon-lit d="" fill="rgba(184,240,222,.55)" />
+      </svg>
+      <p class="ann" data-moon-label>Moon</p>
+    </div>
+  </div>
+  <div class="wrap foot__base">
+    <p>{detailsLine}</p>
+    <p>© {year} {contact.company}</p>
+  </div>
+</footer>
+
+<style>
+  .foot { border-top: 1px solid var(--zz-line-faint); background: #050d0c; padding: 64px 0 120px; margin-top: 40px; }
+  .foot__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 40px; }
+  .foot__icon { width: 56px; height: auto; margin-bottom: 18px; }
+  .foot__tag { font: 500 12px var(--zz-font-heading); letter-spacing: .32em; text-transform: uppercase; color: var(--zz-verdigris); margin-bottom: 10px; }
+  .foot__lead { color: var(--zz-lichen); max-width: 320px; font-size: 15px; }
+  .foot ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+  .foot a { color: var(--zz-lichen); text-decoration: none; font-size: 15px; }
+  .foot a:hover { color: var(--zz-glow); }
+  .foot__moon { text-align: center; }
+  .foot__moon .moon { margin: 0 auto 10px; }
+  .foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--zz-line-faint); font-size: 13px; color: rgba(169,184,180,.75); }
+  .foot__base p { margin: 0; }
+  @media (max-width: 860px) {
+    .foot__grid { grid-template-columns: 1fr 1fr; }
+    .foot__brand { grid-column: 1 / -1; }
+  }
+</style>
+
+<script>
+  // The real phase of the moon tonight. (In phase 5 the full moon also opens a door.)
+  const SYNODIC = 29.530588853;
+  const KNOWN_NEW = Date.UTC(2000, 0, 6, 18, 14) / 86400000; // a new moon, in days since 1970
+  const age = (((Date.now() / 86400000 - KNOWN_NEW) % SYNODIC) + SYNODIC) % SYNODIC;
+  const phase = age / SYNODIC; // 0 new, 0.5 full
+  const lit = document.querySelector<SVGPathElement>("[data-moon-lit]");
+  const label = document.querySelector<HTMLElement>("[data-moon-label]");
+  if (lit) {
+    const r = 15, cx = 20, cy = 20;
+    const waxing = phase < 0.5;
+    const k = Math.cos(phase * 2 * Math.PI); // 1 new, -1 full
+    const rx = Math.abs(k) * r;
+    // outer limb on the lit side, terminator as an ellipse
+    const sweepOuter = waxing ? 1 : 0;
+    const sweepInner = (waxing ? k > 0 : k < 0) ? 0 : 1;
+    lit.setAttribute("d", `M${cx} ${cy - r} A${r} ${r} 0 0 ${sweepOuter} ${cx} ${cy + r} A${rx} ${r} 0 0 ${sweepInner} ${cx} ${cy - r} Z`);
+  }
+  if (label) {
+    const names = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"];
+    label.textContent = names[Math.round(phase * 8) % 8];
+  }
+</script>

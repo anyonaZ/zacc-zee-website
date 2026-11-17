@@ -1,0 +1,81 @@
+---
+// The Hall of Records (home preview): projects as tall stone records with their screenshots
+// set into them. The pointer works as a torch: the record under it lights up.
+import { Image } from "astro:assets";
+import i12farm from "../assets/work/i12farm-prices.png";
+import crm from "../assets/work/crm-dashboard.png";
+import hypolab from "../assets/work/hypolab-cards.jpg";
+import phoenix from "../assets/work/phoenix-home.png";
+
+const records = [
+  { img: i12farm, alt: "i12farm market prices by county, on a phone", kind: "Agritech · Marketplace", title: "i12farm", text: "Every Kenyan farm on a map, with M-Pesa checkout and payouts to farmers." },
+  { img: crm, alt: "Field sales CRM home screen for a sales officer, on a phone", kind: "Fintech · CRM", title: "Field-sales CRM", text: "Accounts, KYC, credit products and a disbursement ledger for a sales team." },
+  { img: hypolab, alt: "HYPOLAB idea cards on an Android tablet", kind: "AI and agents · Research", title: "HYPOLAB", text: "An idea-first research workbench that runs on a laptop and a tablet." },
+  { img: phoenix, alt: "Phoenix Finance website home page, on a phone", kind: "Web · Lead generation", title: "Advisor websites", text: "Fast websites with spam-protected quote forms and email alerts." },
+];
+---
+<section class="section hall" aria-labelledby="hall-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="hall-title">Selected work</h2>
+      <p>Real systems, in production or pilot. Each case study shows the problem, what we built and how.</p>
+    </div>
+    <ul class="hall__row" data-hall>
+      {records.map((r) => (
+        <li class="stela">
+          <a href="/work" class="stela__link">
+            <div class="stela__slab">
+              <div class="stela__shot">
+                <Image src={r.img} alt={r.alt} widths={[280, 420, 560]} sizes="(max-width: 900px) 80vw, 280px" />
+              </div>
+            </div>
+            <span class="ann stela__kind">{r.kind}</span>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="hall__more"><a class="cart cart--line cart--small" href="/work">See all the work</a></p>
+  </div>
+</section>
+
+<style>
+  .hall { background: linear-gradient(180deg, #050d0c, #0a1a19 60%, #050d0c); }
+  .hall__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .stela__link { display: block; text-decoration: none; color: inherit; }
+  .stela__slab {
+    position: relative; aspect-ratio: 300 / 470; padding: 54px 18px 18px; overflow: hidden;
+    border-radius: 999px 999px 6px 6px / 160px 160px 6px 6px;
+    background: linear-gradient(180deg, #16302d, #0d2220);
+    border: 1px solid rgba(158, 216, 198, 0.16);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
+    transition: filter .35s ease, box-shadow .35s ease;
+  }
+  .stela__slab::before { content: ""; position: absolute; left: 50%; top: 20px; transform: translateX(-50%); width: 44px; height: 16px; border: 1px solid rgba(158,216,198,.3); border-radius: 999px; }
+  .stela__shot { height: 100%; border-radius: 4px; overflow: hidden; background: #0b1514; box-shadow: 0 0 0 1px rgba(158,216,198,.15); }
+  .stela__shot :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .stela__kind { display: block; margin-top: 18px; font-size: 10px; }
+  .stela h3 { font-size: 22px; margin: 8px 0 4px; color: var(--zz-papyrus); }
+  .stela p { margin: 0; color: var(--zz-lichen); font-size: 14.5px; line-height: 1.45; }
+  /* torch: when the pointer is in the hall, the record under it is lit and the rest dim */
+  .hall__row.lit .stela:not(.torch) .stela__slab { filter: brightness(0.45) saturate(0.6); }
+  .hall__row.lit .stela:not(.torch) h3, .hall__row.lit .stela:not(.torch) p { opacity: .5; }
+  .stela.torch .stela__slab { box-shadow: inset 0 0 60px rgba(0,0,0,.3), 0 0 80px -10px rgba(158,216,198,.3); }
+  .hall__more { margin: 36px 0 0; }
+  @media (max-width: 1000px) { .hall__row { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .hall__row { grid-template-columns: 1fr; } .stela__slab { aspect-ratio: 300 / 420; } }
+</style>
+
+<script>
+  const row = document.querySelector<HTMLElement>("[data-hall]");
+  if (row && window.matchMedia("(pointer: fine)").matches) {
+    const stelae = row.querySelectorAll<HTMLElement>(".stela");
+    stelae.forEach((s) => {
+      s.addEventListener("pointerenter", () => { row.classList.add("lit"); s.classList.add("torch"); });
+      s.addEventListener("pointerleave", () => { row.classList.remove("lit"); s.classList.remove("torch"); });
+      s.addEventListener("focusin", () => { row.classList.add("lit"); s.classList.add("torch"); });
+      s.addEventListener("focusout", () => { row.classList.remove("lit"); s.classList.remove("torch"); });
+    });
+  }
+</script>
