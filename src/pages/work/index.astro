@@ -1,0 +1,91 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Stela from "../../components/Stela.astro";
+import CallToAction from "../../components/CallToAction.astro";
+import { FILTERS } from "../../content.config";
+import plateCurves from "../../assets/cases/lab/plate-detection-curves.png";
+
+const records = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+const used = new Set(records.flatMap((r) => r.data.filters));
+const filters = Object.entries(FILTERS).filter(([k]) => used.has(k as keyof typeof FILTERS));
+---
+<Base title="Work" description="Case studies from ZaccZee Tech: a farm marketplace with M-Pesa payments, a fintech CRM, AI research agents, analytics, Android and web projects.">
+  <section class="work-hero">
+    <div class="wrap">
+      <p class="ann">The Hall of Records</p>
+      <h1 data-rosetta>Selected work</h1>
+      <p class="lead">Systems we have designed and built, in production, in pilot or in daily use. Each record shows the problem, what we built, how, and where it stands.</p>
+      <div class="filters" data-filter-bar hidden>
+        <span class="ann">Show</span>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        {filters.map(([k, label]) => <button type="button" data-filter={k} aria-pressed="false">{label}</button>)}
+        <span class="count ann" data-hall-count aria-live="polite">{records.length} records</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hall-full" aria-label="Case studies">
+    <div class="wrap">
+      <ul class="hall__row" data-hall>
+        {records.map((r) => (
+          <Stela href={`/work/${r.id}`} kind={r.data.kind} title={r.data.title} text={r.data.summary}
+            image={r.data.card ?? r.data.hero} wide={!r.data.card && Boolean(r.data.hero)} diagram={r.data.diagram} filters={r.data.filters} />
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="lab" aria-labelledby="lab-title">
+    <div class="wrap lab__grid">
+      <div>
+        <p class="ann">From the lab</p>
+        <h2 id="lab-title">Smaller experiments</h2>
+        <p>Not every project is a product. Some are how we learn a tool well before a client needs it.</p>
+        <p><a href="https://github.com/anyonaZ" rel="noopener">More on GitHub →</a></p>
+      </div>
+      <article class="lab__card">
+        <Image src={plateCurves} alt="Training and validation loss curves falling, and precision and recall rising, over 100 epochs" widths={[480, 720]} sizes="(max-width: 900px) 92vw, 520px" />
+        <div>
+          <h3>Licence-plate detection</h3>
+          <p>A YOLOv8 model fine-tuned to find number plates in photos of vehicles, trained for 100 epochs on a labelled set split 80/20 for training and validation. The curves show loss falling and precision and recall rising as it learns.</p>
+          <p class="lab__stack">Python · Ultralytics YOLOv8 · Jupyter</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <CallToAction />
+</Base>
+
+<style>
+  .work-hero { padding: 170px 0 40px; background: radial-gradient(800px 500px at 75% 10%, rgba(22, 64, 60, 0.5), transparent 70%), #050d0c; }
+  .work-hero h1 { font-size: clamp(44px, 6vw, 72px); color: var(--zz-verdigris); margin: 16px 0 18px; }
+  .lead { font-size: clamp(17px, 1.5vw, 19px); color: var(--zz-lichen); max-width: 620px; }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 34px; }
+  .filters[hidden] { display: none; }
+  .filters button { font: 500 13.5px var(--zz-font-body); padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(158, 216, 198, 0.22); background: none; color: var(--zz-lichen); cursor: pointer; }
+  .filters button:hover { color: var(--zz-glow); border-color: rgba(158, 216, 198, 0.5); }
+  .filters button[aria-pressed="true"] { background: rgba(158, 216, 198, 0.12); color: var(--zz-glow); border-color: rgba(158, 216, 198, 0.55); }
+  .filters .count { margin-left: auto; }
+  .hall-full { padding: 40px 0 100px; background: linear-gradient(180deg, #050d0c, #0a1a19 70%, #071312); }
+  .hall__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 46px 28px; }
+  .lab { padding: 90px 0; background: var(--zz-temple-night); }
+  .lab__grid { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 50px; align-items: start; }
+  .lab h2 { font-size: clamp(28px, 3.4vw, 38px); color: var(--zz-verdigris); margin: 14px 0 14px; }
+  .lab p { color: var(--zz-lichen); }
+  .lab a { color: var(--zz-verdigris); text-decoration: none; font-weight: 600; }
+  .lab__card { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding: 22px; border-radius: var(--radius); background: var(--zz-glass); border: 1px solid rgba(158, 216, 198, 0.14); }
+  .lab__card :global(img) { width: 100%; height: auto; border-radius: 8px; background: #fff; }
+  .lab__card h3 { font-size: 22px; color: var(--zz-papyrus); margin-bottom: 10px; }
+  .lab__card p { font-size: 15px; }
+  .lab__stack { font-size: 13px !important; color: rgba(158, 216, 198, 0.75) !important; }
+  @media (max-width: 1000px) { .hall__row { grid-template-columns: repeat(2, 1fr); } .lab__grid, .lab__card { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .hall__row { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  import { startHall } from "../../scripts/hall";
+  startHall();
+</script>

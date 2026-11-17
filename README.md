@@ -2,7 +2,7 @@
 
 The company website for ZaccZee Tech: a portfolio that wins clients for app builds and AI adoption, with a hidden labyrinth inside it.
 
-**Status:** phase 1 (foundation and home page) built; see [HANDOFF.md](HANDOFF.md) for where things stand.
+**Status:** phases 1 (foundation, home page) and 2 (Work and case studies) built; see [HANDOFF.md](HANDOFF.md) for where things stand.
 
 - [HANDOFF.md](HANDOFF.md): read first. State, rules, structure and next steps.
 - [docs/plans](docs/plans): the build plans, the decision record and the mock-ups. Start with [DECISIONS.md](docs/plans/DECISIONS.md).

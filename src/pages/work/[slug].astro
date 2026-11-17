@@ -1,0 +1,162 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Frame from "../../components/Frame.astro";
+import Diagram from "../../components/Diagram.astro";
+import { contact } from "../../config/site";
+
+export async function getStaticPaths() {
+  const all = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, next: all[(i + 1) % all.length] } }));
+}
+
+interface Props {
+  entry: CollectionEntry<"work">;
+  next: CollectionEntry<"work">;
+}
+const { entry, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const phones = d.gallery.filter((g) => g.frame === "phone" || g.frame === "tablet");
+const wide = d.gallery.filter((g) => g.frame !== "phone" && g.frame !== "tablet");
+---
+<Base title={d.title} description={d.summary}>
+  <article class="case">
+    <header class="case__hero">
+      <div class="wrap">
+        <nav class="crumbs ann" aria-label="Breadcrumb"><a href="/work">Work</a> <span aria-hidden="true">/</span> <span>{d.title}</span></nav>
+        <p class="ann case__kind">{d.kind}</p>
+        <h1 data-rosetta>{d.title}</h1>
+        <p class="case__summary">{d.summary}</p>
+        <dl class="facts">
+          <div><dt>Client</dt><dd>{d.client}</dd></div>
+          <div><dt>Role</dt><dd>{d.role}</dd></div>
+          <div><dt>When</dt><dd>{d.period}</dd></div>
+          <div><dt>Where it stands</dt><dd>{d.status}</dd></div>
+        </dl>
+        <ul class="stack" aria-label="Built with">{d.stack.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="wrap case__cover">
+        {d.hero ? (
+          <Frame src={d.hero.src} alt={d.hero.alt} frame={d.hero.frame} eager />
+        ) : d.diagram ? (
+          <div class="case__diagram"><Diagram kind={d.diagram} /></div>
+        ) : d.card ? (
+          <Frame src={d.card.src} alt={d.card.alt} frame="phone" eager />
+        ) : null}
+      </div>
+    </header>
+
+    <div class="case__sheet">
+      <div class="wrap case__grid">
+        <div class="prose">
+          <Content />
+        </div>
+        <aside class="glance" aria-label="At a glance">
+          <p class="ann">At a glance</p>
+          <ul>{d.outcomes.map((o) => <li>{o}</li>)}</ul>
+          {d.links.length > 0 && (
+            <ul class="links">{d.links.map((l) => <li><a href={l.href} rel="noopener">{l.label} →</a></li>)}</ul>
+          )}
+        </aside>
+      </div>
+
+      {d.gallery.length > 0 && (
+        <section class="wrap gallery" aria-labelledby="screens-title">
+          <h2 id="screens-title">Screens</h2>
+          {wide.length > 0 && <div class="gallery__wide">{wide.map((g) => <Frame src={g.src} alt={g.alt} frame={g.frame} caption={g.caption} />)}</div>}
+          {phones.length > 0 && <div class="gallery__phones">{phones.map((g) => <Frame src={g.src} alt={g.alt} frame={g.frame} caption={g.caption} />)}</div>}
+        </section>
+      )}
+
+      {(d.note || d.credit) && (
+        <div class="wrap notes">
+          {d.note && <p>{d.note}</p>}
+          {d.credit && <p>{d.credit}</p>}
+        </div>
+      )}
+    </div>
+
+    <footer class="case__next">
+      <div class="wrap case__next-grid">
+        <div>
+          <p class="ann">Want something like this?</p>
+          <h2>Tell us what you want to build.</h2>
+          <div class="btns">
+            <a class="cart cart--gold" href="/start">Start a project</a>
+            {contact.whatsappUrl && <a class="cart cart--line" href={contact.whatsappUrl} rel="noopener">Message on WhatsApp</a>}
+          </div>
+        </div>
+        <a class="next" href={`/work/${next.id}`}>
+          <span class="ann">Next record</span>
+          <span class="next__title">{next.data.title} →</span>
+          <span class="next__kind">{next.data.kind}</span>
+        </a>
+      </div>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .case__hero { padding: 150px 0 0; background: radial-gradient(900px 520px at 80% 0%, rgba(22, 64, 60, 0.55), transparent 70%), #050d0c; }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .crumbs a:hover { color: var(--zz-glow); }
+  .case__kind { margin-top: 28px; }
+  .case h1 { font-size: clamp(44px, 6.4vw, 80px); color: var(--zz-verdigris); margin: 12px 0 16px; }
+  .case__summary { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; color: var(--zz-papyrus); max-width: 760px; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 36px 0 22px; border-top: 1px solid var(--zz-line-faint); }
+  .facts div { padding: 16px 20px 16px 0; border-bottom: 1px solid var(--zz-line-faint); }
+  .facts dt { font: 500 10.5px var(--zz-font-heading); letter-spacing: 0.24em; text-transform: uppercase; color: rgba(158, 216, 198, 0.62); margin-bottom: 6px; }
+  .facts dd { margin: 0; color: var(--zz-papyrus); font-size: 15px; line-height: 1.45; }
+  .stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .stack li { font-size: 13px; color: var(--zz-lichen); border: 1px solid rgba(158, 216, 198, 0.2); border-radius: 6px; padding: 4px 10px; }
+  .case__cover { position: relative; z-index: 1; margin-top: 52px; margin-bottom: -120px; }
+  .case__diagram { max-width: 460px; margin: 0 auto; padding: 30px; border-radius: var(--radius); background: var(--zz-temple-night); border: 1px solid var(--zz-line-faint); }
+
+  /* the reading area: papyrus, as the brand guide asks for long reading */
+  .case__sheet { background: var(--zz-papyrus); color: var(--zz-ink); padding: 180px 0 80px; --fr-caption: var(--zz-stone); }
+  .case__grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: start; }
+  .prose { font-size: 18px; line-height: 1.72; max-width: 720px; }
+  .prose :global(h2) { font-size: 28px; color: var(--zz-oxide-teal); margin: 44px 0 14px; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 18px; }
+  .prose :global(li) { margin-bottom: 8px; }
+  .prose :global(strong) { color: var(--zz-deep-patina); }
+  .prose :global(table) { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 24px; }
+  .prose :global(th) { background: var(--zz-deep-patina); color: #fff; text-align: left; padding: 10px 12px; font-weight: 600; }
+  .prose :global(td) { padding: 10px 12px; border-bottom: 1px solid var(--zz-mist); vertical-align: top; }
+  .prose :global(tr:nth-child(even) td) { background: rgba(217, 224, 221, 0.45); }
+  .glance { position: sticky; top: 30px; padding: 24px 24px 18px; border-left: 2px solid var(--zz-aged-gold); background: rgba(255, 255, 255, 0.55); border-radius: 0 12px 12px 0; }
+  .glance .ann { color: var(--zz-aged-gold); }
+  .glance ul { list-style: none; margin: 14px 0 0; padding: 0; }
+  .glance li { padding: 10px 0; border-top: 1px solid var(--zz-mist); font-size: 15px; line-height: 1.5; }
+  .glance .links li { border: 0; padding: 6px 0; }
+  .glance a { color: var(--zz-oxide-teal); font-weight: 600; text-decoration: none; }
+  .glance a:hover { text-decoration: underline; }
+  .gallery { margin-top: 70px; }
+  .gallery h2 { font-size: 28px; color: var(--zz-oxide-teal); margin-bottom: 26px; }
+  .gallery__wide { display: grid; gap: 40px; }
+  .gallery__phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px 24px; margin-top: 50px; }
+  .notes { margin-top: 40px; font-size: 14px; color: var(--zz-stone); }
+  .notes p { margin: 0 0 6px; }
+  .case__next { padding: 90px 0; background: var(--zz-deep-patina); }
+  .case__next .ann { color: var(--zz-verdigris); }
+  .case__next-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+  .case__next h2 { font-size: clamp(28px, 3.6vw, 40px); color: var(--zz-papyrus); margin: 12px 0 26px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  .next { display: grid; gap: 8px; padding: 26px 28px; border-radius: var(--radius); border: 1px solid rgba(158, 216, 198, 0.25); text-decoration: none; background: rgba(7, 19, 18, 0.35); }
+  .next:hover { border-color: rgba(184, 240, 222, 0.6); }
+  .next__title { font: 700 26px var(--zz-font-heading); color: var(--zz-glow); }
+  .next__kind { color: var(--zz-lichen); font-size: 14px; }
+  @media (max-width: 1000px) {
+    .facts { grid-template-columns: 1fr 1fr; }
+    .case__grid { grid-template-columns: 1fr; gap: 36px; }
+    .glance { position: static; }
+    .case__next-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .facts { grid-template-columns: 1fr; }
+    .case__cover { margin-bottom: -60px; }
+    .case__sheet { padding-top: 110px; }
+  }
+</style>
