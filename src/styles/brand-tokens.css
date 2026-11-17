@@ -1,0 +1,38 @@
+/* ZaccZee Tech brand colours. See docs/colours.md for usage. */
+:root {
+  --zz-temple-night: #0C1F1E; /* main dark ground */
+  --zz-deep-patina: #16403C;  /* cards on dark, table headers, headings on light */
+  --zz-verdigris: #9ED8C6;    /* logo colour; headings and links on dark only */
+  --zz-oxide-teal: #1A6B5F;   /* headings, links, buttons on light */
+  --zz-sun-gold: #D9B04C;     /* the spark, on dark only */
+  --zz-aged-gold: #7D5F1A;    /* gold for light backgrounds */
+  --zz-papyrus: #F4EFE4;      /* light ground; text on dark */
+  --zz-ink: #14201F;          /* body text on light */
+  --zz-stone: #5F6B69;        /* captions and secondary text on light */
+  --zz-mist: #D9E0DD;         /* borders, dividers, table stripes */
+
+  --zz-font-heading: "Space Grotesk", Arial, sans-serif;
+  --zz-font-body: "Inter", Arial, sans-serif;
+}
+
+/* Dark sections: hero, navigation, footer */
+.zz-dark {
+  background: var(--zz-temple-night);
+  color: var(--zz-papyrus);
+  --zz-heading: var(--zz-verdigris);
+  --zz-link: var(--zz-verdigris);
+  --zz-surface: var(--zz-deep-patina);
+  --zz-button-bg: var(--zz-sun-gold);
+  --zz-button-text: var(--zz-temple-night);
+}
+
+/* Light sections: reading content, pricing, forms */
+.zz-light {
+  background: var(--zz-papyrus);
+  color: var(--zz-ink);
+  --zz-heading: var(--zz-deep-patina);
+  --zz-link: var(--zz-oxide-teal);
+  --zz-surface: #FFFFFF;
+  --zz-button-bg: var(--zz-oxide-teal);
+  --zz-button-text: #FFFFFF;
+}

@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Page not found" description="This page does not exist.">
+  <section class="lost">
+    <div class="wrap">
+      <p class="ann">404 · This passage has collapsed</p>
+      <h1>We could not find that page.</h1>
+      <p>It may have moved, or the link may be wrong. These will take you somewhere useful:</p>
+      <div class="btns">
+        <a class="cart cart--glow" href="/">Back to home</a>
+        <a class="cart cart--line" href="/work">See the work</a>
+        <a class="cart cart--line" href="/start">Start a project</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .lost { min-height: 80svh; padding: 180px 0 90px; background: radial-gradient(700px 500px at 30% 30%, rgba(22, 64, 60, 0.45), transparent 70%), #040b0a; }
+  .lost h1 { font-size: clamp(36px, 5vw, 58px); color: var(--zz-verdigris); margin: 16px 0 18px; max-width: 760px; }
+  .lost p { color: var(--zz-lichen); max-width: 560px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+</style>

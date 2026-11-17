@@ -1,0 +1,22 @@
+---
+import { contact } from "../config/site";
+---
+<section class="section cta course" aria-labelledby="cta-title">
+  <div class="wrap cta__inner">
+    <p class="ann">The entrance</p>
+    <h2 id="cta-title">Have something in mind?</h2>
+    <p class="cta__lead">Tell us about it in four short steps, or send a WhatsApp message. You will hear back within one working day.</p>
+    <div class="cta__btns">
+      <a class="cart cart--gold" href="/start">Start a project</a>
+      {contact.whatsappUrl && <a class="cart cart--line" href={contact.whatsappUrl} rel="noopener">Message on WhatsApp</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { background: radial-gradient(600px 300px at 50% 0%, rgba(158, 216, 198, 0.1), transparent 70%), var(--zz-deep-patina); text-align: center; }
+  .cta__inner { max-width: 720px; }
+  .cta h2 { font-size: clamp(32px, 4.4vw, 52px); color: var(--zz-papyrus); margin: 14px 0 16px; }
+  .cta__lead { color: var(--zz-lichen); font-size: 18px; margin: 0 auto 32px; max-width: 540px; }
+  .cta__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+</style>
