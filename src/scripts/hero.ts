@@ -1,7 +1,9 @@
 // Home hero animation: hieroglyph rain inside the pyramid and muon specks in the dark.
 // Brand rule: every rain column is one of the founder's names, read top to bottom.
-// Stops for reduced motion and data saving (one still frame is drawn instead),
+// Stops for reduced motion, data saving and Quiet mode (one still frame is drawn instead),
 // and pauses whenever the hero is off screen or the tab is hidden.
+
+import { calm, onModes } from "./prefs";
 
 const NAMES = ["𓊃𓄿𓂧𓂧𓍯𓎡", "𓍯𓎼𓄿𓂧𓄿", "𓄿𓈖𓇌𓍯𓈖𓄿"].map((n) => [...n]); // Zaddock, Ogada, Anyona
 const VERDIGRIS = "158,216,198";
@@ -10,11 +12,6 @@ const GOLD = "217,176,76";
 interface Column { x: number; y: number; speed: number; name: string[]; gold: boolean }
 interface Speck { x: number; y: number; len: number; speed: number; alpha: number }
 
-function calm(): boolean {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return reduce || Boolean(conn?.saveData);
-}
 
 function fit(canvas: HTMLCanvasElement): CanvasRenderingContext2D | null {
   const ctx = canvas.getContext("2d");
@@ -123,22 +120,21 @@ export function startHero(): void {
   }
 
   setup();
-  const still = calm();
   const paint = () => { drawRain(); drawMuons(); };
   document.fonts?.load(`20px "ZZ Glyphs"`).then(paint).catch(paint);
   paint();
   window.addEventListener("resize", () => { setup(); paint(); });
-  if (still) return;
 
   let visible = true;
   let last = performance.now();
   let frame = 0;
   new IntersectionObserver(([e]) => { visible = Boolean(e?.isIntersecting); if (visible) kick(); }).observe(hero);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+  onModes(kick);
 
   function loop(now: number): void {
     frame = 0;
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden || calm()) return;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     step(dt, now);
@@ -146,7 +142,7 @@ export function startHero(): void {
     frame = requestAnimationFrame(loop);
   }
   function kick(): void {
-    if (frame) return;
+    if (frame || calm()) return;
     last = performance.now();
     frame = requestAnimationFrame(loop);
   }

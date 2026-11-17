@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check && tsc -p functions/tsconfig.json",
+    "db:local": "wrangler d1 migrations apply zacczee-leads --local -c wrangler.local.toml",
+    "dev:functions": "astro build && wrangler pages dev dist --d1 DB=00000000-0000-0000-0000-000000000000 --compatibility-date=2026-11-01 --port 8788"
   },
   "engines": {
     "node": ">=22"
@@ -21,7 +23,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261117.1",
     "@types/node": "^26.6.6",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "wrangler": "^4.164.0"
   }
 }

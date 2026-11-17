@@ -14,6 +14,8 @@ const year = new Date().getFullYear();
       <p class="ann">Pages</p>
       <ul>
         {courses.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+        <li><a href="/estimate">Estimate a project</a></li>
+        <li><a href="/ai/readiness">AI readiness check</a></li>
         <li><a href="/privacy">Privacy</a></li>
       </ul>
     </nav>
@@ -33,6 +35,11 @@ const year = new Date().getFullYear();
       <p class="ann" data-moon-label>Moon</p>
     </div>
   </div>
+  <div class="wrap foot__modes" role="group" aria-label="Display" data-modes hidden>
+    <span class="ann">Display</span>
+    <button type="button" data-mode="theme" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Daylight</button>
+    <button type="button" data-mode="quiet" aria-pressed="false"><span class="sw" aria-hidden="true"></span>Quiet <small>(no motion)</small></button>
+  </div>
   <div class="wrap foot__base">
     <p>{detailsLine}</p>
     <p>© {year} {contact.company}</p>
@@ -40,7 +47,7 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .foot { border-top: 1px solid var(--zz-line-faint); background: #050d0c; padding: 64px 0 120px; margin-top: 40px; }
+  .foot { border-top: 1px solid var(--zz-line-faint); background: var(--zz-deep); padding: 64px 0 120px; margin-top: 40px; }
   .foot__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 40px; }
   .foot__icon { width: 56px; height: auto; margin-bottom: 18px; }
   .foot__tag { font: 500 12px var(--zz-font-heading); letter-spacing: .32em; text-transform: uppercase; color: var(--zz-verdigris); margin-bottom: 10px; }
@@ -50,6 +57,16 @@ const year = new Date().getFullYear();
   .foot a:hover { color: var(--zz-glow); }
   .foot__moon { text-align: center; }
   .foot__moon .moon { margin: 0 auto 10px; }
+  .foot__modes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 40px; }
+  .foot__modes[hidden] { display: none; }
+  .foot__modes button { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; border: 1px solid var(--zz-line-faint); background: none; color: var(--zz-lichen); font: 500 14px var(--zz-font-body); cursor: pointer; }
+  .foot__modes button:hover { color: var(--zz-glow); border-color: var(--zz-line); }
+  .foot__modes small { font-size: 12px; opacity: .8; }
+  .sw { position: relative; width: 30px; height: 18px; border-radius: 999px; background: rgba(158,216,198,.15); transition: background-color .2s ease; }
+  .sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--zz-lichen); transition: transform .2s ease, background-color .2s ease; }
+  .foot__modes [aria-pressed="true"] { color: var(--zz-glow); border-color: var(--zz-line); }
+  .foot__modes [aria-pressed="true"] .sw { background: rgba(184,240,222,.35); }
+  .foot__modes [aria-pressed="true"] .sw::after { transform: translateX(12px); background: var(--zz-glow); }
   .foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--zz-line-faint); font-size: 13px; color: rgba(169,184,180,.75); }
   .foot__base p { margin: 0; }
   @media (max-width: 860px) {

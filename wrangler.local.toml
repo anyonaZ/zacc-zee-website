@@ -1,0 +1,17 @@
+# Local tools only: the leads database on your laptop.
+#
+# This file is deliberately NOT named wrangler.toml. A wrangler.toml would become the
+# source of truth for the Cloudflare Pages project and lock its variables in the
+# dashboard, which would force the contact details into this repository. The live
+# project is configured in the Cloudflare dashboard instead (see README.md).
+#
+#   npm run db:local         create or update the local database
+#   npm run dev:functions    run the site with the form back end on port 8788
+name = "zacczee-web"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zacczee-leads"
+database_id = "00000000-0000-0000-0000-000000000000" # local placeholder; never used live
+migrations_dir = "migrations"

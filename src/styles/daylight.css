@@ -1,0 +1,86 @@
+/* Daylight mode: the light papyrus theme, for reading in bright light.
+   Switched in the footer; the choice is kept on the device (scripts/modes.ts) and set on
+   <html data-theme="daylight"> before the first paint (inline script in Base.astro).
+
+   Most of the page follows from remapping the web tones below. A few places stay dark on
+   purpose ("dark islands"): the home hero and its rain, the stone records of the Hall,
+   the case-study headers, the call-to-action bands, the menu and the footer. Brand rule:
+   logos are never recoloured, and dark logos only ever sit on dark ground. */
+
+html[data-theme="daylight"] {
+  color-scheme: light;
+  --zz-abyss: #f4efe4;          /* Papyrus */
+  --zz-temple-night: #ece6d8;   /* a step darker, for alternate sections */
+  --zz-deep: #efe9dc;
+  --zz-deep-2: #e8e1d1;
+  --zz-papyrus: #14201f;        /* text: Ink */
+  --zz-lichen: #4b5755;         /* secondary text (5.9:1 on Papyrus) */
+  --zz-verdigris: #1a6b5f;      /* headings and links: Oxide Teal */
+  --zz-glow: #16403c;           /* accents: Deep Patina */
+  --zz-sun-gold: #7d5f1a;       /* gold for light ground: Aged Gold */
+  --zz-glass: rgba(255, 255, 255, 0.62);
+  --zz-field: #ffffff;
+  --zz-well: rgba(255, 255, 255, 0.7);
+  --zz-edge: rgba(22, 64, 60, 0.38);
+  --zz-ann: #3d6b62;            /* survey annotations (5:1 on Papyrus) */
+  --zz-line: rgba(26, 107, 95, 0.38);
+  --zz-line-faint: rgba(26, 107, 95, 0.16);
+}
+
+/* Dark islands: the original tones come back inside them */
+html[data-theme="daylight"] body:has(.hero, .case__hero, .lost) .top,
+html[data-theme="daylight"] :is(.hero, .hall, .hall-full, .case__hero, .case__next, .cta, .estimate, .next, .foot, .xsec, .lost, .seam, .rail, .bar) {
+  color-scheme: dark;
+  --zz-abyss: #071312;
+  --zz-temple-night: #0c1f1e;
+  --zz-deep: #050d0c;
+  --zz-deep-2: #0a1a19;
+  --zz-papyrus: #f4efe4;
+  --zz-lichen: #a9b8b4;
+  --zz-verdigris: #9ed8c6;
+  --zz-glow: #b8f0de;
+  --zz-sun-gold: #d9b04c;
+  --zz-glass: rgba(22, 64, 60, 0.55);
+  --zz-field: rgba(7, 19, 18, 0.7);
+  --zz-well: rgba(7, 19, 18, 0.5);
+  --zz-edge: rgba(158, 216, 198, 0.28);
+  --zz-ann: rgba(158, 216, 198, 0.62);
+  --zz-line: rgba(158, 216, 198, 0.32);
+  --zz-line-faint: rgba(158, 216, 198, 0.12);
+  color: var(--zz-papyrus);
+}
+
+/* Soft glows meant for dark ground read as smudges on papyrus */
+html[data-theme="daylight"] :is(.page-hero, .start, .est, .rd, .thanks, .off, .stub, .work-hero) { background: var(--zz-abyss); }
+
+/* Cards and panels: a thin line instead of a glow */
+html[data-theme="daylight"] :is(.card, .svc__body, .uses__grid > li, .guard__list li, .own__grid li, .principles__list li, .brief, .est__panel, .rd__result, .thanks__next li, .lab__card) {
+  border-color: rgba(22, 64, 60, 0.18) !important;
+  box-shadow: 0 18px 40px -30px rgba(20, 32, 31, 0.35);
+  backdrop-filter: none;
+}
+
+/* Buttons and controls */
+html[data-theme="daylight"] .cart--gold { color: #0c1f1e; }
+html[data-theme="daylight"] .cart--line { border-color: var(--zz-edge); }
+html[data-theme="daylight"] .cart--line:hover { background: rgba(26, 107, 95, 0.07); }
+html[data-theme="daylight"] :is(.choice, .opt, .rd__opt) span { border-color: var(--zz-edge); }
+html[data-theme="daylight"] :is(.choice, .opt, .rd__opt) input:checked + span { background: rgba(26, 107, 95, 0.1); }
+html[data-theme="daylight"] ::selection { background: rgba(26, 107, 95, 0.2); color: #14201f; }
+html[data-theme="daylight"] :focus-visible { outline-color: #1a6b5f; }
+
+/* The header: dark over a dark island (home hero, case-study header, 404); on papyrus
+   elsewhere, where the light logo (made for light backgrounds) replaces the dark one. */
+html[data-theme="daylight"] body:not(:has(.hero, .case__hero, .lost)) .top__logo--dark { display: none; }
+html[data-theme="daylight"] body:not(:has(.hero, .case__hero, .lost)) .top__logo--light { display: block; }
+
+/* Hieroglyph overlays and the eye cursor need ink, not light */
+html[data-theme="daylight"] .eye-cursor { border-color: rgba(125, 95, 26, 0.6); }
+html[data-theme="daylight"] .eye-cursor::after { background: #7d5f1a; box-shadow: none; }
+
+/* The menu rail floats over light and dark sections alike: give it its own dark ground */
+html[data-theme="daylight"] .rail { background: #0c1f1e; }
+
+/* Light islands: sections that are already papyrus in the dark theme keep their colours */
+html[data-theme="daylight"] :is(.notice, .case__sheet) { --zz-papyrus: #f4efe4; }
+html[data-theme="daylight"] .notice { background: #fbf8f1; }

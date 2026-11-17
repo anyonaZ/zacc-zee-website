@@ -1,0 +1,35 @@
+---
+// A name set inside a cartouche: an oval rope with a tie-bar at its end, as Egyptian
+// scribes wrote royal names. Used at the end of the brief and in the estimator.
+// [data-cartouche-name] and [data-cartouche-signs] can be filled in by a script.
+interface Props {
+  name?: string;
+  signs?: string;
+  label?: string;
+}
+const { name = "Your project", signs = "𓏛", label = "Project" } = Astro.props;
+---
+<div class="cartouche" data-cartouche>
+  <span class="ann cartouche__label">{label}</span>
+  <span class="cartouche__ring">
+    <span class="cartouche__signs glyphs" aria-hidden="true" data-cartouche-signs>{signs}</span>
+    <span class="cartouche__name" data-cartouche-name>{name}</span>
+  </span>
+</div>
+
+<style>
+  .cartouche { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; }
+  .cartouche__ring {
+    position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
+    min-width: min(380px, 100%); max-width: 100%; padding: 22px 70px 22px 50px; border-radius: 999px;
+    border: 2px solid var(--zz-sun-gold);
+    box-shadow: inset 0 0 0 5px rgba(12, 31, 30, 0.9), inset 0 0 0 6px rgba(217, 176, 76, 0.45), 0 0 60px -20px rgba(217, 176, 76, 0.55);
+    background: radial-gradient(closest-side, rgba(217, 176, 76, 0.08), transparent);
+  }
+  .cartouche__ring::after {
+    content: ""; position: absolute; right: 22px; top: 18%; bottom: 18%; width: 3px; border-radius: 3px; background: var(--zz-sun-gold);
+  }
+  .cartouche__signs { font-size: 26px; line-height: 1.2; color: var(--zz-sun-gold); letter-spacing: 0.12em; }
+  .cartouche__name { font: 700 clamp(20px, 3vw, 30px)/1.15 var(--zz-font-heading); letter-spacing: 0.08em; text-transform: uppercase; color: var(--zz-papyrus); text-align: center; overflow-wrap: anywhere; }
+  .cartouche__label { color: var(--zz-lichen); }
+</style>

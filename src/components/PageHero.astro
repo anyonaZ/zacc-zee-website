@@ -1,0 +1,26 @@
+---
+// The dark band at the top of an inner page: an annotation, the title and a lead.
+interface Props {
+  ann: string;
+  title: string;
+  lead?: string;
+  /** Translate the title from signs once per visit (see scripts/rosetta.ts) */
+  rosetta?: boolean;
+}
+const { ann, title, lead, rosetta = false } = Astro.props;
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="ann">{ann}</p>
+    <h1 data-rosetta={rosetta ? "" : undefined}>{title}</h1>
+    {lead && <p class="page-hero__lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero { padding: 170px 0 70px; background: radial-gradient(800px 500px at 75% 10%, rgba(22, 64, 60, 0.5), transparent 70%), var(--zz-deep); }
+  .page-hero h1 { font-size: clamp(42px, 6vw, 72px); color: var(--zz-verdigris); margin: 16px 0 18px; max-width: 900px; }
+  .page-hero__lead { font-size: clamp(17px, 1.5vw, 20px); color: var(--zz-lichen); max-width: 660px; }
+  @media (max-width: 600px) { .page-hero { padding: 120px 0 50px; } }
+</style>

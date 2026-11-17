@@ -1,0 +1,118 @@
+---
+import Base from "../layouts/Base.astro";
+import Cartouche from "../components/Cartouche.astro";
+import { kinds, factors } from "../config/pricing";
+
+const kindList = Object.entries(kinds);
+const groups = [
+  { name: "users", legend: "Who will use it?", options: factors.users },
+  { name: "payments", legend: "Will it take payments?", options: factors.payments },
+  { name: "connections", legend: "Does it need to connect to other systems?", options: factors.connections },
+  { name: "stage", legend: "Where are you now?", options: factors.stage },
+] as const;
+---
+<Base title="Estimate a project" description="Five quick questions give a rough timeline for your project, broken into phases. Send the result to ZaccZee Tech as your brief.">
+  <section class="est">
+    <div class="wrap">
+      <header class="est__head">
+        <p class="ann">Project estimator</p>
+        <h1>How long would it take?</h1>
+        <p class="est__lead">Five quick questions. You get a rough timeline in phases, and can send it to us as the start of your brief. A guide, not a quote.</p>
+      </header>
+
+      <noscript><p class="est__noscript">The estimator needs JavaScript. You can <a href="/start">send us a brief</a> instead, and we will give you a timeline ourselves.</p></noscript>
+
+      <div class="est__grid">
+        <form class="est__form" data-estimator>
+          <fieldset>
+            <legend><span>1</span>What are you building?</legend>
+            <div class="opts">
+              {kindList.map(([k, r]) => <label class="opt"><input type="radio" name="kind" value={k} /><span>{r.label}</span></label>)}
+            </div>
+          </fieldset>
+          {groups.map((g, gi) => (
+            <fieldset>
+              <legend><span>{gi + 2}</span>{g.legend}</legend>
+              <div class="opts">
+                {g.options.map((o, i) => <label class="opt"><input type="radio" name={g.name} value={o.value} checked={i === 0} /><span>{o.label}</span></label>)}
+              </div>
+            </fieldset>
+          ))}
+          <label class="est__name">
+            <span>A working name for the project <small>(optional)</small></span>
+            <input type="text" name="project" maxlength="60" placeholder="For example: Duka Pay" autocomplete="off" />
+          </label>
+        </form>
+
+        <aside class="est__result" aria-labelledby="result-title">
+          <div class="est__panel">
+            <h2 id="result-title" class="sr-only">Your estimate</h2>
+            <div class="est__cart"><Cartouche label="Your project" name="Your project" /></div>
+            <div aria-live="polite">
+              <p class="est__empty" data-empty>Choose what you are building to see a timeline.</p>
+              <div data-result hidden>
+                <p class="ann">Rough timeline</p>
+                <p class="est__weeks"><span data-weeks>–</span> weeks</p>
+                <ol class="est__phases" data-phases></ol>
+                <p class="est__price" data-price></p>
+              </div>
+            </div>
+            <button type="button" class="cart cart--glow" data-use disabled>Use as my brief</button>
+            <p class="est__small">A guide from typical projects. We confirm the timeline and the price for each phase after a short call.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { startEstimator } from "../scripts/estimate";
+  startEstimator();
+</script>
+
+<style>
+  .est { padding: 150px 0 110px; background: radial-gradient(900px 600px at 80% 0%, rgba(22, 64, 60, 0.45), transparent 70%), var(--zz-abyss); }
+  .est__head { max-width: 720px; margin-bottom: 44px; }
+  .est h1 { font-size: clamp(40px, 5.5vw, 64px); color: var(--zz-verdigris); margin: 16px 0 16px; }
+  .est__lead { color: var(--zz-lichen); font-size: 18px; }
+  .est__noscript { padding: 18px 20px; border-radius: 14px; border: 1px solid var(--zz-line); color: var(--zz-papyrus); }
+  .est__noscript a { color: var(--zz-glow); }
+  .est__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px; align-items: start; }
+  .est__form fieldset { border: 0; padding: 0; margin: 0 0 30px; min-width: 0; }
+  .est__form legend { display: flex; align-items: center; gap: 12px; font: 700 20px var(--zz-font-heading); color: var(--zz-papyrus); margin-bottom: 14px; padding: 0; }
+  .est__form legend span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--zz-line); color: var(--zz-glow); font-size: 13px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .opt { position: relative; cursor: pointer; }
+  .opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .opt span { display: block; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--zz-edge); color: var(--zz-papyrus); font-size: 15px; transition: border-color 0.2s ease, background-color 0.2s ease; }
+  .opt:hover span { border-color: rgba(184, 240, 222, 0.6); }
+  .opt input:checked + span { background: rgba(158, 216, 198, 0.16); border-color: var(--zz-glow); color: var(--zz-glow); }
+  .opt input:focus-visible + span { outline: 2px solid var(--zz-glow); outline-offset: 2px; }
+  .est__name { display: grid; gap: 8px; max-width: 420px; }
+  .est__name > span { font-weight: 600; color: var(--zz-papyrus); }
+  .est__name small { font-weight: 400; color: var(--zz-lichen); }
+  .est__name input { font: 16px var(--zz-font-body); color: var(--zz-papyrus); background: var(--zz-field); border: 1px solid var(--zz-edge); border-radius: 12px; padding: 13px 14px; }
+  .est__name input:focus { outline: 2px solid var(--zz-glow); border-color: transparent; }
+  .est__result { position: sticky; top: 30px; }
+  .est__panel { padding: 30px; border-radius: 24px; background: var(--zz-glass); border: 1px solid rgba(158, 216, 198, 0.16); text-align: center; }
+  .est__cart { margin-bottom: 24px; }
+  .est__cart :global(.cartouche__ring) { min-width: min(300px, 100%); padding: 16px 56px 16px 40px; }
+  .est__empty { color: var(--zz-lichen); }
+  .est__weeks { font: 700 clamp(40px, 5vw, 56px)/1 var(--zz-font-heading); color: var(--zz-glow); margin: 10px 0 20px; }
+  .est__weeks span { letter-spacing: -0.02em; }
+  .est__phases { list-style: none; margin: 0 0 18px; padding: 0; text-align: left; }
+  .est__phases :global(li) { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 12px 0; border-top: 1px solid rgba(158, 216, 198, 0.12); }
+  .est__phases :global(b) { color: var(--zz-papyrus); font-weight: 600; }
+  .est__phases :global(em) { font-style: normal; color: var(--zz-glow); font-size: 14.5px; }
+  .est__phases :global(small) { grid-column: 1 / -1; color: var(--zz-lichen); font-size: 14px; }
+  .est__price { color: var(--zz-papyrus); font-size: 15.5px; text-align: left; padding: 14px 16px; border-radius: 12px; background: var(--zz-well); }
+  .est__small { color: var(--zz-lichen); font-size: 13.5px; margin: 16px 0 0; }
+  [data-use] { margin-top: 8px; width: 100%; }
+  [data-use]:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  @media (max-width: 960px) {
+    .est { padding-top: 110px; }
+    .est__grid { grid-template-columns: 1fr; }
+    .est__result { position: static; }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { contact } from "../config/site";
+---
+<Base title="Offline" description="You are offline." noindex>
+  <section class="off">
+    <div class="wrap off__inner">
+      <p class="ann">No signal</p>
+      <h1>This page has not been saved yet</h1>
+      <p>You are offline, and this page was not opened on this device before. Pages you have already read still open without a connection. Try again when the signal returns.</p>
+      <p class="off__links"><a href="/">Home</a> <a href="/work">Work</a> <a href="/services">Services</a></p>
+      {contact.phoneUrl && <p class="off__call">Need us now? Call <a href={contact.phoneUrl}>{contact.phone}</a>.</p>}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .off { min-height: 90svh; padding: 170px 0 90px; background: var(--zz-abyss); }
+  .off__inner { max-width: 680px; }
+  .off h1 { font-size: clamp(34px, 4.6vw, 54px); color: var(--zz-verdigris); margin: 16px 0 18px; }
+  .off p { color: var(--zz-lichen); font-size: 18px; }
+  .off__links { display: flex; gap: 24px; }
+  .off a { color: var(--zz-glow); font-weight: 600; }
+</style>

@@ -14,7 +14,10 @@ const isCurrent = (href: string) => current === href || current.startsWith(`${hr
       {heroLogo ? (
         <span class="top__word">ZACCZEE · TECH</span>
       ) : (
-        <img src="/brand/logo-dark.svg" alt="" width="150" height="30" class="top__logo" />
+        <>
+          <img src="/brand/logo-dark.svg" alt="" width="150" height="30" class="top__logo top__logo--dark" />
+          <img src="/brand/logo-light.svg" alt="" width="150" height="30" class="top__logo top__logo--light" loading="lazy" />
+        </>
       )}
     </a>
     <nav class="top__nav" aria-label="Main">
@@ -39,6 +42,7 @@ const isCurrent = (href: string) => current === href || current.startsWith(`${hr
   .top__home { text-decoration: none; display: inline-flex; align-items: center; }
   .top__word { font: 700 14px var(--zz-font-heading); letter-spacing: 0.34em; color: var(--zz-verdigris); }
   .top__logo { height: 30px; width: auto; }
+  .top__logo--light { display: none; } /* shown on papyrus in Daylight mode (daylight.css) */
   .top__nav { margin-left: auto; display: flex; gap: 28px; font-size: 14.5px; }
   .top__nav a { color: var(--zz-lichen); text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; }
   .top__nav a:hover { color: var(--zz-glow); }

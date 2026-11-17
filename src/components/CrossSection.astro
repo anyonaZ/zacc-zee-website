@@ -90,9 +90,10 @@ const bandH = (base - top) / bands;
   .rail {
     position: fixed; right: 22px; top: 50%; transform: translateY(-50%); z-index: 40;
     display: flex; flex-direction: column; align-items: center; gap: 12px;
-    background: none; border: 0; padding: 10px 6px; cursor: pointer; color: inherit;
+    border: 0; padding: 14px 8px; cursor: pointer; color: inherit;
+    background: rgba(12, 31, 30, 0.85); border-radius: 999px; /* readable over light sections too */
   }
-  .rail__label { font: 500 10.5px var(--zz-font-heading); letter-spacing: 0.3em; text-transform: uppercase; color: rgba(158,216,198,.62); writing-mode: vertical-rl; transform: rotate(180deg); }
+  .rail__label { font: 500 10.5px var(--zz-font-heading); letter-spacing: 0.3em; text-transform: uppercase; color: var(--zz-verdigris); writing-mode: vertical-rl; transform: rotate(180deg); }
   .rail:hover svg path { stroke: var(--zz-glow); }
   .bar { display: none; }
   @media (max-width: 960px) {
@@ -110,7 +111,7 @@ const bandH = (base - top) / bands;
 
   .xsec {
     width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
-    background: radial-gradient(800px 600px at 72% 55%, rgba(22,64,60,.55), transparent 70%), #050d0c;
+    background: radial-gradient(800px 600px at 72% 55%, rgba(22,64,60,.55), transparent 70%), var(--zz-deep);
     color: var(--zz-papyrus);
   }
   .xsec::backdrop { background: rgba(5, 13, 12, 0.7); }

@@ -60,7 +60,7 @@ const filters = Object.entries(FILTERS).filter(([k]) => used.has(k as keyof type
 </Base>
 
 <style>
-  .work-hero { padding: 170px 0 40px; background: radial-gradient(800px 500px at 75% 10%, rgba(22, 64, 60, 0.5), transparent 70%), #050d0c; }
+  .work-hero { padding: 170px 0 40px; background: radial-gradient(800px 500px at 75% 10%, rgba(22, 64, 60, 0.5), transparent 70%), var(--zz-deep); }
   .work-hero h1 { font-size: clamp(44px, 6vw, 72px); color: var(--zz-verdigris); margin: 16px 0 18px; }
   .lead { font-size: clamp(17px, 1.5vw, 19px); color: var(--zz-lichen); max-width: 620px; }
   .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 34px; }
@@ -69,7 +69,7 @@ const filters = Object.entries(FILTERS).filter(([k]) => used.has(k as keyof type
   .filters button:hover { color: var(--zz-glow); border-color: rgba(158, 216, 198, 0.5); }
   .filters button[aria-pressed="true"] { background: rgba(158, 216, 198, 0.12); color: var(--zz-glow); border-color: rgba(158, 216, 198, 0.55); }
   .filters .count { margin-left: auto; }
-  .hall-full { padding: 40px 0 100px; background: linear-gradient(180deg, #050d0c, #0a1a19 70%, #071312); }
+  .hall-full { padding: 40px 0 100px; background: linear-gradient(180deg, var(--zz-deep), var(--zz-deep-2) 70%, #071312); }
   .hall__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 46px 28px; }
   .lab { padding: 90px 0; background: var(--zz-temple-night); }
   .lab__grid { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 50px; align-items: start; }
@@ -80,7 +80,7 @@ const filters = Object.entries(FILTERS).filter(([k]) => used.has(k as keyof type
   .lab__card :global(img) { width: 100%; height: auto; border-radius: 8px; background: #fff; }
   .lab__card h3 { font-size: 22px; color: var(--zz-papyrus); margin-bottom: 10px; }
   .lab__card p { font-size: 15px; }
-  .lab__stack { font-size: 13px !important; color: rgba(158, 216, 198, 0.75) !important; }
+  .lab__stack { font-size: 13px !important; color: var(--zz-verdigris) !important; }
   @media (max-width: 1000px) { .hall__row { grid-template-columns: repeat(2, 1fr); } .lab__grid, .lab__card { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .hall__row { grid-template-columns: 1fr; } }
 </style>

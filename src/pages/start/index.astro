@@ -1,0 +1,233 @@
+---
+import Base from "../../layouts/Base.astro";
+import { contact } from "../../config/site";
+import { projectTypes } from "../../config/offer";
+import { budgetBands } from "../../config/pricing";
+
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
+const sectors = [
+  "Retail and shops", "Farming and agribusiness", "Finance, payments and lending", "Schools and training",
+  "Health", "Transport and logistics", "Hotels, restaurants and travel", "Property and construction",
+  "Professional services", "NGO or public sector", "Something else",
+];
+const sizes = ["Just me", "2 to 10 people", "11 to 50", "51 to 200", "More than 200"];
+const stages = [
+  { value: "idea", label: "An idea" },
+  { value: "designs", label: "Designs or a prototype" },
+  { value: "live", label: "A live system that needs work" },
+];
+const timelines = ["As soon as possible", "In the next 1 to 3 months", "In 3 to 6 months", "Just exploring for now"];
+const prefs = ["Email", "WhatsApp", "Phone call"];
+const steps = ["Your idea", "Your business", "Scope", "Your details"];
+const waNumber = contact.whatsappUrl ? contact.whatsappUrl.replace(/^https:\/\/wa\.me\/(\d+).*$/, "$1") : "";
+---
+<Base title="Start a project" description="Tell ZaccZee Tech what you want to build in four short steps. You will hear back within one working day.">
+  <section class="start">
+    <div class="wrap start__grid">
+      <div class="start__intro">
+        <p class="ann">The entrance</p>
+        <h1>Start a project</h1>
+        <p class="start__lead">Four short steps, about three minutes. We read every brief ourselves and reply within one working day.</p>
+        <ol class="courses" aria-hidden="true" data-courses>
+          {steps.map((s, i) => <li data-course={i}><span>{s}</span></li>).reverse()}
+        </ol>
+        <div class="start__other">
+          <p>Prefer to talk?</p>
+          <ul>
+            {contact.whatsappUrl && <li><a href={contact.whatsappUrl} rel="noopener">Message on WhatsApp</a></li>}
+            {contact.emailUrl && <li><a href={contact.emailUrl}>Email {contact.email}</a></li>}
+            <li><a href="/estimate">Estimate a project first</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <form class="brief" id="brief" method="post" action="/api/lead" data-brief data-wa={waNumber} data-email={contact.emailUrl ? contact.email : ""}>
+        <input type="hidden" name="kind" value="brief" />
+        <input type="hidden" name="page" value="/start" />
+        <input type="hidden" name="estimate" value="" data-estimate-field />
+        <div class="hp" aria-hidden="true">
+          <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <p class="brief__restored" data-restored hidden>We kept your answers from last time. <button type="button" data-reset>Start again</button></p>
+        <p class="brief__step ann" data-step-label aria-live="polite">Four steps</p>
+
+        <fieldset data-step="0">
+          <legend>What do you want to build?</legend>
+          <div class="choices">
+            {projectTypes.map((t, i) => (
+              <label class="choice"><input type="radio" name="type" value={t.label} data-type={t.value} required={i === 0} /><span>{t.label}</span></label>
+            ))}
+          </div>
+          <label class="field">
+            <span>Tell us about it in a few sentences</span>
+            <textarea name="description" rows="5" required minlength="10" maxlength="4000" placeholder="What should it do, for whom, and what problem does it solve?"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset data-step="1">
+          <legend>About your business</legend>
+          <label class="field">
+            <span>Sector</span>
+            <select name="sector">
+              <option value="">Choose one</option>
+              {sectors.map((s) => <option>{s}</option>)}
+            </select>
+          </label>
+          <label class="field"><span>Company or organisation <small>(optional)</small></span><input type="text" name="company" maxlength="200" autocomplete="organization" /></label>
+          <div class="field">
+            <span id="size-label">Size</span>
+            <div class="choices choices--row" role="radiogroup" aria-labelledby="size-label">
+              {sizes.map((s) => <label class="choice choice--small"><input type="radio" name="size" value={s} /><span>{s}</span></label>)}
+            </div>
+          </div>
+          <label class="field"><span>Country</span><input type="text" name="country" value="Kenya" maxlength="80" autocomplete="country-name" /></label>
+        </fieldset>
+
+        <fieldset data-step="2">
+          <legend>Scope</legend>
+          <div class="field">
+            <span id="stage-label">Where are you now?</span>
+            <div class="choices choices--row" role="radiogroup" aria-labelledby="stage-label">
+              {stages.map((s) => <label class="choice choice--small"><input type="radio" name="stage" value={s.label} data-stage={s.value} /><span>{s.label}</span></label>)}
+            </div>
+          </div>
+          <label class="field">
+            <span>When do you need it?</span>
+            <select name="timeline"><option value="">Choose one</option>{timelines.map((t) => <option>{t}</option>)}</select>
+          </label>
+          <label class="field">
+            <span>Budget</span>
+            <select name="budget"><option value="">Choose one</option>{budgetBands.map((b) => <option>{b}</option>)}</select>
+          </label>
+          <label class="field">
+            <span>A working name for the project <small>(optional)</small></span>
+            <input type="text" name="project" maxlength="60" placeholder="For example: Duka Pay" />
+          </label>
+        </fieldset>
+
+        <fieldset data-step="3">
+          <legend>How should we reach you?</legend>
+          <div class="pair">
+            <label class="field"><span>Your name</span><input type="text" name="name" required maxlength="120" autocomplete="name" /></label>
+            <label class="field"><span>Email</span><input type="email" name="email" required maxlength="200" autocomplete="email" /></label>
+          </div>
+          <div class="pair">
+            <label class="field"><span>Phone or WhatsApp <small>(optional)</small></span><input type="tel" name="phone" maxlength="40" autocomplete="tel" /></label>
+            <label class="field">
+              <span>Best way to reply</span>
+              <select name="contact_pref">{prefs.map((p) => <option>{p}</option>)}</select>
+            </label>
+          </div>
+          <div class="review" data-review hidden>
+            <p class="ann">Your brief</p>
+            <dl data-review-list></dl>
+          </div>
+          <label class="consent">
+            <input type="checkbox" name="consent" value="yes" required />
+            <span>ZaccZee Tech may use these details to reply about this project. They are stored with providers outside Kenya, as the <a href="/privacy">privacy notice</a> explains.</span>
+          </label>
+        </fieldset>
+
+        {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-theme="dark" data-appearance="interaction-only" data-action="brief"></div>}
+
+        <div class="brief__error" role="alert" data-error hidden>
+          <p data-error-text>Your brief did not go through.</p>
+          <p>Your answers are kept on this device. Try again in a moment, or send them to us directly:</p>
+          <p class="brief__fallback">
+            <a data-fallback-wa hidden rel="noopener">Send by WhatsApp</a>
+            <a data-fallback-mail hidden>Send by email</a>
+          </p>
+        </div>
+
+        <div class="brief__nav">
+          <button type="button" class="cart cart--line cart--small" data-back hidden>Back</button>
+          <button type="button" class="cart cart--glow" data-next hidden>Next</button>
+          <button type="submit" class="cart cart--gold" data-send>Send my brief</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  import { startBrief } from "../../scripts/brief";
+  startBrief();
+</script>
+
+<style>
+  .start { padding: 150px 0 110px; background: radial-gradient(900px 600px at 80% 0%, rgba(22, 64, 60, 0.45), transparent 70%), var(--zz-abyss); min-height: 100svh; }
+  .start__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+  .start h1 { font-size: clamp(40px, 5.5vw, 64px); color: var(--zz-verdigris); margin: 16px 0 16px; }
+  .start__lead { color: var(--zz-lichen); font-size: 18px; max-width: 420px; }
+  /* Progress drawn as a pyramid of four courses: the brief is built from the base up */
+  .courses { list-style: none; margin: 40px 0 40px; padding: 0; display: grid; gap: 6px; max-width: 360px; }
+  .courses li { --w: calc(40% + var(--i, 0) * 20%); height: 34px; display: grid; place-items: center; margin-inline: auto; width: var(--w); clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%); background: rgba(158, 216, 198, 0.08); color: var(--zz-lichen); font: 500 11px var(--zz-font-heading); letter-spacing: 0.18em; text-transform: uppercase; transition: background-color 0.4s ease, color 0.4s ease; }
+  .courses li[data-course="0"] { --i: 3; }
+  .courses li[data-course="1"] { --i: 2; }
+  .courses li[data-course="2"] { --i: 1; }
+  .courses li[data-course="3"] { --i: 0; }
+  .courses li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 16px; }
+  .courses li.is-laid { background: rgba(158, 216, 198, 0.3); color: var(--zz-papyrus); }
+  .courses li.is-current { background: var(--zz-glow); color: var(--zz-temple-night); }
+  .start__other p { margin: 0 0 8px; color: var(--zz-papyrus); font-weight: 600; }
+  .start__other ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .start__other a { color: var(--zz-verdigris); text-decoration: none; }
+  .start__other a:hover { color: var(--zz-glow); }
+
+  .brief { padding: clamp(24px, 4vw, 44px); border-radius: 24px; background: var(--zz-glass); border: 1px solid rgba(158, 216, 198, 0.16); }
+  .brief fieldset { border: 0; margin: 0 0 30px; padding: 0; min-width: 0; }
+  .brief legend { font: 700 clamp(22px, 2.6vw, 30px) var(--zz-font-heading); color: var(--zz-papyrus); margin-bottom: 20px; padding: 0; }
+  .brief__step { margin-bottom: 12px; }
+  .field { display: grid; gap: 8px; margin-bottom: 20px; }
+  .field > span { font-size: 15px; font-weight: 600; color: var(--zz-papyrus); }
+  .field small { font-weight: 400; color: var(--zz-lichen); }
+  .brief input[type="text"], .brief input[type="email"], .brief input[type="tel"], .brief select, .brief textarea {
+    width: 100%; font: 16px/1.4 var(--zz-font-body); color: var(--zz-papyrus); background: var(--zz-field);
+    border: 1px solid var(--zz-edge); border-radius: 12px; padding: 13px 14px;
+  }
+  .brief select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--zz-verdigris) 50%), linear-gradient(135deg, var(--zz-verdigris) 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+  .brief textarea { resize: vertical; min-height: 130px; }
+  .brief input::placeholder, .brief textarea::placeholder { color: rgba(169, 184, 180, 0.6); }
+  .brief input:focus, .brief select:focus, .brief textarea:focus { outline: 2px solid var(--zz-glow); outline-offset: 1px; border-color: transparent; }
+  .brief :user-invalid { border-color: #e8a87c; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+  .choices--row { display: flex; flex-wrap: wrap; margin-bottom: 0; }
+  .choice { position: relative; cursor: pointer; }
+  .choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .choice span { display: block; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--zz-edge); color: var(--zz-papyrus); font-size: 15.5px; transition: border-color 0.2s ease, background-color 0.2s ease; }
+  .choice--small span { padding: 9px 16px; border-radius: 999px; font-size: 14.5px; }
+  .choice:hover span { border-color: rgba(184, 240, 222, 0.6); }
+  .choice input:checked + span { background: rgba(158, 216, 198, 0.16); border-color: var(--zz-glow); color: var(--zz-glow); }
+  .choice input:focus-visible + span { outline: 2px solid var(--zz-glow); outline-offset: 2px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; color: var(--zz-lichen); margin-top: 8px; }
+  .consent input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--zz-verdigris); }
+  .consent a { color: var(--zz-verdigris); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .review { margin: 6px 0 22px; padding: 18px 20px; border-radius: 14px; background: var(--zz-well); border: 1px dashed rgba(158, 216, 198, 0.3); }
+  .review dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 12px 0 0; font-size: 14.5px; }
+  .review :global(dt) { color: var(--zz-lichen); }
+  .review :global(dd) { margin: 0; color: var(--zz-papyrus); overflow-wrap: anywhere; }
+  .brief__restored { font-size: 14px; color: var(--zz-lichen); margin-bottom: 18px; }
+  .brief__restored button, .brief__error button { background: none; border: 0; padding: 0; color: var(--zz-verdigris); font: inherit; text-decoration: underline; cursor: pointer; }
+  .brief__error { margin: 0 0 22px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(232, 168, 124, 0.5); background: rgba(232, 168, 124, 0.08); font-size: 15px; }
+  .brief__error p { margin: 0 0 8px; }
+  .brief__fallback { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .brief__fallback a { color: var(--zz-glow); font-weight: 600; }
+  .brief__nav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .brief__nav [data-back] { margin-right: auto; }
+  .brief__nav [hidden] { display: none; }
+  /* With JavaScript, one step shows at a time */
+  .brief.is-stepped fieldset:not(.is-current) { display: none; }
+  .cf-turnstile { margin-bottom: 18px; }
+  @media (max-width: 960px) {
+    .start { padding-top: 110px; }
+    .start__grid { grid-template-columns: 1fr; gap: 36px; }
+    .courses { display: none; }
+    .start__other ul { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  }
+  @media (max-width: 560px) { .choices, .pair { grid-template-columns: 1fr; } }
+</style>

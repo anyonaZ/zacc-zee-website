@@ -1,0 +1,15 @@
+{
+  "name": "ZaccZee Tech",
+  "short_name": "ZaccZee",
+  "description": "Web and mobile apps, payment platforms, data and AI agents, built in clear phases.",
+  "start_url": "/?source=installed",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071312",
+  "theme_color": "#071312",
+  "icons": [
+    { "src": "/brand/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/brand/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
