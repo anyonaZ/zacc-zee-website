@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1440px;height:900px;background:var(--abyss)}
+.side{position:absolute;left:0;top:0;bottom:0;width:250px;border-right:1px solid rgba(158,216,198,.12);padding:34px 28px;background:#091817}
+.side .name{font:700 13px 'Space Grotesk';letter-spacing:.32em;color:var(--verd)}
+.side .nav{margin-top:44px;display:grid;gap:6px}
+.side .nav span{padding:10px 14px;border-radius:12px;color:var(--lichen);font-size:14px}
+.side .nav span.on{background:rgba(158,216,198,.1);color:var(--glow)}
+.main{position:absolute;left:300px;top:40px;right:60px}
+.hd{display:flex;align-items:center;gap:24px}
+.cart2{display:inline-flex;align-items:center;height:60px;padding:0 44px 0 32px;border:1.6px solid var(--verd);border-radius:999px;font:700 22px 'Space Grotesk';color:var(--glow);position:relative}
+.cart2::after{content:"";position:absolute;right:15px;top:13px;bottom:13px;width:2px;background:var(--verd)}
+.hd .meta{color:var(--lichen);font-size:14px}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;margin-top:34px}
+.card{background:rgba(22,64,60,.38);border:1px solid rgba(158,216,198,.16);border-radius:20px;padding:26px}
+.card h3{font-size:18px;color:var(--papyrus);margin-bottom:6px}
+.card p{color:var(--lichen);font-size:13.5px;margin:0}
+.item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(158,216,198,.1);font-size:14px;color:var(--papyrus)}
+.item .s{margin-left:auto;font:500 10.5px 'Space Grotesk';letter-spacing:.18em;color:var(--lichen)}
+.item .s.g{color:var(--glow)}
+.btn{display:inline-block;margin-top:14px;padding:9px 18px;border-radius:999px;background:var(--glow);color:var(--night);font:600 13px Inter}
+</style></head><body>
+<div class="side"><div class="name">ZACCZEE · TECH</div><div class="nav"><span class="on">My project</span><span>Previews</span><span>Approvals</span><span>Messages</span><span>Invoices</span><span>Files</span></div>
+<div style="position:absolute;bottom:30px;left:28px;font-size:12px;color:var(--lichen)">Signed in as<br><b style="color:var(--papyrus)">Amina, Duka Pay</b></div></div>
+<div class="main">
+<span class="ann">Client portal</span>
+<div class="hd" style="margin-top:12px"><div class="cart2">Duka Pay Portal</div><div class="meta">Phase 3 of 5 · on schedule<br>Next call: Thu 20 Nov, 10:00</div></div>
+<div class="grid">
+<div class="card" style="padding:26px 26px 10px"><h3>Your project's pyramid</h3><p>Each phase is a course of stone. Completed courses are set; the one being laid glows.</p>
+<svg width="560" height="400" viewBox="0 0 560 400" style="margin-top:6px">
+<defs><linearGradient id="el" x1="0" x2="1"><stop offset="0" stop-color="#9C7428"/><stop offset=".5" stop-color="#F3D98B"/><stop offset=".62" stop-color="#FFF1BF"/><stop offset="1" stop-color="#D9B04C"/></linearGradient></defs>
+<path d="M280 30 L520 370 L40 370 Z" fill="none" stroke="rgba(158,216,198,.35)"/>
+<path d="M40 370 L520 370 L478 310 L82 310 Z" fill="rgba(158,216,198,.32)" stroke="#9ED8C6"/>
+<path d="M82 310 L478 310 L436 250 L124 250 Z" fill="rgba(158,216,198,.32)" stroke="#9ED8C6"/>
+<path d="M124 250 L436 250 L394 190 L166 190 Z" fill="rgba(184,240,222,.16)" stroke="#B8F0DE" stroke-width="1.5"/>
+<path d="M166 190 L394 190 L352 130 L208 130 Z" fill="none" stroke="rgba(158,216,198,.3)" stroke-dasharray="4 4"/>
+<path d="M208 130 L352 130 L280 30 Z" fill="none" stroke="rgba(158,216,198,.3)" stroke-dasharray="4 4"/>
+<path d="M280 30 L292 46 L268 46 Z" fill="none" stroke="rgba(217,176,76,.6)"/>
+<g font-family="Space Grotesk" font-size="12" letter-spacing="1.5" text-anchor="middle">
+<text x="280" y="345" fill="#0C1F1E" font-weight="700">1 · DISCOVERY ✓</text><text x="280" y="285" fill="#0C1F1E" font-weight="700">2 · CORE APP ✓</text>
+<text x="280" y="225" fill="#B8F0DE" font-weight="700">3 · PAYMENTS · 60%</text><text x="280" y="165" fill="#A9B8B4">4 · KISWAHILI & TESTS</text><text x="280" y="105" fill="#A9B8B4">5 · LAUNCH</text></g>
+</svg></div>
+<div style="display:grid;gap:22px">
+<div class="card"><h3>Ready for you</h3>
+<div class="item">Preview: M-Pesa checkout<span class="s g">NEW</span></div>
+<div class="item">Approve: payout screen design<span class="s">WAITING</span></div>
+<div class="item">Invoice 2 of 4<span class="s">PAID</span></div>
+<span class="btn">Open the preview</span></div>
+<div class="card"><h3>This week</h3>
+<div class="item">M-Pesa prompts working in test mode<span class="s">MON</span></div>
+<div class="item">Ledger entries for each payment<span class="s">TUE</span></div>
+<div class="item">Payout batches: in progress<span class="s">NOW</span></div></div>
+</div></div></div>
+</body></html>

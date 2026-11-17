@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZaccZee Tech — mock-up</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;src:url(inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:500;src:url(space-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:700;src:url(space-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Glyphs;src:url(glyphs-subset.woff2) format('woff2')}
+:root{--abyss:#071312;--night:#0C1F1E;--patina:#16403C;--verd:#9ED8C6;--glow:#B8F0DE;--teal:#1A6B5F;--gold:#D9B04C;--papyrus:#F4EFE4;--lichen:#A9B8B4;--mist:#D9E0DD;--ink:#14201F;--stone:#5F6B69;
+--electrum:linear-gradient(100deg,#9C7428 0%,#F3D98B 48%,#FFF1BF 62%,#D9B04C 100%);--glass:rgba(22,64,60,.55)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--night);color:var(--papyrus);font:400 17px/1.6 Inter,Arial,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+/* nav: no logo while the hero logo is on screen (one logo per screen) */
+nav{position:absolute;top:0;left:0;right:0;z-index:5}
+nav .wrap{display:flex;align-items:center;justify-content:flex-end;gap:34px;height:76px;font-size:15px;color:var(--lichen)}
+nav .mark{margin-right:auto;font-family:'Space Grotesk';font-weight:500;letter-spacing:.32em;font-size:12px;color:var(--verd);opacity:.0}
+nav a:hover{color:var(--glow)}
+nav .links{display:contents}
+nav .menu{display:none;color:var(--verd);font-size:14px;letter-spacing:.1em}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px}
+.btn.gold{background:var(--electrum);color:var(--night);box-shadow:0 0 0 1px rgba(255,241,191,.25),0 10px 40px -10px rgba(217,176,76,.55)}
+.btn.ghost{border:1px solid rgba(158,216,198,.45);color:var(--verd)}
+nav .btn{height:40px;padding:0 18px;font-size:14px;background:transparent;border:1px solid rgba(158,216,198,.45);color:var(--verd)}
+/* hero */
+.hero{position:relative;min-height:860px;background:radial-gradient(1200px 600px at 75% 30%,rgba(26,107,95,.35),transparent 60%),radial-gradient(900px 500px at 10% 90%,rgba(22,64,60,.6),transparent 70%),var(--abyss);overflow:hidden}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,var(--night));pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:150px}
+.eyebrow{font:500 13px/1 'Space Grotesk';letter-spacing:.22em;text-transform:uppercase;color:var(--verd);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--verd)}
+.hero h1{font-size:62px;line-height:1.04;letter-spacing:-.02em;color:var(--papyrus);font-weight:700}
+.hero h1 em{font-style:normal;color:var(--glow);text-shadow:0 0 28px rgba(158,216,198,.35)}
+.hero p.lead{font-size:19px;color:var(--lichen);max-width:520px;margin:24px 0 34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.logo-stage{position:relative;text-align:center}
+.logo-stage img{width:100%;max-width:560px;filter:drop-shadow(0 0 40px rgba(158,216,198,.18))}
+.logo-stage .tag{font:500 15px 'Space Grotesk';letter-spacing:.38em;color:var(--verd);margin-top:6px}
+.trust{position:relative;z-index:2;margin-top:90px;display:flex;gap:28px;align-items:center;color:var(--lichen);font-size:13px;letter-spacing:.06em}
+.trust span{white-space:nowrap}.trust span.chip{border:1px solid rgba(158,216,198,.18);padding:7px 14px;border-radius:999px;background:rgba(12,31,30,.6)}
+/* sections */
+section.block{padding:110px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:46px}
+.sec-head h2{font-size:42px;line-height:1.1;color:var(--verd);max-width:640px}
+.sec-head p{color:var(--lichen);max-width:380px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--glass);border:1px solid rgba(158,216,198,.14);border-radius:18px;padding:30px;position:relative;overflow:hidden;backdrop-filter:blur(8px)}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:18px;background:linear-gradient(140deg,rgba(184,240,222,.35),transparent 35%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;padding:1px;pointer-events:none}
+.card .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(158,216,198,.08);border:1px solid rgba(158,216,198,.2);color:var(--glow);font:700 18px 'Space Grotesk';margin-bottom:22px}
+.card h3{font-size:22px;color:var(--papyrus);margin-bottom:10px}
+.card p{color:var(--lichen);margin:0 0 18px;font-size:16px}
+.card ul{margin:0;padding:0;list-style:none;font-size:14px;color:var(--verd)}
+.card li{padding:6px 0;border-top:1px solid rgba(158,216,198,.1)}
+/* work */
+.work{background:var(--abyss)}
+.filters{display:flex;gap:10px;margin-bottom:28px}
+.filters span{font-size:13px;padding:8px 16px;border-radius:999px;border:1px solid rgba(158,216,198,.2);color:var(--lichen)}
+.filters span.on{background:rgba(158,216,198,.12);color:var(--glow);border-color:rgba(158,216,198,.5)}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.proj{border-radius:20px;overflow:hidden;background:var(--night);border:1px solid rgba(158,216,198,.12)}
+.proj .shot{height:260px;position:relative;background:linear-gradient(135deg,#0f2b29,#16403C)}
+.proj.big .shot{height:330px}
+.proj .body{padding:24px 26px 26px}
+.proj .kind{font:500 12px 'Space Grotesk';letter-spacing:.2em;text-transform:uppercase;color:var(--verd)}
+.proj h3{font-size:24px;margin:8px 0 8px}
+.proj p{color:var(--lichen);font-size:15px;margin:0}
+.stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.stack span{font-size:12px;color:var(--lichen);border:1px solid rgba(158,216,198,.16);border-radius:6px;padding:3px 8px}
+/* fake screens */
+.screen{position:absolute;left:28px;right:28px;top:28px;bottom:-20px;border-radius:12px 12px 0 0;background:#F5F8F6;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden}
+.screen .bar{height:28px;background:#e6ece9;display:flex;gap:6px;align-items:center;padding:0 12px}
+.screen .bar i{width:8px;height:8px;border-radius:50%;background:#c9d3cf}
+.map{position:absolute;inset:28px 0 0 0;background:radial-gradient(circle at 30% 40%,#cfe8d8 0 12%,transparent 13%),radial-gradient(circle at 70% 60%,#d9eedf 0 18%,transparent 19%),linear-gradient(120deg,#e8f1ec,#dbe9e1)}
+.pin{position:absolute;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#047857;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.dash{position:absolute;inset:28px 0 0 0;background:#fff;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dash div{background:#eef3f1;border-radius:8px}
+.dark{background:#0f1011}.dark .bar{background:#18191a}.dark .bar i{background:#34343a}
+.dark .dash{background:#0f1011}.dark .dash div{background:#18191a;border:1px solid #23252a}
+/* AI band */
+.ai{background:radial-gradient(800px 400px at 85% 50%,rgba(217,176,76,.08),transparent 60%),var(--night)}
+.ai .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.flow{display:grid;gap:12px}
+.step{display:flex;gap:16px;align-items:center;background:var(--glass);border:1px solid rgba(158,216,198,.14);border-radius:14px;padding:16px 18px}
+.step b{font:700 13px 'Space Grotesk';color:var(--night);background:var(--verd);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.step span{color:var(--papyrus);font-size:15px}.step small{display:block;color:var(--lichen);font-size:13px}
+/* glyph seam for keen eyes */
+.seam{font-family:Glyphs;color:rgba(158,216,198,.18);letter-spacing:.6em;font-size:18px;text-align:center;padding:26px 0}
+@media (max-width:720px){
+ .wrap{padding:0 20px}
+ nav .wrap{height:64px}nav .links{display:none}nav .btn{display:none}nav .menu{display:block}
+ .logo-stage .tag{font-size:11px;letter-spacing:.24em}
+ .hero{min-height:auto;padding-bottom:40px}
+ .hero .wrap{grid-template-columns:1fr;padding-top:96px;gap:10px}
+ .logo-stage{order:-1}.logo-stage img{max-width:330px}
+ .hero h1{font-size:40px}.hero p.lead{font-size:17px}
+ .trust{display:none}
+ section.block{padding:70px 0}
+ .sec-head{display:block}.sec-head h2{font-size:30px;margin-bottom:12px}
+ .cards,.grid,.ai .wrap{grid-template-columns:1fr}
+ .btn{width:100%;justify-content:center}
+}
+</style></head><body>
+<nav><div class="wrap"><span class="mark">ZACCZEE</span><span class="links"><a>Work</a><a>Services</a><a>AI for business</a><a>About</a></span><a class="btn">Start a project</a><span class="menu">☰ MENU</span></div></nav>
+<header class="hero"><canvas id="rain"></canvas>
+ <div class="wrap">
+  <div>
+   <div class="eyebrow">Software · Data · AI</div>
+   <h1>We build the systems your business will <em>run on</em>.</h1>
+   <p class="lead">Web and mobile apps, payment platforms and AI agents for companies in Kenya and beyond. Planned in clear phases, built to last, and handed over with everything you need.</p>
+   <div class="cta"><a class="btn gold">Start a project →</a><a class="btn ghost">See our work</a></div>
+  </div>
+  <div class="logo-stage"><img src="zacczee-logo-animated-for-dark-backgrounds.svg" alt="ZaccZee Tech"><div class="tag">THE TECH YOU NEED IS WITH US</div></div>
+ </div>
+ <div class="wrap"><div class="trust"><span>RECENT WORK INCLUDES</span><span class="chip">M-Pesa payments</span><span class="chip">Field-sales CRM</span><span class="chip">Farm marketplace</span><span class="chip">Research AI agents</span><span class="chip">Android apps</span></div></div>
+</header>
+<section class="block"><div class="wrap">
+ <div class="sec-head"><h2>Three ways we help a business grow</h2><p>One team for the product, the data behind it and the AI that makes it faster.</p></div>
+ <div class="cards">
+  <div class="card"><div class="ico">01</div><h3>Products and platforms</h3><p>Web apps, Android apps and back-office systems, from first sketch to launch.</p><ul><li>Marketplaces and booking</li><li>M-Pesa and bank payments</li><li>CRMs and internal tools</li></ul></div>
+  <div class="card"><div class="ico">02</div><h3>AI agents and automation</h3><p>AI set up inside the way your company already works, with people in control.</p><ul><li>Customer and sales assistants</li><li>Document and statement reading</li><li>Research and reporting agents</li></ul></div>
+  <div class="card"><div class="ico">03</div><h3>Data and analytics</h3><p>Turn sales, stock and payment records into decisions you can act on this week.</p><ul><li>Profit leakage and fraud signals</li><li>Health scores and forecasts</li><li>Branded client reports</li></ul></div>
+ </div>
+</div></section>
+<div class="seam">𓂋𓐍𓏛 𓏏𓅱 𓆓𓋴𓎡</div>
+<section class="block work"><div class="wrap">
+ <div class="sec-head"><h2>Selected work</h2><p>Real systems, in production or in pilot. Each case study shows the problem, what we built and how.</p></div>
+ <div class="filters"><span class="on">All</span><span>Fintech</span><span>Agritech</span><span>AI and agents</span><span>Data</span><span>Web</span></div>
+ <div class="grid">
+  <div class="proj big"><div class="shot"><div class="screen"><div class="bar"><i></i><i></i><i></i></div><div class="map"><span class="pin" style="left:22%;top:30%"></span><span class="pin" style="left:48%;top:52%"></span><span class="pin" style="left:66%;top:28%"></span><span class="pin" style="left:78%;top:64%"></span><span class="pin" style="left:35%;top:70%"></span></div></div></div>
+   <div class="body"><div class="kind">Agritech · Marketplace</div><h3>i12farm</h3><p>Every Kenyan farm on a map, with M-Pesa checkout, held payments and farmer payouts.</p><div class="stack"><span>Next.js</span><span>PostgreSQL + PostGIS</span><span>Pesi Pay</span><span>English / Kiswahili</span></div></div></div>
+  <div class="proj big"><div class="shot"><div class="screen"><div class="bar"><i></i><i></i><i></i></div><div class="dash"><div></div><div></div><div></div><div style="grid-column:span 2"></div><div></div><div style="grid-column:span 3"></div></div></div></div>
+   <div class="body"><div class="kind">Fintech · CRM</div><h3>Field-sales CRM</h3><p>Accounts, KYC, credit products and a disbursement ledger for a payments company's sales teams.</p><div class="stack"><span>Next.js 15</span><span>PostgreSQL 16</span><span>Self-hosted</span></div></div></div>
+ </div>
+</div></section>
+<section class="block ai"><div class="wrap">
+ <div><div class="eyebrow">AI for business</div><h2 style="font-size:42px;line-height:1.1;color:var(--verd)">Put AI agents to work inside your company</h2><p style="color:var(--lichen);margin:20px 0 30px">We find the tasks worth automating, build a small pilot on your real data, and roll it out only once it pays for itself.</p><a class="btn ghost">How we set up AI</a></div>
+ <div class="flow"><div class="step"><b>1</b><span>Find the right task<small>A two-week look at where time and money go</small></span></div><div class="step"><b>2</b><span>Build a pilot<small>One agent, one process, measured against today</small></span></div><div class="step"><b>3</b><span>Roll out with guardrails<small>Access rules, review steps, logs</small></span></div><div class="step"><b>4</b><span>Measure and improve<small>Monthly report on time and money saved</small></span></div></div>
+</div></section>
+<script>
+// hieroglyph rain: columns spell the three names (brand rule); one rare gold column is a threshold
+const names=["𓊃𓄿𓂧𓂧𓍯𓎡","𓍯𓎼𓄿𓂧𓄿","𓄿𓈖𓇌𓍯𓈖𓄿"];
+const c=document.getElementById('rain'),x=c.getContext('2d');
+function draw(){const r=c.getBoundingClientRect();c.width=r.width;c.height=r.height;x.clearRect(0,0,c.width,c.height);
+ const size=c.width<720?18:24,step=size*2.6;let k=0;
+ for(let col=0;col*step<c.width;col++){const name=[...names[k%3]];k++;
+  const y0=((col*137)%c.height)-120;const gold=col===Math.floor(c.width/step*0.62);
+  name.forEach((g,i)=>{const a=Math.max(0,1-(name.length-1-i)*0.16);
+   x.fillStyle=gold?`rgba(217,176,76,${0.75*a})`:`rgba(158,216,198,${0.30*a})`;
+   x.font=`${size}px Glyphs`;x.fillText(g,col*step+8,y0+i*size*1.25);});
+  }}
+document.fonts.load('22px Glyphs').then(draw);
+</script>
+</body></html>

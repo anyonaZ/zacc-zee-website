@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1440px;height:900px;background:#030807}
+.dark{position:absolute;inset:0;background:radial-gradient(420px 380px at 720px 430px,transparent 0,rgba(3,8,7,.25) 50%,rgba(3,8,7,.9) 80%);pointer-events:none;z-index:4}
+.hdr{position:absolute;left:0;right:0;top:46px;text-align:center;z-index:5}
+.hdr h2{font:700 30px 'Space Grotesk';color:var(--glow);margin-top:10px}
+.hdr p{color:var(--lichen);font-size:14px;margin:8px 0 0}
+.scrolls{position:absolute;left:470px;top:300px;width:500px;z-index:3}
+.sc{display:flex;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid rgba(158,216,198,.12)}
+.sc .s{height:36px;width:90px;border:1.2px solid rgba(217,176,76,.6);border-radius:999px;display:flex;align-items:center;justify-content:center;font-family:Glyphs;color:#D9B04C;font-size:16px;position:relative}
+.sc .s::after{content:"";position:absolute;right:-6px;top:7px;bottom:7px;width:2px;background:rgba(217,176,76,.6)}
+.sc h3{font-size:19px;color:var(--papyrus)}
+.sc span{margin-left:auto;font:500 10px 'Space Grotesk';letter-spacing:.2em;color:var(--lichen)}
+.sc.locked h3{font-family:Glyphs;color:rgba(158,216,198,.5);letter-spacing:.2em;font-size:17px}
+.sc.locked .s{border-color:rgba(158,216,198,.3);color:rgba(158,216,198,.4);border-style:dashed}
+.sc.locked .s::after{background:rgba(158,216,198,.3)}
+.mini{position:absolute;right:56px;bottom:50px;z-index:5;opacity:.75}
+.hint{position:absolute;left:0;right:0;bottom:46px;text-align:center;z-index:5}
+</style></head><body>
+<svg width="1440" height="900" style="position:absolute;left:0;top:0;z-index:1">
+<g fill="none" stroke="rgba(158,216,198,.22)" stroke-width="1.2">
+<path d="M380 900 V600 H405 V520 H430 V440 H455 V360 H480 V280 H505 V200 H530 V120 H560"/>
+<path d="M1060 900 V600 H1035 V520 H1010 V440 H985 V360 H960 V280 H935 V200 H910 V120 H880"/>
+</g>
+<g fill="rgba(158,216,198,.05)" stroke="rgba(158,216,198,.18)">
+<rect x="392" y="640" width="26" height="40" rx="3"/><rect x="392" y="720" width="26" height="40" rx="3"/><rect x="392" y="800" width="26" height="40" rx="3"/>
+<rect x="1022" y="640" width="26" height="40" rx="3"/><rect x="1022" y="720" width="26" height="40" rx="3"/><rect x="1022" y="800" width="26" height="40" rx="3"/></g>
+<g style="font:22px Glyphs" fill="rgba(158,216,198,.10)"><text x="600" y="190">𓂋𓐍𓏛 𓏏𓅱 𓆓𓋴𓎡</text><text x="610" y="245">𓊃𓄿𓂧𓂧𓍯𓎡 𓍯𓎼𓄿𓂧𓄿</text></g>
+</svg>
+<div class="hdr"><span class="ann">Chamber VI of the known · The Grand Gallery</span><h2>The Library</h2><p>Scrolls kept here are for those who found the way in. Some open only with a second word.</p></div>
+<div class="scrolls">
+<div class="sc"><div class="s">𓏏𓅱𓋴</div><h3>[ Your sealed article ]</h3><span>OPEN</span></div>
+<div class="sc"><div class="s">𓎡𓄿𓈖</div><h3>[ Your sealed article ]</h3><span>OPEN</span></div>
+<div class="sc locked"><div class="s">𓆓𓋴𓎡</div><h3>𓂋𓐍𓏛 𓄿𓈖𓇌𓍯</h3><span>SECOND WORD</span></div>
+<div class="sc locked"><div class="s">𓍯𓎼𓄿</div><h3>𓊃𓄿𓂧 𓂧𓍯𓎡</h3><span>NOT YET</span></div>
+</div>
+<div class="dark"></div>
+<div style="position:absolute;left:707px;top:457px;width:26px;height:26px;border:1px solid rgba(255,241,191,.75);border-radius:50%;z-index:6"></div>
+<svg class="mini" width="110" height="80" viewBox="0 0 110 80"><path d="M55 3 L107 77 L3 77 Z" fill="none" stroke="#9ED8C6"/><path d="M40 58 L66 40" stroke="#B8F0DE" stroke-width="3"/><circle cx="55" cy="48" r="3" fill="#FFF1BF"/></svg>
+<div class="hint ann">Move the torch to read the walls</div>
+</body></html>

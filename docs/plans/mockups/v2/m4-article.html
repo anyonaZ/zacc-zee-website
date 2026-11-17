@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1440px;height:900px;background:#050d0c}
+.top{position:absolute;left:60px;right:60px;top:28px;display:flex;align-items:center}
+.top .name{font:700 13px 'Space Grotesk';letter-spacing:.34em;color:var(--verd)}
+.sheet{position:absolute;left:150px;right:150px;top:80px;bottom:0;background:var(--papyrus);color:var(--ink);border-radius:6px 6px 0 0;box-shadow:0 0 0 1px rgba(158,216,198,.15),0 30px 80px rgba(0,0,0,.5)}
+.sheet::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(125,95,26,.025) 0 2px,transparent 2px 9px),repeating-linear-gradient(0deg,rgba(125,95,26,.02) 0 1px,transparent 1px 7px);border-radius:6px 6px 0 0}
+.meta{position:absolute;left:70px;top:70px;width:170px}
+.sigil{width:130px;height:58px;border:1.5px solid var(--teal);border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;font-family:Glyphs;font-size:24px;color:var(--teal)}
+.sigil::after{content:"";position:absolute;right:-9px;top:10px;bottom:10px;width:2px;background:var(--teal);border-radius:2px}
+.meta .k{font:500 10px 'Space Grotesk';letter-spacing:.24em;color:var(--stone);text-transform:uppercase;margin-top:24px}
+.meta .v{font-size:14px;color:var(--ink);margin-top:4px}
+.body{position:absolute;left:300px;top:64px;width:600px}
+.body .ann{color:var(--agold)}
+.body h1{font-size:48px;line-height:1.06;color:var(--patina);letter-spacing:-.02em;margin:14px 0 18px}
+.body .dek{font-size:20px;line-height:1.5;color:var(--stone);margin:0 0 30px}
+.body p{font-size:18px;line-height:1.72;margin:0 0 20px}
+.body p.first::first-letter{float:left;font:700 76px/0.82 'Space Grotesk';color:var(--teal);margin:8px 12px 0 0}
+.body h2{font-size:26px;color:var(--teal);margin:30px 0 12px}
+.side{position:absolute;left:940px;top:520px;width:200px;font-size:13px;line-height:1.5;color:var(--stone);border-left:2px solid var(--agold);padding-left:12px}
+.side b{color:var(--ink)}
+.prog{position:fixed;right:52px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
+</style></head><body>
+<div class="top"><span class="name">ZACCZEE · TECH</span><span class="ann" style="margin-left:40px">Writing / AI at work</span></div>
+<div class="sheet">
+ <div class="meta"><div class="sigil">𓂧𓈖𓋴</div>
+  <div class="k">Published</div><div class="v">17 November 2026</div>
+  <div class="k">Reading time</div><div class="v">7 minutes</div>
+  <div class="k">Filed under</div><div class="v">AI at work · Agents</div></div>
+ <div class="body"><span class="ann">Article</span>
+  <h1>Three AI agents ran my research week. Here is what they did.</h1>
+  <p class="dek">A plain account of a planning agent, an engineering agent and a reviewer, and what it teaches a business about putting AI to work.</p>
+  <p class="first">Most companies meet AI as a chat window. The bigger gains come when an agent owns a small, repeatable job, keeps a record of what it did, and hands its work to the next step. Over six weeks I ran three such agents on a schedule.</p>
+  <h2>1. Give each agent one job</h2>
+  <p>The first agent proposes ideas on Tuesday to Thursday. The second turns them into tests. The third reviews the week on Sunday and writes down what was learned…</p>
+ </div>
+ <div class="side"><b>Sidenote.</b> Every agent writes to an append-only ledger, so nothing it decided is lost or silently changed.</div>
+</div>
+<div class="prog"><svg width="40" height="120" viewBox="0 0 40 120"><defs><clipPath id="p"><path d="M20 4 L38 116 L2 116 Z"/></clipPath></defs>
+<path d="M20 4 L38 116 L2 116 Z" fill="none" stroke="rgba(158,216,198,.5)"/><rect x="0" y="62" width="40" height="60" fill="rgba(158,216,198,.35)" clip-path="url(#p)"/></svg><span class="ann">42%</span></div>
+</body></html>

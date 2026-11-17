@@ -1,0 +1,69 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1440px;height:900px;background:radial-gradient(900px 700px at 50% 60%,rgba(22,64,60,.35),transparent 70%),#040b0a}
+.hdr{position:absolute;left:60px;top:44px}
+.hdr h2{font:700 30px 'Space Grotesk';color:var(--glow);letter-spacing:.02em;margin-top:8px}
+.legend{position:absolute;right:60px;top:48px;text-align:right}
+.legend .row{font:500 12px 'Space Grotesk';letter-spacing:.2em;color:var(--lichen);margin-bottom:8px}
+.legend b{color:var(--glow);font-weight:700}
+.tools{position:absolute;left:60px;bottom:40px;display:flex;gap:14px}
+.tool{display:flex;align-items:center;gap:10px;border:1px solid rgba(158,216,198,.25);border-radius:999px;padding:8px 16px 8px 10px;font-size:13px;color:var(--lichen)}
+.tool i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:rgba(158,216,198,.12);color:var(--glow)}
+.tool.off{opacity:.4;border-style:dashed}
+.note{position:absolute;right:60px;bottom:44px;font-size:12px;color:rgba(169,184,180,.6)}
+</style></head><body>
+<div class="hdr"><span class="ann">Seeker's map · north face on the left</span><h2>The Inner Pyramid</h2></div>
+<div class="legend"><div class="row">Chambers found <b>3</b></div><div class="row">Voids detected <b>2</b></div><div class="row">Undiscovered <b>?</b></div></div>
+<svg width="1440" height="900" viewBox="-220 -40 1440 900" style="position:absolute;left:0;top:0">
+<defs><linearGradient id="el" x1="0" x2="1"><stop offset="0" stop-color="#9C7428"/><stop offset=".5" stop-color="#F3D98B"/><stop offset=".62" stop-color="#FFF1BF"/><stop offset="1" stop-color="#D9B04C"/></linearGradient>
+<pattern id="stone" width="40" height="22" patternUnits="userSpaceOnUse"><path d="M0 22H40M20 0V11M0 11H40M40 11V22" stroke="rgba(158,216,198,.05)" fill="none"/></pattern></defs>
+<path d="M500 64 L1000 700 L0 700 Z" fill="url(#stone)" stroke="rgba(158,216,198,.55)" stroke-width="1.3"/>
+<path d="M500 64 L514 82 L486 82 Z" fill="url(#el)"/>
+<line x1="-200" y1="700" x2="1200" y2="700" stroke="rgba(158,216,198,.35)"/>
+<rect x="-200" y="700" width="1400" height="180" fill="rgba(0,0,0,.25)"/>
+<text x="1110" y="694" style="font:500 10px 'Space Grotesk';letter-spacing:.3em" fill="rgba(158,216,198,.45)">BEDROCK</text>
+<g fill="none" stroke-width="2.2">
+ <!-- found passages (solid) -->
+ <path d="M58 626 L206 700" stroke="#9ED8C6"/>
+ <path d="M206 700 L427 810 L470 810" stroke="#9ED8C6"/>
+ <path d="M206 700 L390 608" stroke="#9ED8C6"/>
+ <path d="M390 608 L470 608" stroke="#9ED8C6"/>
+ <!-- not yet found (dim) -->
+ <path d="M390 608 L580 513" stroke="rgba(158,216,198,.25)" stroke-width="9"/>
+ <path d="M580 507 L600 507" stroke="rgba(158,216,198,.25)"/>
+ <path d="M395 612 C370 660 400 700 378 740 C365 770 395 790 400 806" stroke="rgba(158,216,198,.25)" stroke-dasharray="4 4"/>
+ <path d="M600 500 L330 270" stroke="rgba(158,216,198,.18)" stroke-width="1.2"/>
+ <path d="M650 500 L780 370" stroke="rgba(158,216,198,.18)" stroke-width="1.2"/>
+ <path d="M530 600 L640 470" stroke="rgba(158,216,198,.18)" stroke-width="1.2"/>
+</g>
+<!-- chambers -->
+<g stroke-width="1.5">
+ <rect x="455" y="800" width="70" height="26" fill="rgba(158,216,198,.18)" stroke="#9ED8C6"/>
+ <rect x="470" y="594" width="62" height="24" fill="rgba(158,216,198,.18)" stroke="#9ED8C6"/>
+ <rect x="580" y="500" width="20" height="14" fill="none" stroke="rgba(158,216,198,.3)"/>
+ <rect x="600" y="488" width="56" height="26" fill="none" stroke="rgba(158,216,198,.3)"/>
+ <g fill="none" stroke="rgba(158,216,198,.3)"><rect x="604" y="474" width="48" height="10"/><rect x="604" y="461" width="48" height="10"/><rect x="604" y="448" width="48" height="10"/><rect x="604" y="435" width="48" height="10"/><rect x="604" y="420" width="48" height="12"/></g>
+ <rect x="54" y="618" width="40" height="10" fill="rgba(158,216,198,.18)" stroke="#9ED8C6"/>
+</g>
+<!-- voids from the muon scan -->
+<g fill="rgba(184,240,222,.05)" stroke="#B8F0DE" stroke-dasharray="3 5" stroke-width="1.2">
+ <rect x="440" y="455" width="135" height="34" rx="14"/>
+ <rect x="86" y="586" width="40" height="12" rx="6"/>
+</g>
+<!-- you are here -->
+<circle cx="501" cy="606" r="7" fill="none" stroke="#FFF1BF"/><circle cx="501" cy="606" r="2.5" fill="#FFF1BF"/>
+<!-- labels -->
+<g style="font:500 11px 'Space Grotesk';letter-spacing:.16em">
+ <text x="-150" y="610" fill="#9ED8C6">ENTRANCE · INITIATION</text><line x1="-10" y1="606" x2="50" y2="620" stroke="rgba(158,216,198,.4)"/>
+ <text x="545" y="846" fill="#9ED8C6">SUBTERRANEAN · UNLEARNING</text>
+ <text x="540" y="640" fill="#9ED8C6">QUEEN'S CHAMBER · THE MIRROR</text>
+ <text x="680" y="505" fill="rgba(158,216,198,.45)">?</text>
+ <text x="670" y="430" fill="rgba(158,216,198,.45)">? ? ? ? ?</text>
+ <text x="300" y="440" fill="#B8F0DE">VOID DETECTED</text><line x1="400" y1="444" x2="440" y2="465" stroke="rgba(184,240,222,.4)"/>
+ <text x="-40" y="565" fill="#B8F0DE">VOID DETECTED</text>
+ <text x="300" y="770" fill="rgba(158,216,198,.45)">?</text>
+</g>
+</svg>
+<div class="tools"><span class="tool"><i>☼</i>Torch</span><span class="tool"><i>⋮</i>Muon scanner</span><span class="tool off"><i>◺</i>Seked rod</span><span class="tool"><i class="g" style="font-size:13px">𓏛</i>Papyrus · 3 signs</span></div>
+<div class="note">Schematic, not to scale. Rooms you have not found stay unnamed.</div>
+</body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1440px;height:900px;background:linear-gradient(180deg,#050d0c,#0a1a19 60%,#050d0c)}
+.head{position:absolute;left:80px;top:60px;right:80px;display:flex;align-items:flex-end}
+.head h2{font-size:52px;line-height:1;color:var(--verd);letter-spacing:-.02em}
+.head p{margin:0 0 4px 40px;color:var(--lichen);max-width:420px;font-size:15px}
+.filters{position:absolute;left:80px;top:170px;display:flex;gap:10px}
+.filters span{font-size:13px;padding:8px 18px 8px 16px;border-radius:999px;border:1px solid rgba(158,216,198,.2);color:var(--lichen);position:relative}
+.filters span.on{background:rgba(158,216,198,.12);color:var(--glow);border-color:rgba(158,216,198,.5)}
+.hall{position:absolute;left:80px;top:250px;display:flex;gap:34px}
+.stela{width:300px;position:relative}
+.slab{height:470px;border-radius:150px 150px 6px 6px;background:linear-gradient(180deg,#16302d,#0d2220);border:1px solid rgba(158,216,198,.16);padding:62px 22px 22px;position:relative;overflow:hidden;box-shadow:inset 0 0 60px rgba(0,0,0,.6)}
+.slab::before{content:"";position:absolute;left:50%;top:22px;transform:translateX(-50%);width:44px;height:18px;border:1px solid rgba(158,216,198,.3);border-radius:999px}
+.slab .shot{height:100%;border-radius:4px;overflow:hidden;background:#0b1514;box-shadow:0 0 0 1px rgba(158,216,198,.15)}
+.slab .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.dim .slab{filter:brightness(.42) saturate(.6)}
+.lit .slab{box-shadow:inset 0 0 60px rgba(0,0,0,.3),0 0 80px -10px rgba(158,216,198,.25)}
+.torch{position:absolute;inset:-60px;background:radial-gradient(260px 260px at 50% 38%,rgba(255,241,191,.12),transparent 70%);pointer-events:none}
+.cap{margin-top:16px}
+.cap .ann{color:rgba(158,216,198,.6)}
+.cap h3{font-size:22px;margin:6px 0 4px;color:var(--papyrus)}
+.cap p{margin:0;color:var(--lichen);font-size:14px;line-height:1.45}
+.dim .cap{opacity:.45}
+.drag{position:absolute;right:80px;bottom:46px}
+.cursor{position:absolute;left:530px;top:420px;width:26px;height:26px;border:1px solid rgba(255,241,191,.7);border-radius:50%;}
+.cursor::after{content:"";position:absolute;left:10px;top:10px;width:4px;height:4px;background:#FFF1BF;border-radius:50%}
+</style></head><body>
+<div class="head"><h2>Selected work</h2><p>Real systems in production or pilot. Hover to light a record; open it for the full story.</p></div>
+<div class="filters"><span class="on">All</span><span>Fintech</span><span>Agritech</span><span>AI and agents</span><span>Data</span><span>Web</span></div>
+<div class="hall">
+ <div class="stela dim"><div class="slab"><div class="shot"><img src="img/i12-prices-ph.jpg"></div></div><div class="cap"><span class="ann">Agritech · Marketplace</span><h3>i12farm</h3><p>Every Kenyan farm on a map, with M-Pesa checkout and payouts.</p></div></div>
+ <div class="stela lit"><div class="torch"></div><div class="slab"><div class="shot"><img src="img/crm-dash-ph.jpg"></div></div><div class="cap"><span class="ann">Fintech · CRM</span><h3>Field-sales CRM</h3><p>Accounts, KYC, credit products and a disbursement ledger.</p></div></div>
+ <div class="stela dim"><div class="slab"><div class="shot"><img src="img/hl-cards.jpg" style="object-position:30% top"></div></div><div class="cap"><span class="ann">AI and agents · Research</span><h3>HYPOLAB</h3><p>Idea-first research workbench with a learning loop.</p></div></div>
+ <div class="stela dim"><div class="slab"><div class="shot"><img src="img/phx-home-ph.jpg"></div></div><div class="cap"><span class="ann">Web · Lead generation</span><h3>Advisor websites</h3><p>Fast sites with protected quote forms.</p></div></div>
+</div>
+<div class="cursor"></div>
+<div class="drag ann">Drag or scroll → 4 of 8</div>
+</body></html>

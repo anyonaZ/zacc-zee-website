@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1440px;height:900px;background:linear-gradient(180deg,#02060a 0%,#04101a 55%,#071312 100%)}
+.hdr{position:absolute;left:60px;top:44px}
+.hdr h2{font:700 30px 'Space Grotesk';color:var(--glow);margin-top:8px}
+.hdr p{color:var(--lichen);font-size:14px;margin:8px 0 0;max-width:470px}
+.clock{position:absolute;right:60px;top:48px;text-align:right}
+.clock .t{font:700 34px 'Space Grotesk';color:var(--papyrus)}
+.clock .ann{display:block;margin-top:6px}
+.count{position:absolute;right:60px;top:150px;text-align:right;color:var(--lichen);font-size:13.5px}
+.count b{color:#F3D98B;font:700 20px 'Space Grotesk'}
+.others{position:absolute;left:60px;bottom:44px;display:flex;align-items:center;gap:12px;color:var(--lichen);font-size:13px}
+.others i{width:8px;height:8px;border-radius:50%;background:#FFE7A3;box-shadow:0 0 12px 3px rgba(255,231,163,.6)}
+.mark{position:absolute;left:350px;top:640px;border:1px solid rgba(158,216,198,.35);border-radius:12px;padding:6px 12px;font-family:Glyphs;color:var(--verd);font-size:16px;background:rgba(7,19,18,.7)}
+.mark small{display:block;font:500 9px 'Space Grotesk';letter-spacing:.2em;color:var(--lichen);margin-top:2px}
+</style></head><body>
+<canvas id="sky" width="1440" height="900" style="position:absolute;left:0;top:0"></canvas>
+<svg width="1440" height="900" style="position:absolute;left:0;top:0">
+<defs><linearGradient id="el" x1="0" x2="1"><stop offset="0" stop-color="#9C7428"/><stop offset=".5" stop-color="#F3D98B"/><stop offset=".62" stop-color="#FFF1BF"/><stop offset="1" stop-color="#D9B04C"/></linearGradient></defs>
+<!-- meridian -->
+<line x1="980" y1="0" x2="980" y2="900" stroke="rgba(158,216,198,.12)" stroke-dasharray="2 6"/>
+<text x="988" y="300" style="font:500 10px 'Space Grotesk';letter-spacing:.25em" fill="rgba(158,216,198,.4)">MERIDIAN</text>
+<!-- Orion (stylised positions) -->
+<g stroke="rgba(184,240,222,.18)" fill="none"><path d="M868 210 L905 300 L940 330 L975 352 L930 440 M868 210 L1005 230 L975 352 M1005 230 L1012 455"/></g>
+<g fill="#E8F4FF"><circle cx="868" cy="210" r="4" fill="#FFC98A"/><circle cx="1005" cy="230" r="2.6"/><circle cx="905" cy="300" r="1.6" fill="none"/><circle cx="940" cy="330" r="3"/><circle cx="957" cy="341" r="3"/><circle cx="975" cy="352" r="3"/><circle cx="930" cy="440" r="2.3"/><circle cx="1012" cy="455" r="4.2" fill="#CFE6FF"/></g>
+<text x="996" y="345" style="font:500 10px 'Space Grotesk';letter-spacing:.22em" fill="rgba(184,240,222,.6)">ORION'S BELT</text>
+<!-- pyramid and shaft -->
+<path d="M520 520 L860 900 L180 900 Z" fill="#071312" stroke="rgba(158,216,198,.5)"/>
+<path d="M520 520 L532 534 L508 534 Z" fill="url(#el)"/>
+<rect x="540" y="760" width="40" height="16" fill="none" stroke="#9ED8C6"/>
+<line x1="580" y1="762" x2="700" y2="652" stroke="#B8F0DE" stroke-width="2"/>
+<line x1="700" y1="652" x2="957" y2="341" stroke="rgba(184,240,222,.35)" stroke-dasharray="3 6"/>
+<text x="600" y="800" style="font:500 10px 'Space Grotesk';letter-spacing:.2em" fill="rgba(158,216,198,.6)">KING'S CHAMBER · SOUTH SHAFT</text>
+<!-- other seekers -->
+<g fill="#FFE7A3"><circle cx="430" cy="840" r="3.2"/><circle cx="610" cy="700" r="3.2"/><circle cx="300" cy="880" r="3.2"/></g>
+<g fill="none" stroke="rgba(255,231,163,.25)"><circle cx="430" cy="840" r="12"/><circle cx="610" cy="700" r="12"/><circle cx="300" cy="880" r="12"/></g>
+</svg>
+<div class="hdr"><span class="ann">Chamber · The Star Shafts</span><h2>The Way Out</h2><p>This is the sky over Giza right now, worked out in your browser. The shaft opens when the three stars stand where it points.</p></div>
+<div class="clock"><div class="t">22:41</div><span class="ann">Giza · local sky time</span></div>
+<div class="count">The belt meets the shaft in<br><b>1 h 12 min</b></div>
+<div class="mark">𓂋𓐍𓏛 𓏏𓅱<small>A SEEKER'S MARK</small></div>
+<div class="others"><i></i>3 other seekers are in the pyramid now · no names, only light</div>
+<script>
+const c=document.getElementById('sky').getContext('2d');let s=11;function r(){s=(s*9301+49297)%233280;return s/233280}
+for(let i=0;i<650;i++){const x=r()*1440,y=r()*620,m=r();c.fillStyle=`rgba(232,244,255,${0.15+m*0.6})`;c.beginPath();c.arc(x,y,m<0.92?0.7:1.4,0,7);c.fill();}
+const g=c.createLinearGradient(0,380,1440,140);g.addColorStop(0,'rgba(158,216,198,0)');g.addColorStop(.5,'rgba(158,216,198,.05)');g.addColorStop(1,'rgba(158,216,198,0)');c.fillStyle=g;c.fillRect(0,0,1440,620);
+</script>
+</body></html>

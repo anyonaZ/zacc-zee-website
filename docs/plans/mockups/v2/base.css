@@ -1,0 +1,22 @@
+@font-face{font-family:Inter;font-weight:400;src:url(inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;src:url(inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:500;src:url(space-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:700;src:url(space-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Glyphs;src:url(glyphs-subset.woff2) format('woff2')}
+:root{--abyss:#071312;--night:#0C1F1E;--patina:#16403C;--verd:#9ED8C6;--glow:#B8F0DE;--teal:#1A6B5F;--gold:#D9B04C;--agold:#7D5F1A;--papyrus:#F4EFE4;--lichen:#A9B8B4;--mist:#D9E0DD;--ink:#14201F;--stone:#5F6B69;
+--electrum:linear-gradient(100deg,#9C7428 0%,#F3D98B 48%,#FFF1BF 62%,#D9B04C 100%);--line:rgba(158,216,198,.32);--line2:rgba(158,216,198,.14)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--abyss);color:var(--papyrus);font:400 17px/1.6 Inter,Arial,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
+.ann{font:500 10.5px/1 'Space Grotesk';letter-spacing:.28em;text-transform:uppercase;color:rgba(158,216,198,.55)}
+.g{font-family:Glyphs}
+/* cartouche buttons: an oval with a tie-bar at one end */
+.cart{position:relative;display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 34px 0 26px;border-radius:999px;font:600 15px Inter;letter-spacing:.01em}
+.cart::after{content:"";position:absolute;right:13px;top:13px;bottom:13px;width:2px;border-radius:2px;background:currentColor;opacity:.55}
+.cart.gold{background:var(--electrum);color:var(--night);box-shadow:0 0 0 1px rgba(255,241,191,.3),0 14px 50px -12px rgba(217,176,76,.6)}
+.cart.line{border:1px solid rgba(158,216,198,.5);color:var(--verd)}
+/* muon specks */
+.muons{position:absolute;inset:0;pointer-events:none}
+/* the cross-section rail */
+.rail{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:14px}
+.rail .ann{writing-mode:vertical-rl;transform:rotate(180deg)}

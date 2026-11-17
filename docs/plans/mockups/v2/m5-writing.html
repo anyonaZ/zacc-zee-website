@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1440px;height:900px;background:radial-gradient(700px 500px at 80% 20%,rgba(22,64,60,.5),transparent 70%),var(--abyss)}
+.wrap{position:absolute;left:150px;right:150px;top:70px}
+h2{font-size:64px;color:var(--verd);letter-spacing:-.02em;line-height:1}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:34px}
+.intro p{color:var(--lichen);max-width:430px;margin:0;font-size:15.5px}
+.tabs{display:flex;gap:10px;margin:22px 0 10px}
+.tabs span{font-size:13px;padding:7px 16px;border-radius:999px;border:1px solid rgba(158,216,198,.2);color:var(--lichen)}
+.tabs span.on{background:rgba(158,216,198,.12);color:var(--glow);border-color:rgba(158,216,198,.5)}
+.row{display:grid;grid-template-columns:130px 1fr 200px 120px;align-items:center;gap:30px;padding:22px 0;border-top:1px solid rgba(158,216,198,.12)}
+.sig{height:44px;width:108px;border:1.2px solid rgba(158,216,198,.55);border-radius:999px;display:flex;align-items:center;justify-content:center;font-family:Glyphs;font-size:19px;color:var(--verd);position:relative;letter-spacing:.06em}
+.sig::after{content:"";position:absolute;right:-7px;top:8px;bottom:8px;width:2px;background:rgba(158,216,198,.55)}
+.row h3{font-size:26px;color:var(--papyrus);line-height:1.15}
+.row p{margin:6px 0 0;color:var(--lichen);font-size:14.5px}
+.row .cat{font:500 11px 'Space Grotesk';letter-spacing:.22em;color:rgba(158,216,198,.65);text-transform:uppercase}
+.row .d{color:var(--lichen);font-size:13px;text-align:right}
+.sealed h3{font-family:Glyphs;font-size:24px;color:rgba(158,216,198,.55);letter-spacing:.18em}
+.sealed p{font-style:italic;color:rgba(169,184,180,.6)}
+.sealed .sig{border-style:dashed;color:rgba(158,216,198,.4)}
+</style></head><body>
+<div class="wrap">
+<div class="intro"><h2>Writing</h2><p>Plain notes on building software, putting AI to work and reading data, from the workshop at ZaccZee Tech.</p></div>
+<div class="tabs"><span class="on">All</span><span>Building</span><span>AI at work</span><span>Data</span><span>Notes</span><span style="margin-left:auto">RSS</span></div>
+<div class="row"><div class="sig">𓂧𓈖𓋴</div><div><h3>Three AI agents ran my research week. Here is what they did.</h3><p>What a business can learn from agents that plan, build and review.</p></div><span class="cat">AI at work</span><span class="d">17 Nov 2026<br>7 min</span></div>
+<div class="row"><div class="sig">𓊃𓍯𓎡</div><div><h3>Taking M-Pesa payments without losing a shilling</h3><p>Held payments, an append-only ledger and batch payouts, explained.</p></div><span class="cat">Building</span><span class="d">10 Nov 2026<br>9 min</span></div>
+<div class="row sealed"><div class="sig">𓂋𓐍𓏛</div><div><h3>𓂋𓐍𓏛 𓏏𓅱 𓆓𓋴𓎡</h3><p>This scroll is sealed.</p></div><span class="cat">—</span><span class="d">— —<br>&nbsp;</span></div>
+<div class="row"><div class="sig">𓄿𓈖𓇌</div><div><h3>Why your shop's best seller might be losing you money</h3><p>Margin, shrinkage and the menu matrix, with real examples.</p></div><span class="cat">Data</span><span class="d">3 Nov 2026<br>6 min</span></div>
+</div>
+</body></html>

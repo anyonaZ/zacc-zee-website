@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+body{width:1440px;height:900px;background:radial-gradient(900px 600px at 64% 55%,rgba(26,107,95,.30),transparent 65%),radial-gradient(700px 500px at 10% 10%,rgba(22,64,60,.45),transparent 70%),var(--abyss)}
+.top{position:absolute;left:64px;right:110px;top:34px;display:flex;align-items:center;gap:40px;z-index:5}
+.top .name{font:700 15px 'Space Grotesk';letter-spacing:.34em;color:var(--verd)}
+.top .name b{color:var(--gold);font-weight:700}
+.top nav{margin-left:auto;display:flex;gap:30px;font-size:14px;color:var(--lichen)}
+.copy{position:absolute;left:64px;top:210px;width:520px;z-index:5}
+h1{font-size:64px;line-height:1.02;letter-spacing:-.025em;font-weight:700;color:var(--papyrus)}
+h1 em{font-style:normal;color:var(--glow);text-shadow:0 0 30px rgba(158,216,198,.35)}
+h1 .dec{font-family:Glyphs;font-size:46px;color:var(--verd);opacity:.8;letter-spacing:.05em}
+.lead{font-size:18.5px;color:var(--lichen);margin:26px 0 36px;max-width:470px}
+.btns{display:flex;gap:14px}
+.proof{position:absolute;left:64px;bottom:44px;display:flex;gap:26px;align-items:center;z-index:5}
+.proof .ann{color:rgba(169,184,180,.7)}
+.proof span.v{font:600 13px Inter;color:var(--papyrus)}
+svg.pyr{position:absolute;left:0;top:0}
+</style></head><body>
+<div class="top"><span class="name">ZACCZEE · TECH</span>
+<nav><span>Work</span><span>Services</span><span>AI for business</span><span>Writing</span><span>About</span></nav></div>
+
+<svg class="pyr" width="1440" height="900" viewBox="0 0 1440 900">
+<defs>
+<linearGradient id="el" x1="0" x2="1"><stop offset="0" stop-color="#9C7428"/><stop offset=".5" stop-color="#F3D98B"/><stop offset=".62" stop-color="#FFF1BF"/><stop offset="1" stop-color="#D9B04C"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#F3D98B" stop-opacity=".55"/><stop offset="1" stop-color="#F3D98B" stop-opacity="0"/></radialGradient>
+<clipPath id="tri"><path d="M930 300 L1340 822 L520 822 Z"/></clipPath>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071312" stop-opacity="0"/><stop offset="1" stop-color="#071312" stop-opacity=".9"/></linearGradient>
+</defs>
+<!-- ground line + what lies beneath -->
+<line x1="420" y1="822" x2="1440" y2="822" stroke="rgba(158,216,198,.35)" stroke-width="1"/>
+<text x="1360" y="840" class="ann" fill="rgba(158,216,198,.45)" style="font:500 10px 'Space Grotesk';letter-spacing:.3em">GROUND</text>
+<path d="M790 822 L842 862 L928 862" fill="none" stroke="rgba(158,216,198,.18)" stroke-dasharray="3 5"/>
+<rect x="928" y="852" width="44" height="18" fill="none" stroke="rgba(158,216,198,.18)" stroke-dasharray="3 4"/>
+<!-- pyramid body -->
+<path d="M930 300 L1340 822 L520 822 Z" fill="rgba(12,31,30,.55)" stroke="rgba(158,216,198,.55)" stroke-width="1.2"/>
+<g clip-path="url(#tri)" stroke="rgba(158,216,198,.07)">
+ <g id="courses"></g>
+ <g id="rain"></g>
+ <rect x="500" y="300" width="900" height="560" fill="url(#fade)" stroke="none"/>
+</g>
+<!-- inner centre line + section mark -->
+<line x1="930" y1="300" x2="930" y2="822" stroke="rgba(158,216,198,.14)" stroke-dasharray="2 6"/>
+<!-- star shaft toward three stars -->
+<line x1="990" y1="640" x2="1300" y2="250" stroke="rgba(184,240,222,.28)" stroke-width="1"/>
+<g fill="#B8F0DE"><circle cx="1312" cy="236" r="1.8"/><circle cx="1326" cy="226" r="1.6"/><circle cx="1341" cy="217" r="1.9"/></g>
+<!-- 51°50' angle at left base -->
+<path d="M590 822 A70 70 0 0 0 563 777" fill="none" stroke="rgba(158,216,198,.45)"/>
+<text x="598" y="806" style="font:500 10.5px 'Space Grotesk';letter-spacing:.12em" fill="rgba(158,216,198,.55)">51°50′</text>
+<!-- dimension line -->
+<line x1="520" y1="868" x2="1340" y2="868" stroke="rgba(158,216,198,.25)"/><line x1="520" y1="860" x2="520" y2="876" stroke="rgba(158,216,198,.25)"/><line x1="1340" y1="860" x2="1340" y2="876" stroke="rgba(158,216,198,.25)"/>
+<!-- gilded capstone: the one gold element -->
+<circle cx="930" cy="318" r="90" fill="url(#halo)"/>
+<path d="M930 300 L952 328 L908 328 Z" fill="url(#el)"/>
+<line x1="930" y1="300" x2="930" y2="328" stroke="#FFF1BF" stroke-opacity=".7" stroke-width=".8"/>
+</svg>
+<img src="zacczee-logo-for-dark-backgrounds.svg" style="position:absolute;left:760px;top:600px;width:340px;filter:drop-shadow(0 0 30px rgba(158,216,198,.25))">
+<div style="position:absolute;left:760px;top:735px;width:340px;text-align:center;font:500 11px 'Space Grotesk';letter-spacing:.36em;color:var(--verd)">THE TECH YOU NEED IS WITH US</div>
+
+<div class="copy">
+<div class="ann" style="margin-bottom:24px">Software · Data · AI — Kenya and beyond</div>
+<h1>We build the systems your business will <em>run on</em><span class="dec">𓂋𓐍</span></h1>
+<p class="lead">Web and mobile apps, payment platforms and AI agents for companies that plan to grow. Built in clear phases and handed over with everything you need.</p>
+<div class="btns"><span class="cart" style="background:var(--glow);color:var(--night);box-shadow:0 0 0 1px rgba(184,240,222,.4),0 14px 50px -14px rgba(158,216,198,.55)">Start a project</span><span class="cart line">See the work</span></div>
+</div>
+<div class="proof"><span class="ann">Recent work</span><span class="v">M-Pesa marketplace</span><span class="v">Fintech CRM</span><span class="v">Research AI agents</span><span class="v">Android engine</span></div>
+
+<div class="rail"><svg width="34" height="150" viewBox="0 0 34 150">
+<path d="M17 4 L32 146 L2 146 Z" fill="none" stroke="rgba(158,216,198,.5)"/>
+<g stroke="rgba(158,216,198,.22)"><line x1="15" y1="22" x2="19" y2="22"/><line x1="13" y1="40" x2="21" y2="40"/><line x1="11" y1="58" x2="23" y2="58"/><line x1="9" y1="76" x2="25" y2="76"/><line x1="7" y1="94" x2="27" y2="94"/><line x1="6" y1="112" x2="28" y2="112"/><line x1="4" y1="130" x2="30" y2="130"/></g>
+<path d="M17 4 L20 13 L14 13 Z" fill="#D9B04C" opacity=".5"/><circle cx="17" cy="16" r="2.6" fill="#B8F0DE"/></svg><span class="ann">Menu</span></div>
+<div style="position:absolute;left:64px;bottom:100px" class="ann">Descend ↓</div>
+
+<canvas id="mu" class="muons" width="1440" height="900"></canvas>
+<script>
+// courses (stone layers)
+const ns="http://www.w3.org/2000/svg",co=document.getElementById('courses');
+for(let y=330;y<822;y+=26){const l=document.createElementNS(ns,'line');l.setAttribute('x1',500);l.setAttribute('x2',1400);l.setAttribute('y1',y);l.setAttribute('y2',y);co.appendChild(l);}
+// rain inside the pyramid: the founder's names in the brand's signs
+const names=["𓊃𓄿𓂧𓂧𓍯𓎡","𓍯𓎼𓄿𓂧𓄿","𓄿𓈖𓇌𓍯𓈖𓄿"],rg=document.getElementById('rain');
+let k=0;for(let x=540;x<1330;x+=30){const nm=[...names[k++%3]];const y0=330+((x*53)%260);
+nm.forEach((g,i)=>{const t=document.createElementNS(ns,'text');t.setAttribute('x',x);t.setAttribute('y',y0+i*24);t.textContent=g;
+t.setAttribute('fill',`rgba(158,216,198,${(0.08+0.32*(i/nm.length)).toFixed(2)})`);t.setAttribute('style','font:20px Glyphs');t.setAttribute('stroke','none');rg.appendChild(t);});}
+// muon specks: short streaks at a steep angle, as in cosmic-ray imaging
+const c=document.getElementById('mu').getContext('2d');let s=7;function r(){s=(s*9301+49297)%233280;return s/233280}
+for(let i=0;i<140;i++){const x=r()*1440,y=r()*900,l=4+r()*14;c.strokeStyle=`rgba(184,240,222,${0.06+r()*0.18})`;c.beginPath();c.moveTo(x,y);c.lineTo(x+l*0.35,y+l);c.stroke();}
+</script></body></html>
