@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">02 — Thoth Signal</title>
+  <desc id="desc">A simplified ibis-headed Thoth profile with a crescent and small signal nodes, expressing ancient knowledge through a digital visual language. Custom ZaccZee cursor; pointer hotspot is at 4,4.</desc>
+
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF1BF"/>
+      <stop offset="0.55" stop-color="#D9B04C"/>
+      <stop offset="1" stop-color="#9C7428"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F4EFE4"/>
+    </linearGradient>
+  </defs>
+  <!-- Dual outline keeps the cursor readable on both dark and light sections. -->
+  <path d="M4 4 L4 52 L17 39 L28 60 L38 55 L27 34 L51 34 Z"
+        fill="url(#body)" stroke="#9ED8C6" stroke-width="5.2"
+        stroke-linejoin="round"/>
+  <path d="M4 4 L4 52 L17 39 L28 60 L38 55 L27 34 L51 34 Z"
+        fill="none" stroke="#16403C" stroke-width="2.1"
+        stroke-linejoin="round"/>
+
+
+  <!-- Thoth-inspired ibis profile: head, eye and curved beak -->
+  <path d="M14.2 22.7 Q12.8 15.5 19.2 13.3 Q24.4 11.6 27.3 16.2 Q29.4 19.7 26.5 23.6 Q23.1 27.8 17.9 26.2 Z"
+        fill="#9ED8C6" stroke="#16403C" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="22.4" cy="17.8" r="1.7" fill="url(#gold)"/>
+  <path d="M26 19.6 Q33.8 17.5 40.5 21.1 Q34 23.7 27.1 22.2"
+        fill="none" stroke="#1A6B5F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Crescent and solar node -->
+  <path d="M17 8.9 A6 6 0 1 0 26.2 7.2 A4.6 4.6 0 1 1 17 8.9 Z" fill="url(#gold)"/>
+  <path d="M31.8 12.8 H37.5 M34.7 10 V15.6" stroke="#9ED8C6" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="40.1" cy="12.8" r="1.6" fill="url(#gold)"/>
+  <path d="M17.2 29.5 H33" stroke="#9ED8C6" stroke-width="1.1" stroke-dasharray="2 2"/>
+
+</svg>

@@ -83,8 +83,8 @@ const groups = [
   .est__form legend { display: flex; align-items: center; gap: 12px; font: 700 20px var(--zz-font-heading); color: var(--zz-papyrus); margin-bottom: 14px; padding: 0; }
   .est__form legend span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--zz-line); color: var(--zz-glow); font-size: 13px; }
   .opts { display: flex; flex-wrap: wrap; gap: 10px; }
-  .opt { position: relative; cursor: pointer; }
-  .opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .opt { position: relative; cursor: var(--zz-cur-link); }
+  .opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: var(--zz-cur-link); }
   .opt span { display: block; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--zz-edge); color: var(--zz-papyrus); font-size: 15px; transition: border-color 0.2s ease, background-color 0.2s ease; }
   .opt:hover span { border-color: rgba(184, 240, 222, 0.6); }
   .opt input:checked + span { background: rgba(158, 216, 198, 0.16); border-color: var(--zz-glow); color: var(--zz-glow); }
@@ -109,7 +109,7 @@ const groups = [
   .est__price { color: var(--zz-papyrus); font-size: 15.5px; text-align: left; padding: 14px 16px; border-radius: 12px; background: var(--zz-well); }
   .est__small { color: var(--zz-lichen); font-size: 13.5px; margin: 16px 0 0; }
   [data-use] { margin-top: 8px; width: 100%; }
-  [data-use]:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  [data-use]:disabled { opacity: 0.45; cursor: var(--zz-cur-no); transform: none; }
   @media (max-width: 960px) {
     .est { padding-top: 110px; }
     .est__grid { grid-template-columns: 1fr; }

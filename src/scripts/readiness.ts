@@ -105,6 +105,7 @@ export function startReadiness(): void {
     if (!outcome || !send.reportValidity()) return;
     button.disabled = true;
     button.textContent = "Sending…";
+    send.setAttribute("aria-busy", "true"); // the scarab cursor while it sends
     msg.hidden = true;
     msg.classList.remove("is-error");
     const body: Record<string, string> = Object.fromEntries([...new FormData(send).entries()].filter(([, v]) => typeof v === "string")) as Record<string, string>;
@@ -126,6 +127,7 @@ export function startReadiness(): void {
       msg.hidden = false;
       send.querySelectorAll<HTMLInputElement>("input, button").forEach((el) => { el.disabled = true; });
       button.textContent = "Sent";
+      send.removeAttribute("aria-busy");
     } catch (err) {
       msg.classList.add("is-error");
       msg.textContent = err instanceof TypeError
@@ -135,6 +137,7 @@ export function startReadiness(): void {
       window.turnstile?.reset();
       button.disabled = false;
       button.textContent = "Send my result";
+      send.removeAttribute("aria-busy");
     }
   });
 }

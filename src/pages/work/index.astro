@@ -65,7 +65,7 @@ const filters = Object.entries(FILTERS).filter(([k]) => used.has(k as keyof type
   .lead { font-size: clamp(17px, 1.5vw, 19px); color: var(--zz-lichen); max-width: 620px; }
   .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 34px; }
   .filters[hidden] { display: none; }
-  .filters button { font: 500 13.5px var(--zz-font-body); padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(158, 216, 198, 0.22); background: none; color: var(--zz-lichen); cursor: pointer; }
+  .filters button { font: 500 13.5px var(--zz-font-body); padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(158, 216, 198, 0.22); background: none; color: var(--zz-lichen); cursor: var(--zz-cur-link); }
   .filters button:hover { color: var(--zz-glow); border-color: rgba(158, 216, 198, 0.5); }
   .filters button[aria-pressed="true"] { background: rgba(158, 216, 198, 0.12); color: var(--zz-glow); border-color: rgba(158, 216, 198, 0.55); }
   .filters .count { margin-left: auto; }

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">01 — Digital Wedjat</title>
+  <desc id="desc">An Eye of Horus motif integrated into a classic pointer arrow, with a gold pupil and a subtle awareness spark. Custom ZaccZee cursor; pointer hotspot is at 4,4.</desc>
+
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF1BF"/>
+      <stop offset="0.55" stop-color="#D9B04C"/>
+      <stop offset="1" stop-color="#9C7428"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F4EFE4"/>
+    </linearGradient>
+  </defs>
+  <!-- Dual outline keeps the cursor readable on both dark and light sections. -->
+  <path d="M4 4 L4 52 L17 39 L28 60 L38 55 L27 34 L51 34 Z"
+        fill="url(#body)" stroke="#9ED8C6" stroke-width="5.2"
+        stroke-linejoin="round"/>
+  <path d="M4 4 L4 52 L17 39 L28 60 L38 55 L27 34 L51 34 Z"
+        fill="none" stroke="#16403C" stroke-width="2.1"
+        stroke-linejoin="round"/>
+
+
+  <!-- Wedjat eye -->
+  <path d="M10.5 19.5 Q20.5 10.8 31.4 19.4 Q21 28.2 10.5 19.5 Z"
+        fill="none" stroke="#1A6B5F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="21" cy="19.5" r="3.1" fill="url(#gold)" stroke="#16403C" stroke-width="1.1"/>
+  <path d="M24.7 24.5 Q31.4 26.3 34.2 32.1 L29.3 32.6 Q28.5 28.1 23.4 26.8"
+        fill="none" stroke="#1A6B5F" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.6 14.8 Q20.8 9.4 29 14.4" fill="none" stroke="#9ED8C6" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M34.8 13.2 L36.1 10.5 L37.3 13.2 L40 14.4 L37.3 15.6 L36.1 18.3 L34.8 15.6 L32.1 14.4 Z" fill="url(#gold)"/>
+
+</svg>

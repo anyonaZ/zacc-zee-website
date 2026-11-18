@@ -232,7 +232,7 @@ const faq = [
   .faq h2 { font-size: clamp(28px, 3.6vw, 40px); color: var(--zz-verdigris); margin-bottom: 28px; }
   .faq details { border-top: 1px solid var(--zz-line-faint); }
   .faq details:last-child { border-bottom: 1px solid var(--zz-line-faint); }
-  .faq summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative; font: 600 18px var(--zz-font-heading); color: var(--zz-papyrus); }
+  .faq summary { cursor: var(--zz-cur-link); list-style: none; padding: 20px 40px 20px 0; position: relative; font: 600 18px var(--zz-font-heading); color: var(--zz-papyrus); }
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary::after { content: "+"; position: absolute; right: 6px; top: 16px; font-size: 24px; color: var(--zz-verdigris); transition: transform 0.2s ease; }
   .faq details[open] summary::after { transform: rotate(45deg); }

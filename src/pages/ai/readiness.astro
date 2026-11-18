@@ -112,8 +112,8 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
   .rd__quiz legend { display: flex; gap: 14px; align-items: baseline; font: 600 19px/1.35 var(--zz-font-heading); color: var(--zz-papyrus); margin-bottom: 14px; padding: 0; }
   .rd__n { flex: none; color: var(--zz-glow); font-size: 14px; letter-spacing: 0.1em; }
   .rd__opts { display: flex; flex-wrap: wrap; gap: 10px; padding-left: 36px; }
-  .rd__opt { position: relative; cursor: pointer; }
-  .rd__opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .rd__opt { position: relative; cursor: var(--zz-cur-link); }
+  .rd__opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: var(--zz-cur-link); }
   .rd__opt span { display: block; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--zz-edge); color: var(--zz-papyrus); font-size: 15px; transition: border-color 0.2s ease, background-color 0.2s ease; }
   .rd__opt:hover span { border-color: rgba(184, 240, 222, 0.6); }
   .rd__opt input:checked + span { background: rgba(158, 216, 198, 0.16); border-color: var(--zz-glow); color: var(--zz-glow); }
@@ -165,7 +165,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
   /* Save as PDF or print: the result only, on white, with the company name at the top */
   @media print {
-    :global(header.top), :global(footer.foot), :global(.xsec), :global(button.rail), :global(button.bar), :global(.eye-cursor), :global(.skip) { display: none !important; }
+    :global(header.top), :global(footer.foot), :global(.xsec), :global(button.rail), :global(button.bar), :global(.glint), :global(.skip) { display: none !important; }
     .rd { padding: 0; background: #fff; }
     .rd__head, .rd__quiz, .rd__actions, .rd__send, noscript { display: none !important; }
     .rd__result { border: 0; background: #fff; padding: 0; margin: 0; color: #14201F; }

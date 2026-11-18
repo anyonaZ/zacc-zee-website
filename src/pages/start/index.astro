@@ -195,8 +195,8 @@ const waNumber = contact.whatsappUrl ? contact.whatsappUrl.replace(/^https:\/\/w
   .brief :user-invalid { border-color: #e8a87c; }
   .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
   .choices--row { display: flex; flex-wrap: wrap; margin-bottom: 0; }
-  .choice { position: relative; cursor: pointer; }
-  .choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .choice { position: relative; cursor: var(--zz-cur-link); }
+  .choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: var(--zz-cur-link); }
   .choice span { display: block; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--zz-edge); color: var(--zz-papyrus); font-size: 15.5px; transition: border-color 0.2s ease, background-color 0.2s ease; }
   .choice--small span { padding: 9px 16px; border-radius: 999px; font-size: 14.5px; }
   .choice:hover span { border-color: rgba(184, 240, 222, 0.6); }
@@ -212,7 +212,7 @@ const waNumber = contact.whatsappUrl ? contact.whatsappUrl.replace(/^https:\/\/w
   .review :global(dt) { color: var(--zz-lichen); }
   .review :global(dd) { margin: 0; color: var(--zz-papyrus); overflow-wrap: anywhere; }
   .brief__restored { font-size: 14px; color: var(--zz-lichen); margin-bottom: 18px; }
-  .brief__restored button, .brief__error button { background: none; border: 0; padding: 0; color: var(--zz-verdigris); font: inherit; text-decoration: underline; cursor: pointer; }
+  .brief__restored button, .brief__error button { background: none; border: 0; padding: 0; color: var(--zz-verdigris); font: inherit; text-decoration: underline; cursor: var(--zz-cur-link); }
   .brief__error { margin: 0 0 22px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(232, 168, 124, 0.5); background: rgba(232, 168, 124, 0.08); font-size: 15px; }
   .brief__error p { margin: 0 0 8px; }
   .brief__fallback { display: flex; flex-wrap: wrap; gap: 8px 22px; }
