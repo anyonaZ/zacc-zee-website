@@ -1,4 +1,6 @@
-// Home hero animation: hieroglyph rain inside the pyramid and muon specks in the dark.
+// Home hero animation: hieroglyph rain inside the pyramid, muon specks in the dark, and on
+// desktop a lamp: a soft light that follows the pointer across the hero, like a lamp
+// carried through a tomb, and makes the signs it passes over glow (plan v1, Motion).
 // Brand rule: every rain column is one of the founder's names, read top to bottom.
 // Stops for reduced motion, data saving and Quiet mode (one still frame is drawn instead),
 // and pauses whenever the hero is off screen or the tab is hidden.
@@ -8,6 +10,7 @@ import { calm, onModes } from "./prefs";
 const NAMES = ["𓊃𓄿𓂧𓂧𓍯𓎡", "𓍯𓎼𓄿𓂧𓄿", "𓄿𓈖𓇌𓍯𓈖𓄿"].map((n) => [...n]); // Zaddock, Ogada, Anyona
 const VERDIGRIS = "158,216,198";
 const GOLD = "217,176,76";
+const LAMP_REACH = 170; // px around the lamp in which the signs brighten
 
 interface Column { x: number; y: number; speed: number; name: string[]; gold: boolean }
 interface Speck { x: number; y: number; len: number; speed: number; alpha: number }
@@ -36,6 +39,30 @@ export function startHero(): void {
   let specks: Speck[] = [];
   let size = 20;
   let goldAt = performance.now() + 20000;
+
+  // The lamp: eased towards the pointer so it moves like something carried, not a cursor.
+  const lampEl = hero.querySelector<HTMLElement>("[data-lamp]");
+  const lamp = { x: 0, y: 0, tx: 0, ty: 0, on: false, glow: 0, offX: 0, offY: 0 };
+  if (lampEl && window.matchMedia("(pointer: fine)").matches) {
+    hero.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      const r = hero.getBoundingClientRect();
+      const rc = rainCanvas.getBoundingClientRect(); // measured here, so a late layout shift never misplaces the light
+      lamp.offX = rc.left - r.left;
+      lamp.offY = rc.top - r.top;
+      lamp.tx = e.clientX - r.left;
+      lamp.ty = e.clientY - r.top;
+      if (!lamp.on && lamp.glow < 0.02) { lamp.x = lamp.tx; lamp.y = lamp.ty; }
+      lamp.on = true;
+      kick();
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => { lamp.on = false; });
+  }
+  function placeLamp(): void {
+    if (!lampEl) return;
+    lampEl.style.transform = `translate3d(${lamp.x}px, ${lamp.y}px, 0)`;
+    lampEl.style.opacity = String(lamp.glow);
+  }
 
   function setup(): void {
     rain = fit(rainCanvas!);
@@ -66,13 +93,28 @@ export function startHero(): void {
     rain.font = `${size}px "ZZ Glyphs"`;
     rain.textBaseline = "top";
     const lineH = size * 1.2;
+    const lx = lamp.x - lamp.offX;
+    const ly = lamp.y - lamp.offY;
+    if (lamp.glow > 0.01) {
+      // the lamp lights the stone itself, not only the air in front of it
+      const pool = rain.createRadialGradient(lx, ly, 0, lx, ly, LAMP_REACH * 1.3);
+      pool.addColorStop(0, `rgba(243,217,139,${0.1 * lamp.glow})`);
+      pool.addColorStop(0.5, `rgba(217,176,76,${0.04 * lamp.glow})`);
+      pool.addColorStop(1, "rgba(217,176,76,0)");
+      rain.fillStyle = pool;
+      rain.fillRect(lx - LAMP_REACH * 1.3, ly - LAMP_REACH * 1.3, LAMP_REACH * 2.6, LAMP_REACH * 2.6);
+    }
     for (const c of columns) {
       const n = c.name.length;
       c.name.forEach((g, i) => {
         const y = c.y + i * lineH;
         if (y < -lineH || y > h) return;
-        const a = 0.06 + 0.34 * ((i + 1) / n); // the newest sign, at the bottom, is brightest
-        rain!.fillStyle = `rgba(${c.gold ? GOLD : VERDIGRIS},${c.gold ? a * 1.6 : a})`;
+        let a = 0.06 + 0.34 * ((i + 1) / n); // the newest sign, at the bottom, is brightest
+        if (lamp.glow > 0.01) {
+          const d = Math.hypot(c.x + size / 2 - lx, y + size / 2 - ly);
+          if (d < LAMP_REACH) a += 0.62 * lamp.glow * (1 - d / LAMP_REACH) ** 2;
+        }
+        rain!.fillStyle = `rgba(${c.gold ? GOLD : VERDIGRIS},${Math.min(1, c.gold ? a * 1.6 : a)})`;
         rain!.fillText(g, c.x, y);
       });
     }
@@ -110,6 +152,11 @@ export function startHero(): void {
         c.gold = false;
       }
     }
+    const ease = Math.min(1, dt * 7);
+    lamp.x += (lamp.tx - lamp.x) * ease;
+    lamp.y += (lamp.ty - lamp.y) * ease;
+    lamp.glow += ((lamp.on ? 1 : 0) - lamp.glow) * Math.min(1, dt * 3);
+    placeLamp();
     const mw = muonCanvas!.clientWidth;
     const mh = muonCanvas!.clientHeight;
     specks.forEach((s, i) => {
@@ -130,7 +177,10 @@ export function startHero(): void {
   let frame = 0;
   new IntersectionObserver(([e]) => { visible = Boolean(e?.isIntersecting); if (visible) kick(); }).observe(hero);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
-  onModes(kick);
+  onModes(() => {
+    if (calm()) { lamp.on = false; lamp.glow = 0; placeLamp(); paint(); }
+    kick();
+  });
 
   function loop(now: number): void {
     frame = 0;
