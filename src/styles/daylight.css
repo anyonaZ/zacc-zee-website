@@ -54,7 +54,7 @@ html[data-theme="daylight"] :is(.hero, .hall, .hall-full, .case__hero, .case__ne
 html[data-theme="daylight"] :is(.page-hero, .start, .est, .rd, .thanks, .off, .stub, .work-hero, .wr, .art) { background: var(--zz-abyss); }
 
 /* Cards and panels: a thin line instead of a glow */
-html[data-theme="daylight"] :is(.card, .svc__body, .uses__grid > li, .guard__list li, .own__grid li, .principles__list li, .brief, .est__panel, .rd__result, .thanks__next li, .lab__card) {
+html[data-theme="daylight"] :is(.card, .svc__body, .uses__grid > li, .guard__list li, .own__grid li, .principles__list li, .brief, .est__panel, .rd__result, .thanks__next li, .lab__card, .story__certs li) {
   border-color: rgba(22, 64, 60, 0.18) !important;
   box-shadow: 0 18px 40px -30px rgba(20, 32, 31, 0.35);
   backdrop-filter: none;

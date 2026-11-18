@@ -18,6 +18,24 @@ const built = [
   { t: "Business analytics", d: "profit leaks, fraud signals and health scores for shops and restaurants", href: "/work/biz-metrics" },
 ];
 
+// Each links to the issuer's own page, where anyone can check it
+const certificates = [
+  {
+    t: "Google Data Analytics Professional Certificate",
+    by: "Google, through Coursera · February 2026",
+    d: "Preparing, cleaning, analysing and presenting data with spreadsheets, SQL, Tableau and R",
+    href: "https://coursera.org/verify/professional-cert/HLNJB9200A9F",
+    link: "Verify on Coursera",
+  },
+  {
+    t: "Responsive Web Design",
+    by: "freeCodeCamp · May 2023",
+    d: "Accessible, responsive pages with HTML and CSS",
+    href: "https://www.freecodecamp.org/certification/zacc/responsive-web-design",
+    link: "View on freeCodeCamp",
+  },
+];
+
 const principles = [
   { t: "Build in phases", d: "Every phase ends with something that works, so nobody waits months to find out." },
   { t: "Free tools first", d: "Paid services only when they earn their cost. Low running costs are part of the design." },
@@ -39,12 +57,24 @@ const principles = [
         <p>{first} is a full-stack developer who works across the whole system: the screens people use, the payments and records behind them, and the data and AI that make them smarter.</p>
         <p>Most of the work is for Kenyan businesses, where a system has to handle M-Pesa, patchy mobile data and phones that are not new. Alongside client work, {first} runs his own quantitative research with AI agents that plan and review each week, and builds the tools for it, including a research workstation tuned to run on a two-core laptop.</p>
         <p>That research habit shapes how every project is run: test an idea small, measure it honestly, write down what was learned, then build on it.</p>
+        <p>{first} works on Linux every day. His own laptop runs Arch Linux, which he built and configured from scratch, so setting up and looking after Linux systems is part of the everyday work, not a special request.</p>
         <p class="story__links"><a href="https://github.com/anyonaZ" rel="noopener">GitHub →</a> <a href="/work">Case studies →</a></p>
       </div>
       <div class="story__built">
         <p class="ann">Things {first} has built</p>
         <ul>
           {built.map((b) => <li><a href={b.href}><b>{b.t}</b><span>{b.d}</span></a></li>)}
+        </ul>
+        <p class="ann story__certs-title">Certificates</p>
+        <ul class="story__certs">
+          {certificates.map((c) => (
+            <li>
+              <b>{c.t}</b>
+              <span class="story__by">{c.by}</span>
+              <span>{c.d}</span>
+              <a href={c.href} rel="noopener">{c.link} <span aria-hidden="true">↗</span></a>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
@@ -77,6 +107,14 @@ const principles = [
   .story__built li + li { border-top: 1px solid var(--zz-line-faint); }
   .story__built b { display: block; color: var(--zz-papyrus); font: 600 17px var(--zz-font-heading); margin-bottom: 2px; }
   .story__built span { color: var(--zz-lichen); font-size: 15px; }
+  .story__certs-title { margin-top: 40px; }
+  .story__certs { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
+  .story__certs li { display: grid; gap: 4px; padding: 18px 20px; border-radius: 14px; background: var(--zz-glass); border: 1px solid rgba(158, 216, 198, 0.14); }
+  .story__certs b { color: var(--zz-papyrus); font: 600 17px/1.3 var(--zz-font-heading); }
+  .story__certs span { color: var(--zz-lichen); font-size: 15px; }
+  .story__certs .story__by { color: var(--zz-verdigris); font-size: 14px; }
+  .story__certs a { justify-self: start; margin-top: 6px; color: var(--zz-glow); font-weight: 600; font-size: 14.5px; text-decoration: none; }
+  .story__certs a:hover { text-decoration: underline; }
   .principles { background: var(--zz-abyss); }
   .principles__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; counter-reset: p; }
   .principles__list li { counter-increment: p; padding: 24px 22px; border-radius: var(--radius); background: var(--zz-glass); border: 1px solid rgba(158, 216, 198, 0.14); }
