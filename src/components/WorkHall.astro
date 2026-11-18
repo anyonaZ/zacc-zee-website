@@ -5,7 +5,7 @@ import Stela from "./Stela.astro";
 
 const records = (await getCollection("work", (e) => e.data.featured)).sort((a, b) => a.data.order - b.data.order);
 ---
-<section class="section hall" aria-labelledby="hall-title" data-cursor="thoth">
+<section class="section hall" aria-labelledby="hall-title">
   <div class="wrap">
     <div class="section-head">
       <h2 id="hall-title">Selected work</h2>

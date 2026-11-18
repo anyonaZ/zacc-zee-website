@@ -1,4 +1,5 @@
-// The glint: when the pointer rests on the Wedjat or Thoth cursor, the gold eye twinkles once.
+// The glint: a reward for breaking the code. At stage 4 (scripts/seeker.ts), when the pointer rests,
+// a gold spark twinkles beside Thoth's eye. Nobody below stage 4 ever sees it.
 // The cursors themselves are plain CSS (global.css, "The cursors"); this only adds the twinkle.
 // Off on touch screens, for reduced motion and in Quiet mode, and at most once every 12 seconds.
 import { calm } from "./prefs";
@@ -12,7 +13,7 @@ const AT_X = 17;
 const AT_Y = 9.5;
 const REST_MS = 1500;
 const GAP_MS = 12000;
-const EYED = /\/cursors\/(wedjat|thoth)\.(svg|png)/;
+const EYED = /\/cursors\/thoth\.(svg|png)/; // the plain pointer, not over a link or a door
 
 if (glint && fine) {
   let x = 0, y = 0, timer = 0, last = -GAP_MS;
@@ -20,6 +21,7 @@ if (glint && fine) {
 
   const hide = () => { glint.classList.remove("on"); clearTimeout(timer); };
   const twinkle = () => {
+    if (document.documentElement.dataset.seeker !== "4") return;
     if (calm() || !target || performance.now() - last < GAP_MS) return;
     if (!EYED.test(getComputedStyle(target).cursor)) return;
     last = performance.now();
@@ -38,6 +40,8 @@ if (glint && fine) {
   }, { passive: true });
   window.addEventListener("pointerdown", hide, { passive: true });
   window.addEventListener("wheel", hide, { passive: true });
-  document.addEventListener("pointerleave", hide);
+  // leaving the window or switching apps (pointerleave never reaches the document)
+  document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) hide(); });
+  window.addEventListener("blur", hide);
   glint.addEventListener("animationend", () => glint.classList.remove("on"));
 }

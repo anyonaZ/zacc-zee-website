@@ -29,7 +29,7 @@ html[data-theme="daylight"] {
 
 /* Dark islands: the original tones come back inside them */
 html[data-theme="daylight"] body:has(.hero, .case__hero, .lost) .top,
-html[data-theme="daylight"] :is(.hero, .hall, .hall-full, .case__hero, .case__next, .cta, .estimate, .next, .foot, .xsec, .lost, .seam, .rail, .bar) {
+html[data-theme="daylight"] :is(.hero, .hall, .hall-full, .case__hero, .case__next, .cta, .estimate, .next, .foot, .xsec, .lost, .seam, .rail, .bar, .art__next, .sc) {
   color-scheme: dark;
   --zz-abyss: #071312;
   --zz-temple-night: #0c1f1e;
@@ -51,7 +51,7 @@ html[data-theme="daylight"] :is(.hero, .hall, .hall-full, .case__hero, .case__ne
 }
 
 /* Soft glows meant for dark ground read as smudges on papyrus */
-html[data-theme="daylight"] :is(.page-hero, .start, .est, .rd, .thanks, .off, .stub, .work-hero) { background: var(--zz-abyss); }
+html[data-theme="daylight"] :is(.page-hero, .start, .est, .rd, .thanks, .off, .stub, .work-hero, .wr, .art) { background: var(--zz-abyss); }
 
 /* Cards and panels: a thin line instead of a glow */
 html[data-theme="daylight"] :is(.card, .svc__body, .uses__grid > li, .guard__list li, .own__grid li, .principles__list li, .brief, .est__panel, .rd__result, .thanks__next li, .lab__card) {
@@ -81,5 +81,5 @@ html[data-theme="daylight"] .glint { filter: drop-shadow(0 0 1.5px rgba(125, 95,
 html[data-theme="daylight"] .rail { background: #0c1f1e; }
 
 /* Light islands: sections that are already papyrus in the dark theme keep their colours */
-html[data-theme="daylight"] :is(.notice, .case__sheet) { --zz-papyrus: #f4efe4; }
+html[data-theme="daylight"] :is(.notice, .case__sheet, .art__sheet, .sc__sheet) { --zz-papyrus: #f4efe4; }
 html[data-theme="daylight"] .notice { background: #fbf8f1; }

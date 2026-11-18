@@ -11,21 +11,28 @@
     "preview": "astro preview",
     "check": "astro check && tsc -p functions/tsconfig.json",
     "db:local": "wrangler d1 migrations apply zacczee-leads --local -c wrangler.local.toml",
-    "dev:functions": "astro build && wrangler pages dev dist --d1 DB=00000000-0000-0000-0000-000000000000 --compatibility-date=2026-11-01 --port 8788"
+    "dev:functions": "astro build && wrangler pages dev dist --d1 DB=00000000-0000-0000-0000-000000000000 --compatibility-date=2026-11-01 --port 8788",
+    "seal": "node scripts/seal.mjs"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.5",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/space-grotesk": "^5.3.0",
-    "astro": "^7.4.12"
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.4.12",
+    "satori": "^0.63.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20261117.1",
     "@types/node": "^26.6.6",
+    "marked": "^18.2.1",
     "typescript": "^6.0.3",
-    "wrangler": "^4.164.0"
+    "wrangler": "^4.164.0",
+    "yaml": "^2.9.1"
   }
 }

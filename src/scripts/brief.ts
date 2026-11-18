@@ -166,7 +166,7 @@ export function startBrief(): void {
     errorBox.hidden = true;
     send.disabled = true;
     send.textContent = "Sending…";
-    form.setAttribute("aria-busy", "true"); // the scarab cursor while it sends
+    form.setAttribute("aria-busy", "true"); // the busy cursor while it sends
     const body = Object.fromEntries([...new FormData(form).entries()].filter(([, v]) => typeof v === "string"));
     try {
       const res = await fetch(form.action, {

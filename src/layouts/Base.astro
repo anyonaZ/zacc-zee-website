@@ -14,14 +14,17 @@ interface Props {
   current?: string;
   /** The home hero shows the logo, so the header shows only the wordmark there */
   heroLogo?: boolean;
-  /** Keep the page out of search results (thank-you and offline pages) */
+  /** Keep the page out of search results (thank-you and offline pages, sealed scrolls) */
   noindex?: boolean;
+  /** Share image path (1200 × 630), made at build time in src/pages/og/; the site's own by default */
+  image?: string;
+  /** "article" on Writing articles, for link previews */
+  type?: "website" | "article";
 }
-const { title, description = site.description, current = Astro.url.pathname, heroLogo = false, noindex = false } = Astro.props;
+const { title, description = site.description, current = Astro.url.pathname, heroLogo = false, noindex = false, image = "/og/site.png", type = "website" } = Astro.props;
+const shareImage = new URL(image, Astro.site);
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: software, data and AI`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// The records (the Hall of Records, case studies and Writing) are Thoth's: his cursor is the default there
-const records = /^\/(work|writing)(\/|\.html|$)/.test(current);
 ---
 <!doctype html>
 <html lang="en">
@@ -33,12 +36,14 @@ const records = /^\/(work|writing)(\/|\.html|$)/.test(current);
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#071312" />
     {noindex && <meta name="robots" content="noindex" />}
-    <!-- Daylight and Quiet modes: applied before the first paint so the page never flashes -->
+    <!-- Daylight, Quiet and the seeker's cursor: applied before the first paint so the page never flashes -->
     <script is:inline>
       try {
         var d = document.documentElement;
         if (localStorage.getItem("zz-theme") === "daylight") { d.dataset.theme = "daylight"; document.querySelector('meta[name="theme-color"]').content = "#F4EFE4"; }
         if (localStorage.getItem("zz-quiet") === "on") d.dataset.quiet = "on";
+        var zs = localStorage.getItem("zz-seeker-stage"); // confirmed against its key by scripts/seeker.ts
+        if (/^[1-4]$/.test(zs)) d.dataset.seeker = zs;
       } catch (e) {}
       // Quiet mode also skips the portcullis between pages
       ["pageswap", "pagereveal"].forEach(function (t) {
@@ -52,10 +57,17 @@ const records = /^\/(work|writing)(\/|\.html|$)/.test(current);
     <link rel="preload" href="/fonts/zz-glyphs.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
   </head>
-  <body data-cursor={records ? "thoth" : undefined}>
+  <body>
     <a class="skip" href="#main">Skip to content</a>
     <Header current={current} heroLogo={heroLogo} />
     <main id="main">
@@ -66,6 +78,7 @@ const records = /^\/(work|writing)(\/|\.html|$)/.test(current);
     <div class="glint" aria-hidden="true"></div>
     <script>
       import "../scripts/rosetta";
+      import "../scripts/seeker";
       import "../scripts/cursor";
       import "../scripts/modes";
       // The installable site: pages and files are kept for reading offline (see public/sw.js)
