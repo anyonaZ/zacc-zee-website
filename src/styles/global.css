@@ -128,43 +128,61 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* The cursors (public/cursors, drawn by scripts/make-cursors.py). Each arrow's tip is cut at 51°50′.
-   Wedjat: everywhere. Ankh, the key of life: anything that opens. Djed: where you type.
-   Thoth: the records (Work, Writing) and help. Scarab pushing the sun: while a form sends.
-   Wedjat with the eye shut: not allowed. A mouse or trackpad only; touch screens and Windows
-   high-contrast keep the system cursor. Always use these variables, never a bare `cursor: pointer`. */
+   Every visitor sees the Wedjat. Deeper in the Inner Pyramid the whole set changes, and the change
+   follows the seeker across the site (html[data-seeker], set by scripts/seeker.ts):
+   1 Djed, 2 Scarab, 3 Ankh, 4 Thoth. Near a hidden door ([data-door]) ripples show beside the pointer.
+   A mouse or trackpad only; touch screens and Windows high-contrast keep the system cursor.
+   Always use these variables, never a bare `cursor: pointer`. */
 :root {
   --zz-cur: auto;
   --zz-cur-link: pointer;
+  --zz-cur-near: auto;
   --zz-cur-text: text;
-  --zz-cur-thoth: auto;
-  --zz-cur-help: help;
   --zz-cur-busy: progress;
   --zz-cur-no: not-allowed;
 }
 @media (hover: hover) and (pointer: fine) {
   :root {
     --zz-cur: url("/cursors/wedjat.svg") 2 2, url("/cursors/wedjat.png") 2 2, auto;
-    --zz-cur-link: url("/cursors/ankh.svg") 2 2, url("/cursors/ankh.png") 2 2, pointer;
-    --zz-cur-text: url("/cursors/djed.svg") 16 16, url("/cursors/djed.png") 16 16, text;
-    --zz-cur-thoth: url("/cursors/thoth.svg") 2 2, url("/cursors/thoth.png") 2 2, auto;
-    --zz-cur-help: url("/cursors/thoth.svg") 2 2, url("/cursors/thoth.png") 2 2, help;
-    --zz-cur-busy: url("/cursors/scarab.svg") 2 2, url("/cursors/scarab.png") 2 2, progress;
+    --zz-cur-link: url("/cursors/wedjat-link.svg") 2 2, url("/cursors/wedjat-link.png") 2 2, pointer;
+    --zz-cur-near: url("/cursors/wedjat-near.svg") 2 2, url("/cursors/wedjat-near.png") 2 2, auto;
+    --zz-cur-text: url("/cursors/beam.svg") 16 16, url("/cursors/beam.png") 16 16, text;
     --zz-cur-no: url("/cursors/wedjat-shut.svg") 2 2, url("/cursors/wedjat-shut.png") 2 2, not-allowed;
+  }
+  html[data-seeker] { --zz-cur-text: url("/cursors/djed-beam.svg") 16 16, url("/cursors/djed-beam.png") 16 16, text; }
+  html[data-seeker="1"] {
+    --zz-cur: url("/cursors/djed.svg") 2 2, url("/cursors/djed.png") 2 2, auto;
+    --zz-cur-link: url("/cursors/djed-link.svg") 2 2, url("/cursors/djed-link.png") 2 2, pointer;
+    --zz-cur-near: url("/cursors/djed-near.svg") 2 2, url("/cursors/djed-near.png") 2 2, auto;
+  }
+  html[data-seeker="2"] {
+    --zz-cur: url("/cursors/scarab.svg") 2 2, url("/cursors/scarab.png") 2 2, auto;
+    --zz-cur-link: url("/cursors/scarab-link.svg") 2 2, url("/cursors/scarab-link.png") 2 2, pointer;
+    --zz-cur-near: url("/cursors/scarab-near.svg") 2 2, url("/cursors/scarab-near.png") 2 2, auto;
+  }
+  html[data-seeker="3"] {
+    --zz-cur: url("/cursors/ankh.svg") 2 2, url("/cursors/ankh.png") 2 2, auto;
+    --zz-cur-link: url("/cursors/ankh-link.svg") 2 2, url("/cursors/ankh-link.png") 2 2, pointer;
+    --zz-cur-near: url("/cursors/ankh-near.svg") 2 2, url("/cursors/ankh-near.png") 2 2, auto;
+  }
+  html[data-seeker="4"] {
+    --zz-cur: url("/cursors/thoth.svg") 2 2, url("/cursors/thoth.png") 2 2, auto;
+    --zz-cur-link: url("/cursors/thoth-link.svg") 2 2, url("/cursors/thoth-link.png") 2 2, pointer;
+    --zz-cur-near: url("/cursors/thoth-near.svg") 2 2, url("/cursors/thoth-near.png") 2 2, auto;
   }
 }
 @media (forced-colors: active) {
-  :root { --zz-cur: auto; --zz-cur-link: pointer; --zz-cur-text: text; --zz-cur-thoth: auto; --zz-cur-help: help; --zz-cur-busy: progress; --zz-cur-no: not-allowed; }
+  :root, html[data-seeker] { --zz-cur: auto; --zz-cur-link: pointer; --zz-cur-near: auto; --zz-cur-text: text; --zz-cur-busy: progress; --zz-cur-no: not-allowed; }
 }
 html { cursor: var(--zz-cur); }
-[data-cursor="thoth"] { cursor: var(--zz-cur-thoth); }
 :is(a[href], button, summary, label[for], select, [role="button"], [role="tab"],
   input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"], [type="range"], [type="color"])) { cursor: var(--zz-cur-link); }
 :is(input:not([type]), input:is([type="text"], [type="email"], [type="tel"], [type="url"], [type="search"], [type="password"], [type="number"], [type="date"]), textarea, [contenteditable="true"]) { cursor: var(--zz-cur-text); }
-:is(abbr[title], [data-cursor="help"]) { cursor: var(--zz-cur-help); }
+html :is([data-door], [data-door] *) { cursor: var(--zz-cur-near); }
 html :is(:disabled, [aria-disabled="true"]) { cursor: var(--zz-cur-no); }
 html :is([aria-busy="true"], [aria-busy="true"] *) { cursor: var(--zz-cur-busy) !important; } /* sending beats every other state */
 
-/* The glint: the eye twinkles once when the pointer rests, a spark beside its outer corner (scripts/cursor.ts) */
+/* The glint: once the code is broken (stage 4), Thoth's eye twinkles when the pointer rests (scripts/cursor.ts) */
 .glint {
   position: fixed; left: 0; top: 0; z-index: 90; width: 14px; height: 14px; margin: -7px 0 0 -7px;
   pointer-events: none; opacity: 0;

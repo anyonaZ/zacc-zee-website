@@ -36,14 +36,15 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
   - **AI readiness check** (`/ai/readiness`): ten questions, scored in the browser, a score drawn as a filling pyramid, the three tasks most worth automating with a pilot for each, Save as PDF (print styles), and an optional "send me this result" that reaches Zacc as a lead.
   - **Daylight and Quiet modes** (footer switches, remembered on the device, applied before the first paint): Daylight remaps the web tones to papyrus (`src/styles/daylight.css`); the home hero, the Hall, case-study headers, call-to-action bands, the menu and the footer stay dark. Quiet stops the rain, the Rosetta reveal, the cursor's glint and the portcullis (`src/scripts/prefs.ts` is the one check every animation uses).
   - **Installable and offline:** `public/manifest.webmanifest`, `public/sw.js` (pages network-first with the last copy kept for offline reading, built files cache-first, `/offline` for pages never opened; forms are never cached). Registered only on HTTPS in production.
-  - Branch `cursor-redesign` (PR open): **the cursors**, redrawn from Zacc's five concepts (`docs/cursors/concepts/`) in the site's own style: a dark Temple Night body with a Verdigris Glow edge, like the line drawings, and every arrow's tip cut at 51°50′. Seen together on the site in `docs/cursors/on-the-site.png`.
-  - **Wedjat** everywhere; when the pointer rests, a gold spark twinkles beside the eye (at most once every 12 seconds; never in Quiet mode or with reduced motion). It replaces the old ring-and-light eye cursor.
-  - **Ankh** (the key of life, light body) on anything that opens: links, buttons, menu, filters, choices.
-  - **Djed** as the text cursor in fields.
-  - **Thoth** on the records (Hall of Records, case studies, the Hall on the home page, Writing) and for help.
-  - **Scarab** pushing the sun while a brief or readiness result is sending (`aria-busy` on the form).
-  - **Wedjat with the eye shut** on anything disabled.
-  - Mouse and trackpad only: phones and tablets, and Windows high-contrast mode, keep the system cursor. Each cursor has a PNG fallback.
+  - Branch `cursor-redesign` (PR #4, open): **the cursors**, redrawn from Zacc's five concepts (`docs/cursors/concepts/`) in the site's own style: a dark Temple Night body with a Verdigris Glow edge, and every arrow's tip cut at 51°50′. **They are a hidden message, not decoration** (Zacc, 18 November): the public sees only the Wedjat, and the pointer changes as a seeker goes deeper into the Inner Pyramid. The ladder is drawn in `docs/cursors/ladder.png`.
+  - **0, every visitor:** Wedjat; a light Wedjat over links; a plain text beam; the eye shut on anything disabled.
+  - **1, the Entrance:** Djed (the foundation). From here on the text beam carries the Djed's bars, where answers are typed.
+  - **2, the Subterranean Chamber or the Ascending Passage:** Scarab, Khepri pushing the sun (becoming: unlearning, or the climb).
+  - **3, the Queen's Chamber or the Grand Gallery** (the Well Shaft leads here): Ankh (life; Know Thyself).
+  - **4, the King's Chamber, the code broken:** Thoth, and only now the **glint**, a gold spark that twinkles beside his eye when the pointer rests (at most once every 12 seconds; never in Quiet mode or with reduced motion).
+  - **Near a hidden door** (any element with `data-door`), at every stage, two faint ripples show beside the pointer: a hint that something is here.
+  - The stage is kept on the seeker's device and follows them across the public pages, so a returning seeker notices their pointer has changed. It cannot be faked: each stage needs the key its chamber hands out, checked against a hash in `src/config/seeker.ts` (all null until phase 5 seals the chambers; until then everyone is at 0).
+  - Mouse and trackpad only: phones, tablets and Windows high-contrast mode keep the system cursor. Each cursor has a PNG fallback.
 - Left for phase 5 on purpose: the T hairline beside the founder story (About) and the scroll acrostic in the phase titles (How we work; see the comment in that page before renaming a phase).
   - Pages are now built as `about.html` rather than `about/index.html`, so Cloudflare serves `/about` with no redirect.
 - The private preview artifact ("ZaccZee Tech website: preview") holds every page. Its forms cannot send (there is no server behind it), so they show the WhatsApp and email fallback.
@@ -69,9 +70,10 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
 | `src/components/` | `Header`, `CrossSection` (rail, bar, menu dialog), `Hero`, `Services`, `GlyphSeam`, `WorkHall` (home preview of featured cases), `AIBand`, `Process`, `CallToAction`, `Footer` (moon phase), `PageStub` |
 | `src/scripts/hero.ts` | Rain and muon specks (pause off screen; still frame for reduced motion and Save-Data) |
 | `src/scripts/rosetta.ts` | Headline translation from signs to English, once per visit |
-| `src/scripts/cursor.ts` | The glint beside the cursor's eye |
-| `public/cursors/` | The six cursors (SVG, with PNG fallbacks); drawn by `scripts/make-cursors.py`, PNGs by `scripts/cursor-pngs.py` |
-| `docs/cursors/` | Zacc's original concepts and a picture of the cursors on the site |
+| `src/scripts/cursor.ts` | The glint beside Thoth's eye (stage 4 only) |
+| `src/scripts/seeker.ts`, `src/config/seeker.ts`, `scripts/seeker-check.mjs` | The seeker's depth: `reach(stage, key)` for chambers, the key checks, and the tool that makes a check |
+| `public/cursors/` | The cursors (SVG, with PNG fallbacks): five glyphs, each as pointer, link and near-a-door, plus two text beams and the shut eye; drawn by `scripts/make-cursors.py`, PNGs by `scripts/cursor-pngs.py` |
+| `docs/cursors/` | Zacc's original concepts and the ladder (`ladder.png`) |
 | `src/content.config.ts` | The `work` collection schema and the Work page filters |
 | `src/content/work/*.md` | One case study per file: facts, outcomes, images, links, then the story in Markdown |
 | `src/assets/cases/<slug>/` | Case-study screenshots (optimised to WebP at build) |
@@ -93,7 +95,7 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
 
 Run it: see the README (`npm install`, `npm run brand`, `npm run dev`).
 
-**The cursors:** set a cursor only through the variables in `global.css` (`var(--zz-cur-link)` and so on), never a bare `cursor: pointer`, so touch screens and high-contrast mode fall back cleanly. Add `data-cursor="thoth"` to any section that is a record. To redraw: edit `scripts/make-cursors.py`, run `python3 scripts/make-cursors.py public/cursors` then `python3 scripts/cursor-pngs.py public/cursors`, and bump `VERSION` in `public/sw.js` (cursor files keep their names, and the service worker keeps them cache-first). If the eye moves, move `AT_X`/`AT_Y` in `src/scripts/cursor.ts`. Cursors stay 32 px: Chrome drops larger ones near the edges of the window.
+**The cursors:** set a cursor only through the variables in `global.css` (`var(--zz-cur-link)` and so on), never a bare `cursor: pointer`, so each stage, touch screens and high-contrast mode all work. Mark a hidden door with `data-door` (in phase 5, better added by script than written in the page, since the public can read the HTML). When a chamber opens, it calls `reach(stage, key)` from `src/scripts/seeker.ts` with a long random key it hands out (its sealing key, not the typed answer); put the key's check in `src/config/seeker.ts` with `node scripts/seeker-check.mjs <stage> <key>`, and keep the key itself sealed in `vault/`. To see every stage without keys: `npm run dev` and add `?seeker=0` to `4` to any address. To redraw: edit `scripts/make-cursors.py`, run it and `scripts/cursor-pngs.py` on `public/cursors`, and bump `VERSION` in `public/sw.js`. If the eye moves, move `AT_X`/`AT_Y` in `src/scripts/cursor.ts`. Cursors stay 32 px: Chrome drops larger ones near the edges of the window.
 
 **To add a case study:** put its screenshots in `src/assets/cases/<slug>/`, copy an existing file in `src/content/work/`, fill in the front matter (set `featured: true` to show it on the home page, `order` for its place), and write the story below it. Quote any list item that contains a colon. `npm run check` validates it.
 
@@ -105,20 +107,20 @@ Run it: see the README (`npm install`, `npm run brand`, `npm run dev`).
 | 2. Work | Hall of Records page, case-study template, eight case studies with screenshots, portcullis transitions | Done (PR #2, merged) |
 | 3. Selling pages | Services, AI for business, How we work, About, Privacy, Start a project + form back end; estimator, AI readiness check, Daylight/Quiet modes, installable | Done (PR #3, merged) |
 | 4. Writing (next) | Index, article page, sigils, share images, RSS, Keystatic editor, sealed scrolls; first three articles | Not started |
-| 5. The Inner Pyramid | Map, instruments, chambers, thresholds, time/place doors, sealing; Two Truths, living sky, voice door, empty coffer, cartouche keepsake, hidden pixels | Not started |
+| 5. The Inner Pyramid | Map, instruments, chambers, thresholds, time/place doors, sealing; each chamber calls `reach()` and marks its doors with `data-door` (the cursor ladder is already built); Two Truths, living sky, voice door, empty coffer, cartouche keepsake, hidden pixels | Not started |
 | 6. Polish and launch | Speed, accessibility, search, analytics, domain, launch | Not started |
 | 7. After launch | Proposals, portal, demos, Kiswahili, Workshop, seekers' lights, collective door (3 seekers), muon game, dated scrolls, physical keys, AR; paid features built but off | Not started |
 
 ## 6. Next steps
 
-1. Zacc reviews the cursor PR (try it with a mouse: rest on the page to see the glint), and answers the open questions below (the price bands matter most).
+1. Zacc reviews the cursor PR (with a mouse, `npm run dev`, then `?seeker=1` to `4` on any page; rest on a page at 4 to see the glint), and answers the open questions below (the price bands matter most).
 2. Zacc connects the repo to Cloudflare Pages and sets up the form back end, following the README: D1 database and binding, Turnstile widget and keys, a Resend API key, `LEAD_TO_EMAIL`. Then send a test brief from the preview link.
 3. Once the domain is bought and verified in Resend: set `LEAD_FROM_EMAIL` and switch `CLIENT_EMAILS` on, so visitors get a confirmation and their readiness result.
 4. Phase 4, Writing: index, article page, sigils, share images, RSS, Keystatic editor, sealed and glimpsed scrolls, and the first three articles (AI agents at work, taking M-Pesa payments safely, profit leaks in shop data).
 
 ## 7. Open questions for Zacc
 
-- **Cursors:** keep Thoth as the default on the records pages, or Wedjat everywhere? Keep the glint's gold (the cursor is the one gold element allowed beside the capstone)?
+- **Cursors:** is the order of the ladder right (Djed, Scarab, Ankh, Thoth), and does each stage sit at the right chamber?
 
 - **KES price bands** for the estimator (`src/config/pricing.ts`, `price` per kind of project). Until then it shows timelines only.
 - **Budget choices** in the brief form are proposals (under 100,000; 100,000 to 300,000; 300,000 to 750,000; 750,000 to 2,000,000; over 2,000,000; not sure yet). Confirm or change.
