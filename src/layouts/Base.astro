@@ -20,8 +20,6 @@ interface Props {
 const { title, description = site.description, current = Astro.url.pathname, heroLogo = false, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: software, data and AI`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// The records (the Hall of Records, case studies and Writing) are Thoth's: his cursor is the default there
-const records = /^\/(work|writing)(\/|\.html|$)/.test(current);
 ---
 <!doctype html>
 <html lang="en">
@@ -33,12 +31,14 @@ const records = /^\/(work|writing)(\/|\.html|$)/.test(current);
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#071312" />
     {noindex && <meta name="robots" content="noindex" />}
-    <!-- Daylight and Quiet modes: applied before the first paint so the page never flashes -->
+    <!-- Daylight, Quiet and the seeker's cursor: applied before the first paint so the page never flashes -->
     <script is:inline>
       try {
         var d = document.documentElement;
         if (localStorage.getItem("zz-theme") === "daylight") { d.dataset.theme = "daylight"; document.querySelector('meta[name="theme-color"]').content = "#F4EFE4"; }
         if (localStorage.getItem("zz-quiet") === "on") d.dataset.quiet = "on";
+        var zs = localStorage.getItem("zz-seeker-stage"); // confirmed against its key by scripts/seeker.ts
+        if (/^[1-4]$/.test(zs)) d.dataset.seeker = zs;
       } catch (e) {}
       // Quiet mode also skips the portcullis between pages
       ["pageswap", "pagereveal"].forEach(function (t) {
@@ -55,7 +55,7 @@ const records = /^\/(work|writing)(\/|\.html|$)/.test(current);
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
   </head>
-  <body data-cursor={records ? "thoth" : undefined}>
+  <body>
     <a class="skip" href="#main">Skip to content</a>
     <Header current={current} heroLogo={heroLogo} />
     <main id="main">
@@ -66,6 +66,7 @@ const records = /^\/(work|writing)(\/|\.html|$)/.test(current);
     <div class="glint" aria-hidden="true"></div>
     <script>
       import "../scripts/rosetta";
+      import "../scripts/seeker";
       import "../scripts/cursor";
       import "../scripts/modes";
       // The installable site: pages and files are kept for reading offline (see public/sw.js)
