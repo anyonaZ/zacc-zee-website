@@ -1,6 +1,8 @@
 // Home hero animation: hieroglyph rain inside the pyramid, muon specks in the dark, and on
 // desktop a lamp: a soft light that follows the pointer across the hero, like a lamp
-// carried through a tomb, and makes the signs it passes over glow (plan v1, Motion).
+// carried through a tomb (plan v1, Motion). Wherever it goes in the hero it shows something:
+// the signs inside the pyramid glow, dust hanging in the air catches the light, and the muon
+// specks brighten as they pass through it.
 // Brand rule: every rain column is one of the founder's names, read top to bottom.
 // Stops for reduced motion, data saving and Quiet mode (one still frame is drawn instead),
 // and pauses whenever the hero is off screen or the tab is hidden.
@@ -11,9 +13,13 @@ const NAMES = ["𓊃𓄿𓂧𓂧𓍯𓎡", "𓍯𓎼𓄿𓂧𓄿", "𓄿𓈖𓇌
 const VERDIGRIS = "158,216,198";
 const GOLD = "217,176,76";
 const LAMP_REACH = 170; // px around the lamp in which the signs brighten
+const DUST_REACH = 230; // px around the lamp in which the dust shows
+const DUST_DENSITY = 5200; // px² of hero per mote
 
 interface Column { x: number; y: number; speed: number; name: string[]; gold: boolean }
 interface Speck { x: number; y: number; len: number; speed: number; alpha: number }
+// Dust in the air of the chamber: always there, seen only in the lamplight
+interface Mote { x: number; y: number; vx: number; vy: number; size: number; phase: number }
 
 
 function fit(canvas: HTMLCanvasElement): CanvasRenderingContext2D | null {
@@ -37,6 +43,7 @@ export function startHero(): void {
   let muons = fit(muonCanvas);
   let columns: Column[] = [];
   let specks: Speck[] = [];
+  let motes: Mote[] = [];
   let size = 20;
   let goldAt = performance.now() + 20000;
 
@@ -79,6 +86,11 @@ export function startHero(): void {
     const mw = muonCanvas!.clientWidth;
     const mh = muonCanvas!.clientHeight;
     specks = Array.from({ length: Math.round((mw * mh) / 26000) }, () => newSpeck(mw, mh, true));
+    motes = Array.from({ length: Math.round((mw * mh) / DUST_DENSITY) }, () => ({
+      x: Math.random() * mw, y: Math.random() * mh,
+      vx: (Math.random() - 0.5) * 6, vy: -1 - Math.random() * 5, // drifting, mostly rising in the warm air
+      size: 0.5 + Math.random() * 1.3, phase: Math.random() * Math.PI * 2,
+    }));
   }
 
   function newSpeck(w: number, h: number, anywhere = false): Speck {
@@ -126,12 +138,29 @@ export function startHero(): void {
     const h = muonCanvas!.clientHeight;
     muons.clearRect(0, 0, w, h);
     muons.lineWidth = 1;
+    const lit = lamp.glow > 0.01;
     for (const s of specks) {
-      muons.strokeStyle = `rgba(184,240,222,${s.alpha})`;
+      let a = s.alpha;
+      if (lit) {
+        const d = Math.hypot(s.x - lamp.x, s.y - lamp.y);
+        if (d < DUST_REACH) a += 0.55 * lamp.glow * (1 - d / DUST_REACH);
+      }
+      muons.strokeStyle = `rgba(184,240,222,${Math.min(1, a)})`;
       muons.beginPath();
       muons.moveTo(s.x, s.y);
       muons.lineTo(s.x + s.len * 0.35, s.y + s.len);
       muons.stroke();
+    }
+    if (!lit) return;
+    const t = performance.now() / 1000;
+    for (const m of motes) {
+      const d = Math.hypot(m.x - lamp.x, m.y - lamp.y);
+      if (d > DUST_REACH) continue;
+      const a = lamp.glow * (1 - d / DUST_REACH) ** 1.4 * (0.45 + 0.35 * Math.sin(m.phase + t * 1.7));
+      muons.fillStyle = `rgba(255,236,190,${a.toFixed(3)})`;
+      muons.beginPath();
+      muons.arc(m.x, m.y, m.size, 0, Math.PI * 2);
+      muons.fill();
     }
   }
 
@@ -164,6 +193,12 @@ export function startHero(): void {
       s.x += s.speed * dt * 0.35;
       if (s.y > mh + 20 || s.x > mw + 20) specks[i] = newSpeck(mw, mh);
     });
+    for (const m of motes) {
+      m.x += m.vx * dt;
+      m.y += m.vy * dt;
+      if (m.y < -4) m.y = mh + 4;
+      if (m.x < -4) m.x = mw + 4; else if (m.x > mw + 4) m.x = -4;
+    }
   }
 
   setup();
