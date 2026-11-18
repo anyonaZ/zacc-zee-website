@@ -105,7 +105,7 @@ export function startReadiness(): void {
     if (!outcome || !send.reportValidity()) return;
     button.disabled = true;
     button.textContent = "Sending…";
-    send.setAttribute("aria-busy", "true"); // the scarab cursor while it sends
+    send.setAttribute("aria-busy", "true"); // the busy cursor while it sends
     msg.hidden = true;
     msg.classList.remove("is-error");
     const body: Record<string, string> = Object.fromEntries([...new FormData(send).entries()].filter(([, v]) => typeof v === "string")) as Record<string, string>;

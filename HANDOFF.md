@@ -36,7 +36,7 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
   - **AI readiness check** (`/ai/readiness`): ten questions, scored in the browser, a score drawn as a filling pyramid, the three tasks most worth automating with a pilot for each, Save as PDF (print styles), and an optional "send me this result" that reaches Zacc as a lead.
   - **Daylight and Quiet modes** (footer switches, remembered on the device, applied before the first paint): Daylight remaps the web tones to papyrus (`src/styles/daylight.css`); the home hero, the Hall, case-study headers, call-to-action bands, the menu and the footer stay dark. Quiet stops the rain, the Rosetta reveal, the cursor's glint and the portcullis (`src/scripts/prefs.ts` is the one check every animation uses).
   - **Installable and offline:** `public/manifest.webmanifest`, `public/sw.js` (pages network-first with the last copy kept for offline reading, built files cache-first, `/offline` for pages never opened; forms are never cached). Registered only on HTTPS in production.
-  - Branch `cursor-redesign` (PR #4, open): **the cursors**, redrawn from Zacc's five concepts (`docs/cursors/concepts/`) in the site's own style: a dark Temple Night body with a Verdigris Glow edge, and every arrow's tip cut at 51°50′. **They are a hidden message, not decoration** (Zacc, 18 November): the public sees only the Wedjat, and the pointer changes as a seeker goes deeper into the Inner Pyramid. The ladder is drawn in `docs/cursors/ladder.png`.
+- **The cursors** (PR #4 merged the first set on 18 November; the ladder below reached `main` in a follow-up PR, because it was pushed to `cursor-redesign` after PR #4 was merged): redrawn from Zacc's five concepts (`docs/cursors/concepts/`) in the site's own style: a dark Temple Night body with a Verdigris Glow edge, and every arrow's tip cut at 51°50′. **They are a hidden message, not decoration** (Zacc, 18 November): the public sees only the Wedjat, and the pointer changes as a seeker goes deeper into the Inner Pyramid. The ladder is drawn in `docs/cursors/ladder.png`.
   - **0, every visitor:** Wedjat; a light Wedjat over links; a plain text beam; the eye shut on anything disabled.
   - **1, the Entrance:** Djed (the foundation). From here on the text beam carries the Djed's bars, where answers are typed.
   - **2, the Subterranean Chamber or the Ascending Passage:** Scarab, Khepri pushing the sun (becoming: unlearning, or the climb).
@@ -45,8 +45,9 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
   - **Near a hidden door** (any element with `data-door`), at every stage, two faint ripples show beside the pointer: a hint that something is here.
   - The stage is kept on the seeker's device and follows them across the public pages, so a returning seeker notices their pointer has changed. It cannot be faked: each stage needs the key its chamber hands out, checked against a hash in `src/config/seeker.ts` (all null until phase 5 seals the chambers; until then everyone is at 0).
   - Mouse and trackpad only: phones, tablets and Windows high-contrast mode keep the system cursor. Each cursor has a PNG fallback.
+  - Checked in Chrome (18 Nov): every stage, link, choice chip, text field, disabled control, hidden door and busy form shows the right cursor; a forged stage in storage is wiped on load; a wrong key does nothing; a right key changes the set and it follows to the next page; the glint fires only at stage 4; touch and high-contrast keep the system cursor.
 - Left for phase 5 on purpose: the T hairline beside the founder story (About) and the scroll acrostic in the phase titles (How we work; see the comment in that page before renaming a phase).
-  - Pages are now built as `about.html` rather than `about/index.html`, so Cloudflare serves `/about` with no redirect.
+- Pages are now built as `about.html` rather than `about/index.html`, so Cloudflare serves `/about` with no redirect.
 - The private preview artifact ("ZaccZee Tech website: preview") holds every page. Its forms cannot send (there is no server behind it), so they show the WhatsApp and email fallback.
 - Not yet done: deployment to Cloudflare Pages and the form back end set-up (needs Zacc's Cloudflare and Resend accounts; steps in the README); the animated logo.
 
@@ -103,7 +104,7 @@ Run it: see the README (`npm install`, `npm run brand`, `npm run dev`).
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1. Foundation and signature UI | Astro, brand sync, tokens, cross-section navigation, home page (capstone, rain, muon specks, Rosetta reveal); cursors redrawn 18 Nov | Done (PR #1, merged); cursors in PR |
+| 1. Foundation and signature UI | Astro, brand sync, tokens, cross-section navigation, home page (capstone, rain, muon specks, Rosetta reveal); cursors redrawn 18 Nov | Done (PR #1, merged); cursors PR #4 + ladder follow-up |
 | 2. Work | Hall of Records page, case-study template, eight case studies with screenshots, portcullis transitions | Done (PR #2, merged) |
 | 3. Selling pages | Services, AI for business, How we work, About, Privacy, Start a project + form back end; estimator, AI readiness check, Daylight/Quiet modes, installable | Done (PR #3, merged) |
 | 4. Writing (next) | Index, article page, sigils, share images, RSS, Keystatic editor, sealed scrolls; first three articles | Not started |
@@ -121,7 +122,6 @@ Run it: see the README (`npm install`, `npm run brand`, `npm run dev`).
 ## 7. Open questions for Zacc
 
 - **Cursors:** is the order of the ladder right (Djed, Scarab, Ankh, Thoth), and does each stage sit at the right chamber?
-
 - **KES price bands** for the estimator (`src/config/pricing.ts`, `price` per kind of project). Until then it shows timelines only.
 - **Budget choices** in the brief form are proposals (under 100,000; 100,000 to 300,000; 300,000 to 750,000; 750,000 to 2,000,000; over 2,000,000; not sure yet). Confirm or change.
 - **Typical lengths** on the Services page and in the estimator are proposals from the portfolio. Confirm or change.

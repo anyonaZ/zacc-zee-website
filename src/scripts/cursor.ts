@@ -40,6 +40,8 @@ if (glint && fine) {
   }, { passive: true });
   window.addEventListener("pointerdown", hide, { passive: true });
   window.addEventListener("wheel", hide, { passive: true });
-  document.addEventListener("pointerleave", hide);
+  // leaving the window or switching apps (pointerleave never reaches the document)
+  document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) hide(); });
+  window.addEventListener("blur", hide);
   glint.addEventListener("animationend", () => glint.classList.remove("on"));
 }
