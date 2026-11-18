@@ -49,6 +49,13 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
 - Left for phase 5 on purpose: the T hairline beside the founder story (About) and the scroll acrostic in the phase titles (How we work; see the comment in that page before renaming a phase).
 - Pages are now built as `about.html` rather than `about/index.html`, so Cloudflare serves `/about` with no redirect.
 - The private preview artifact ("ZaccZee Tech website: preview") holds every page. Its forms cannot send (there is no server behind it), so they show the WhatsApp and email fallback.
+- **Phase 4, Writing** (branch `phase-4-writing`, PR open; built on top of the cursor PR and `main`):
+  - **Writing index** (`/writing`): every public article with its sigil, topic, date and reading time; topic filters; an RSS link. Glimpsed scrolls sit among the articles, titled in signs, with the line "This scroll is sealed." (never at the top of the list).
+  - **Article page** (`/writing/<slug>`): a papyrus sheet inside the dark site, the sigil and details in the left margin, a drop capital, side notes in the right margin (`<aside>` in the Markdown), pull quotes (`>`), tables, code in brand colours, a progress pyramid that fills as you read and gilds its capstone at the end (a thin line on phones), reading time at top and bottom, the next step matched to the topic (AI → readiness check, Building → estimator, Data → a data brief), and the next article. Article structured data (BlogPosting) for search.
+  - **Three articles** (`src/content/writing/`), Zacc's three choices: putting AI agents to work, taking M-Pesa payments safely, finding profit leaks in shop data. Written from the repositories and checked against Safaricom Daraja sources; no invented results. **Zacc to read and approve before launch.**
+  - **Sealed scrolls:** written in `vault/scrolls/` (ignored by Git), sealed by `npm run seal` (AES-256-GCM, key from the answer by PBKDF2-SHA256 at 600,000 rounds), opened in the browser with the right words; nothing is sent anywhere and a wrong answer opens nothing. A device remembers scrolls it has opened. Glimpsed scrolls get a page at `/writing/scroll/<id>` (noindex, out of the sitemap and the feed); hidden scrolls get no page until phase 5 shelves them in the chambers. One **example** scroll is committed (answer: "open the example scroll"); it shows only on the dev server and in the preview build (`PUBLIC_SHOW_EXAMPLES=1`), never live.
+  - **Share images** for every article and one for the whole site, drawn at build time (satori and resvg, `src/lib/og.ts`), so links look right on WhatsApp, LinkedIn and X. **RSS** at `/writing/rss.xml` (public articles only), a **sitemap** (sealed scrolls, thank-you, offline and 404 pages left out) and `robots.txt`.
+  - **No browser editor** (Zacc, 18 November): articles are written on the laptop only.
 - Not yet done: deployment to Cloudflare Pages and the form back end set-up (needs Zacc's Cloudflare and Resend accounts; steps in the README); the animated logo.
 
 ### Case-study content notes
@@ -69,6 +76,11 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
 | `src/styles/global.css` | Web tones, base type, cartouche buttons, `.course` sections cut at 51°50′, the cursors (`--zz-cur-*` variables) and glint, Rosetta overlay |
 | `src/layouts/Base.astro` | Page shell: head, header, menu, footer, shared scripts |
 | `src/components/` | `Header`, `CrossSection` (rail, bar, menu dialog), `Hero`, `Services`, `GlyphSeam`, `WorkHall` (home preview of featured cases), `AIBand`, `Process`, `CallToAction`, `Footer` (moon phase), `PageStub` |
+| `src/content/writing/*.md`, `src/lib/writing.ts` | Public articles; the shared helpers (lists, reading time, topic next steps) |
+| `src/pages/writing/index.astro`, `[slug].astro`, `scroll/[id].astro`, `rss.xml.ts` | The Writing index, the article page, a glimpsed scroll's page, the feed |
+| `scripts/seal.mjs`, `src/scripts/unseal.ts`, `src/content/scrolls/` | Sealing on the laptop, opening in the browser, the sealed scrolls (only these are committed) |
+| `src/lib/og.ts`, `src/pages/og/`, `src/assets/fonts/` | Share images drawn at build time, and the fonts they use |
+| `src/components/Sigil.astro`, `src/scripts/signs.ts` | An article's sigil; spelling titles and names in the brand's signs |
 | `src/scripts/hero.ts` | Rain, muon specks and the lamp (pause off screen; still frame for reduced motion, Save-Data and Quiet). The lamp (plan v1, Motion): on desktop a soft warm light follows the pointer across the hero, eased like something carried, and wherever it goes it reveals something: the signs inside the pyramid glow, dust hanging in the air catches the light (seen only in the lamplight), and the muon specks brighten as they pass through. The `.hero__lamp` element in `Hero.astro` is the glow in the air; the rain canvas carries the light on the stone; the muon canvas carries the dust. Off on touch, for reduced motion, Save-Data and Quiet |
 | `src/scripts/rosetta.ts` | Headline translation from signs to English, once per visit |
 | `src/scripts/cursor.ts` | The glint beside Thoth's eye (stage 4 only) |
@@ -98,6 +110,10 @@ Run it: see the README (`npm install`, `npm run brand`, `npm run dev`).
 
 **The cursors:** set a cursor only through the variables in `global.css` (`var(--zz-cur-link)` and so on), never a bare `cursor: pointer`, so each stage, touch screens and high-contrast mode all work. Mark a hidden door with `data-door` (in phase 5, better added by script than written in the page, since the public can read the HTML). When a chamber opens, it calls `reach(stage, key)` from `src/scripts/seeker.ts` with a long random key it hands out (its sealing key, not the typed answer); put the key's check in `src/config/seeker.ts` with `node scripts/seeker-check.mjs <stage> <key>`, and keep the key itself sealed in `vault/`. To see every stage without keys: `npm run dev` and add `?seeker=0` to `4` to any address. To redraw: edit `scripts/make-cursors.py`, run it and `scripts/cursor-pngs.py` on `public/cursors`, and bump `VERSION` in `public/sw.js`. If the eye moves, move `AT_X`/`AT_Y` in `src/scripts/cursor.ts`. Cursors stay 32 px: Chrome drops larger ones near the edges of the window.
 
+**To write an article:** add `src/content/writing/<slug>.md` (the file name becomes the address). Front matter: `title`, `summary` (one or two sentences, quoted), `date` (2026-11-20), `topic` (`building`, `ai`, `data` or `notes`), optional `tags`, `sigil` (three signs; made from the title when left out), `updated` and `draft: true` (dev server only). Write plainly (brand voice rules). Put a side note in `<aside>…</aside>` on its own lines. `npm run check` validates it; the share image, feed and sitemap follow by themselves.
+
+**To write a sealed scroll:** add `vault/scrolls/<name>.md` on the laptop with `title`, `answer`, `kind` (`glimpsed` or `hidden`), `chamber` (for hidden ones), `date`, then the text. Run `npm run seal`; commit only what appears in `src/content/scrolls/`. Changing the answer or the file name gives the scroll a new address; `npm run seal -- --prune` removes old copies. Keep long answers for anything personal: a short one can be guessed. Never commit `vault/`.
+
 **To add a case study:** put its screenshots in `src/assets/cases/<slug>/`, copy an existing file in `src/content/work/`, fill in the front matter (set `featured: true` to show it on the home page, `order` for its place), and write the story below it. Quote any list item that contains a colon. `npm run check` validates it.
 
 ## 5. Phases
@@ -107,8 +123,8 @@ Run it: see the README (`npm install`, `npm run brand`, `npm run dev`).
 | 1. Foundation and signature UI | Astro, brand sync, tokens, cross-section navigation, home page (capstone, rain, muon specks, Rosetta reveal); cursors redrawn 18 Nov | Done (PR #1, merged); cursors PR #4 + ladder follow-up |
 | 2. Work | Hall of Records page, case-study template, eight case studies with screenshots, portcullis transitions | Done (PR #2, merged) |
 | 3. Selling pages | Services, AI for business, How we work, About, Privacy, Start a project + form back end; estimator, AI readiness check, Daylight/Quiet modes, installable | Done (PR #3, merged) |
-| 4. Writing (next) | Index, article page, sigils, share images, RSS, Keystatic editor, sealed scrolls; first three articles | Not started |
-| 5. The Inner Pyramid | Map, instruments, chambers, thresholds, time/place doors, sealing; each chamber calls `reach()` and marks its doors with `data-door` (the cursor ladder is already built); Two Truths, living sky, voice door, empty coffer, cartouche keepsake, hidden pixels | Not started |
+| 4. Writing | Index, article page, sigils, share images, RSS, sitemap, sealed and glimpsed scrolls; first three articles (no browser editor: Zacc, 18 Nov) | Built, in PR |
+| 5. The Inner Pyramid (next) | Map, instruments, chambers, thresholds, time/place doors, sealing; each chamber calls `reach()` and marks its doors with `data-door` (the cursor ladder is already built); Two Truths, living sky, voice door, empty coffer, cartouche keepsake, hidden pixels | Not started |
 | 6. Polish and launch | Speed, accessibility, search, analytics, domain, launch | Not started |
 | 7. After launch | Proposals, portal, demos, Kiswahili, Workshop, seekers' lights, collective door (3 seekers), muon game, dated scrolls, physical keys, AR; paid features built but off | Not started |
 
@@ -117,7 +133,8 @@ Run it: see the README (`npm install`, `npm run brand`, `npm run dev`).
 1. Zacc reviews the cursor PR (with a mouse, `npm run dev`, then `?seeker=1` to `4` on any page; rest on a page at 4 to see the glint), and answers the open questions below (the price bands matter most).
 2. Zacc connects the repo to Cloudflare Pages and sets up the form back end, following the README: D1 database and binding, Turnstile widget and keys, a Resend API key, `LEAD_TO_EMAIL`. Then send a test brief from the preview link.
 3. Once the domain is bought and verified in Resend: set `LEAD_FROM_EMAIL` and switch `CLIENT_EMAILS` on, so visitors get a confirmation and their readiness result.
-4. Phase 4, Writing: index, article page, sigils, share images, RSS, Keystatic editor, sealed and glimpsed scrolls, and the first three articles (AI agents at work, taking M-Pesa payments safely, profit leaks in shop data).
+4. Zacc reads the three articles and the phase 4 PR (the preview shows the example scroll: open it with "open the example scroll").
+5. Phase 5, the Inner Pyramid: the map, instruments, chambers, the eight thresholds, time and place doors, and sealing for chambers (reusing `npm run seal`); hidden scrolls shelved in the Grand Gallery.
 
 ## 7. Open questions for Zacc
 

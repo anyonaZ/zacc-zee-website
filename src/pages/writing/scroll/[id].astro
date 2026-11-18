@@ -1,0 +1,114 @@
+---
+// A glimpsed scroll: listed on Writing in signs, sealed until a seeker brings the words that
+// open it. Hidden scrolls get no page here; phase 5 shelves them inside the chambers.
+import Base from "../../../layouts/Base.astro";
+import Sigil from "../../../components/Sigil.astro";
+import { glimpsed, type Scroll } from "../../../lib/writing";
+
+export async function getStaticPaths() {
+  return (await glimpsed()).map((s) => ({ params: { id: s.id }, props: { scroll: s } }));
+}
+interface Props { scroll: Scroll }
+const { scroll } = Astro.props;
+const d = scroll.data;
+---
+<Base title="A sealed scroll" description="This scroll is sealed." noindex>
+  <section class="sc" data-scroll={scroll.id}>
+    <div class="wrap sc__wrap">
+      <nav class="ann crumbs" aria-label="Breadcrumb"><a href="/writing">Writing</a> <span aria-hidden="true">/</span> <span>A sealed scroll</span></nav>
+
+      <div class="sc__sealed" data-sealed>
+        <Sigil signs={d.sigil} size="lg" sealed />
+        <h1><span class="sr-only">A sealed scroll</span><span class="glyphs" aria-hidden="true">{d.glyphs}</span></h1>
+        <p class="sc__line">This scroll is sealed.</p>
+        <div class="sc__wax" aria-hidden="true"><span class="glyphs">𓏛</span></div>
+        <form class="sc__form" data-form autocomplete="off">
+          <label for="sc-words">The words that open it</label>
+          <div class="sc__row">
+            <input id="sc-words" name="words" type="text" required spellcheck="false" autocapitalize="off" />
+            <button type="submit" class="cart cart--line">Break the seal</button>
+          </div>
+          <p class="sc__msg" role="status" aria-live="polite" data-msg></p>
+        </form>
+        <noscript><p class="sc__line">A sealed scroll opens only in a browser with JavaScript.</p></noscript>
+      </div>
+
+      <article class="sc__open" data-open hidden tabindex="-1">
+        <div class="sc__sheet">
+          <Sigil signs={d.sigil} size="lg" />
+          <div class="sc__text" data-text></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <script type="application/json" id="seal" set:html={JSON.stringify(d.seal)} />
+</Base>
+
+<script>
+  import { unseal, type Seal } from "../../../scripts/unseal";
+  const KEY = "zz-scrolls"; // scrolls this device has opened, so they open again on return
+  const root = document.querySelector<HTMLElement>("[data-scroll]")!;
+  const id = root.dataset.scroll!;
+  const seal = JSON.parse(document.getElementById("seal")!.textContent || "{}") as Seal;
+  const form = root.querySelector<HTMLFormElement>("[data-form]")!;
+  const msg = root.querySelector<HTMLElement>("[data-msg]")!;
+  const button = form.querySelector<HTMLButtonElement>("button")!;
+
+  const opened = (): Record<string, string> => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; } };
+
+  async function tryOpen(words: string, remember: boolean): Promise<boolean> {
+    button.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    msg.textContent = "Reading the seal…";
+    const html = await unseal(seal, words);
+    button.disabled = false;
+    form.removeAttribute("aria-busy");
+    if (!html) { msg.textContent = "The seal holds."; return false; }
+    root.querySelector<HTMLElement>("[data-text]")!.innerHTML = html; // sealed by Zacc on his laptop: trusted
+    msg.textContent = "";
+    root.querySelector<HTMLElement>("[data-sealed]")!.hidden = true;
+    const open = root.querySelector<HTMLElement>("[data-open]")!;
+    open.hidden = false;
+    open.focus({ preventScroll: true });
+    document.title = `${open.querySelector("h1")?.textContent ?? "A scroll"} · ZaccZee Tech`;
+    if (remember) { try { localStorage.setItem(KEY, JSON.stringify({ ...opened(), [id]: words })); } catch { /* storage may be off */ } }
+    return true;
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const words = (new FormData(form).get("words") ?? "").toString();
+    if (words.trim()) void tryOpen(words, true);
+  });
+  const known = opened()[id];
+  if (known) void tryOpen(known, false);
+</script>
+
+<style>
+  .sc { min-height: 100svh; padding: 140px 0 110px; background: radial-gradient(600px 420px at 50% 30%, rgba(22, 64, 60, 0.45), transparent 70%), var(--zz-deep); }
+  .sc__wrap { max-width: 860px; }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .sc__sealed[hidden], .sc__open[hidden] { display: none; }
+  .sc__sealed { display: grid; justify-items: center; text-align: center; padding: 70px 0 20px; }
+  .sc__sealed h1 { margin: 34px 0 12px; font-size: clamp(26px, 4vw, 40px); font-weight: 400; letter-spacing: 0.2em; color: rgba(158, 216, 198, 0.7); line-height: 1.4; }
+  .sc__line { font-style: italic; color: var(--zz-lichen); margin: 0; }
+  .sc__wax { display: grid; place-items: center; width: 70px; height: 70px; margin: 34px 0 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c2493d, #7d1f1a 70%); box-shadow: inset 0 -4px 10px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.45); color: rgba(255, 220, 200, 0.55); font-size: 26px; }
+  .sc__form { width: min(520px, 100%); text-align: left; }
+  .sc__form label { display: block; font: 500 11px var(--zz-font-heading); letter-spacing: 0.24em; text-transform: uppercase; color: var(--zz-ann); margin-bottom: 10px; }
+  .sc__row { display: flex; gap: 12px; }
+  .sc__row input { flex: 1; min-width: 0; font: 17px var(--zz-font-body); color: var(--zz-papyrus); background: var(--zz-field); border: 1px solid var(--zz-edge); border-radius: 12px; padding: 13px 14px; }
+  .sc__row input:focus { outline: 2px solid var(--zz-glow); border-color: transparent; }
+  .sc__msg { min-height: 1.6em; margin: 14px 0 0; color: var(--zz-lichen); }
+  .sc__open:focus { outline: none; }
+  .sc__sheet { position: relative; margin-top: 30px; padding: 56px 64px 64px; border-radius: 8px; background: var(--zz-papyrus); color: var(--zz-ink); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); animation: unroll 0.9s cubic-bezier(0.22, 0.9, 0.2, 1) both; }
+  @keyframes unroll { from { clip-path: inset(0 0 100% 0); opacity: 0.4; } to { clip-path: inset(0); opacity: 1; } }
+  .sc__sheet :global(.sigil) { color: var(--zz-oxide-teal); }
+  .sc__text { margin-top: 30px; font-size: 18.5px; line-height: 1.75; }
+  .sc__text :global(h1) { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; color: var(--zz-deep-patina); margin: 0 0 24px; }
+  .sc__text :global(h2) { font-size: 25px; color: var(--zz-oxide-teal); margin: 36px 0 12px; }
+  .sc__text :global(p) { margin: 0 0 20px; }
+  .sc__text :global(a) { color: var(--zz-oxide-teal); }
+  .sc__text :global(code) { font: 0.88em ui-monospace, Menlo, Consolas, monospace; background: rgba(26, 107, 95, 0.09); padding: 0.1em 0.35em; border-radius: 5px; }
+  .sc__text :global(blockquote) { margin: 24px 0; padding-left: 20px; border-left: 3px solid var(--zz-aged-gold); color: var(--zz-deep-patina); }
+  @media (max-width: 600px) { .sc__row { flex-direction: column; } .sc__sheet { padding: 36px 24px 44px; } }
+</style>

@@ -2,7 +2,7 @@
 
 The company website for ZaccZee Tech: a portfolio that wins clients for app builds and AI adoption, with a hidden labyrinth inside it.
 
-**Status:** phases 1 (foundation, home page), 2 (Work and case studies) and 3 (selling pages, project form, estimator, AI readiness check, Daylight and Quiet modes, offline reading) built; see [HANDOFF.md](HANDOFF.md) for where things stand.
+**Status:** phases 1 (foundation, home page), 2 (Work and case studies) 3 (selling pages, project form, estimator, AI readiness check, Daylight and Quiet modes, offline reading) and 4 (Writing: articles, sealed scrolls, share images, RSS) built; see [HANDOFF.md](HANDOFF.md) for where things stand.
 
 - [HANDOFF.md](HANDOFF.md): read first. State, rules, structure and next steps.
 - [docs/plans](docs/plans): the build plans, the decision record and the mock-ups. Start with [DECISIONS.md](docs/plans/DECISIONS.md).
@@ -26,6 +26,7 @@ Other commands:
 | `npm run build` | Builds the site into `dist/` |
 | `npm run preview` | Serves the built site |
 | `npm run check` | Type and template checks (site and form back end) |
+| `npm run seal` | Seals the scrolls in `vault/scrolls/` into `src/content/scrolls/` (see HANDOFF.md) |
 | `npm run db:local` | Creates the leads database on your laptop (once) |
 | `npm run dev:functions` | Builds the site and runs it with the form back end at http://localhost:8788 |
 | `BRAND_DIR=/path npm run brand` | Uses a brand repository somewhere else |

@@ -1,0 +1,109 @@
+---
+import Base from "../../layouts/Base.astro";
+import Sigil from "../../components/Sigil.astro";
+import { TOPICS } from "../../content.config";
+import { articles, glimpsed, sigilOf, topicName, readingTime, shortDate } from "../../lib/writing";
+
+const list = await articles();
+const scrolls = await glimpsed();
+type Row = { kind: "article"; date: Date; a: (typeof list)[number] } | { kind: "scroll"; date: Date; s: (typeof scrolls)[number] };
+const rows: Row[] = [
+  ...list.map((a) => ({ kind: "article" as const, date: a.data.date, a })),
+  ...scrolls.map((s) => ({ kind: "scroll" as const, date: s.data.date, s })),
+].sort((x, y) => y.date.getTime() - x.date.getTime());
+// a scroll never tops the list: the newest public article always leads
+if (rows[0]?.kind === "scroll") { const first = rows.findIndex((r) => r.kind === "article"); if (first > 0) rows.unshift(...rows.splice(first, 1)); }
+const used = Object.entries(TOPICS).filter(([k]) => list.some((a) => a.data.topic === k));
+---
+<Base title="Writing" description="Plain notes on building software, putting AI to work and reading data, from ZaccZee Tech.">
+  <link slot="head" rel="alternate" type="application/rss+xml" title="ZaccZee Tech: Writing" href="/writing/rss.xml" />
+  <section class="wr">
+    <div class="wrap">
+      <header class="wr__intro">
+        <h1 data-rosetta>Writing</h1>
+        <p>Plain notes on building software, putting AI to work and reading data, from the workshop at ZaccZee Tech.</p>
+      </header>
+
+      <div class="wr__bar" role="group" aria-label="Show topics" data-topics hidden>
+        <button type="button" data-topic="all" aria-pressed="true">All</button>
+        {used.map(([k, label]) => <button type="button" data-topic={k} aria-pressed="false">{label}</button>)}
+        <a class="wr__rss" href="/writing/rss.xml">RSS feed</a>
+      </div>
+
+      {rows.length === 0 && <p class="wr__empty">The first articles are on their way.</p>}
+      <ol class="wr__list" data-list>
+        {rows.map((r) => r.kind === "article" ? (
+          <li class="wr__row" data-topic={r.a.data.topic}>
+            <Sigil signs={sigilOf(r.a)} />
+            <div>
+              <h2><a href={`/writing/${r.a.id}`}>{r.a.data.title}</a></h2>
+              <p>{r.a.data.summary}</p>
+            </div>
+            <span class="wr__cat">{topicName(r.a)}</span>
+            <span class="wr__date"><time datetime={r.a.data.date.toISOString().slice(0, 10)}>{shortDate(r.a.data.date)}</time><br />{readingTime(r.a.body)} min read</span>
+          </li>
+        ) : (
+          <li class="wr__row wr__row--sealed" data-topic="sealed">
+            <Sigil signs={r.s.data.sigil} sealed />
+            <div>
+              <h2><a href={`/writing/scroll/${r.s.id}`}><span class="sr-only">A sealed scroll</span><span class="glyphs" aria-hidden="true">{r.s.data.glyphs}</span></a></h2>
+              <p>This scroll is sealed.</p>
+            </div>
+            <span class="wr__cat" aria-hidden="true">—</span>
+            <span class="wr__date" aria-hidden="true">— —</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-topics]");
+  const list = document.querySelector<HTMLElement>("[data-list]");
+  if (bar && list) {
+    bar.hidden = false;
+    const buttons = bar.querySelectorAll<HTMLButtonElement>("[data-topic]");
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      const t = b.dataset.topic ?? "all";
+      list.querySelectorAll<HTMLElement>(".wr__row").forEach((r) => { r.hidden = t !== "all" && r.dataset.topic !== t; });
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    }));
+  }
+</script>
+
+<style>
+  .wr { min-height: 100svh; padding: 150px 0 110px; background: radial-gradient(700px 500px at 80% 20%, rgba(22, 64, 60, 0.5), transparent 70%), var(--zz-abyss); }
+  .wr__intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-bottom: 30px; }
+  .wr__intro h1 { font-size: clamp(48px, 7vw, 76px); line-height: 1; color: var(--zz-verdigris); margin: 0; letter-spacing: -0.02em; }
+  .wr__intro > p { color: var(--zz-lichen); max-width: 440px; margin: 0; font-size: 16.5px; }
+  .wr__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; }
+  .wr__bar[hidden] { display: none; }
+  .wr__bar button { font: 500 13.5px var(--zz-font-body); padding: 8px 18px; border-radius: 999px; border: 1px solid rgba(158, 216, 198, 0.22); background: none; color: var(--zz-lichen); }
+  .wr__bar button:hover { color: var(--zz-glow); border-color: rgba(158, 216, 198, 0.5); }
+  .wr__bar button[aria-pressed="true"] { background: rgba(158, 216, 198, 0.12); color: var(--zz-glow); border-color: rgba(158, 216, 198, 0.5); }
+  .wr__rss { margin-left: auto; font-size: 13.5px; color: var(--zz-verdigris); text-decoration: none; }
+  .wr__rss:hover { color: var(--zz-glow); }
+  .wr__empty { color: var(--zz-lichen); padding: 30px 0; }
+  .wr__list { list-style: none; margin: 0; padding: 0; }
+  .wr__row { position: relative; display: grid; grid-template-columns: 130px minmax(0, 1fr) 160px 130px; align-items: center; gap: 30px; padding: 26px 0; border-top: 1px solid var(--zz-line-faint); }
+  .wr__row h2 { font-size: clamp(21px, 2.1vw, 26px); line-height: 1.2; color: var(--zz-papyrus); margin: 0; }
+  .wr__row h2 a { color: inherit; text-decoration: none; }
+  .wr__row h2 a::after { content: ""; position: absolute; inset: 0; } /* the whole row opens the article */
+  .wr__row:hover h2 { color: var(--zz-glow); }
+  .wr__row h2 a:focus-visible { outline: none; }
+  .wr__row:has(a:focus-visible) { outline: 2px solid var(--zz-glow); outline-offset: 4px; border-radius: 8px; }
+  .wr__row p { margin: 8px 0 0; color: var(--zz-lichen); font-size: 15px; }
+  .wr__cat { font: 500 11px var(--zz-font-heading); letter-spacing: 0.22em; color: var(--zz-ann); text-transform: uppercase; }
+  .wr__date { color: var(--zz-lichen); font-size: 13.5px; text-align: right; }
+  .wr__row--sealed h2 .glyphs { font-size: clamp(20px, 2vw, 24px); letter-spacing: 0.18em; color: var(--zz-ann); }
+  .wr__row--sealed p { font-style: italic; color: var(--zz-lichen); }
+  @media (max-width: 860px) {
+    .wr { padding-top: 110px; }
+    .wr__row { grid-template-columns: auto minmax(0, 1fr); gap: 10px 18px; align-items: start; }
+    .wr__row .wr__cat { grid-column: 2; }
+    .wr__row .wr__date { grid-column: 2; text-align: left; }
+    .wr__row :global(.sigil) { width: 78px; height: 34px; font-size: 14px; grid-row: span 3; }
+    .wr__rss { margin-left: 0; }
+  }
+</style>

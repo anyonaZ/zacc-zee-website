@@ -26,7 +26,7 @@ Approved as proposed, among others:
 - The pyramid concept and all 13 signature ideas.
 - On the home hero the gilded capstone is the only gold; the main button there is Verdigris Glow. Elsewhere the main button stays gold.
 - The section is called **Writing**.
-- Public articles can be written in Markdown files or in a browser editor (Keystatic, open source, GitHub mode).
+- ~~Public articles can be written in Markdown files or in a browser editor (Keystatic, open source, GitHub mode).~~ **Changed 18 November:** articles are written only on the laptop, as Markdown files. No browser editor. (Keystatic would also have needed a server on Cloudflare that switches off the form back end.)
 - The compass door: inside the labyrinth only, phone visitors may be asked for motion and orientation access.
 - The Inner Pyramid chambers, purposes and instruments as listed in section 8.
 

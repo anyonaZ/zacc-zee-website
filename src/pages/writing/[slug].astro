@@ -1,0 +1,230 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Sigil from "../../components/Sigil.astro";
+import { contact, site } from "../../config/site";
+import { articles, sigilOf, topicName, readingTime, longDate, NEXT_STEP, type Article } from "../../lib/writing";
+
+export async function getStaticPaths() {
+  const all = await articles();
+  return all.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, next: all.length > 1 ? all[(i + 1) % all.length] : null } }));
+}
+
+interface Props { entry: Article; next: Article | null }
+const { entry, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const minutes = readingTime(entry.body);
+const author = contact.fullName || site.name;
+const step = NEXT_STEP[d.topic];
+const url = new URL(`/writing/${entry.id}`, Astro.site);
+const image = `/og/writing/${entry.id}.png`;
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: d.title,
+  description: d.summary,
+  datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(),
+  author: { "@type": contact.fullName ? "Person" : "Organization", name: author },
+  publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: new URL("/brand/icons/icon-512.png", Astro.site).href } },
+  image: new URL(image, Astro.site).href,
+  mainEntityOfPage: url.href,
+  articleSection: topicName(entry),
+  keywords: d.tags.join(", ") || undefined,
+};
+---
+<Base title={d.title} description={d.summary} image={image} type="article">
+  <Fragment slot="head">
+    <meta property="article:published_time" content={d.date.toISOString()} />
+    {d.updated && <meta property="article:modified_time" content={d.updated.toISOString()} />}
+    <link rel="alternate" type="application/rss+xml" title="ZaccZee Tech: Writing" href="/writing/rss.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+
+  <article class="art">
+    <div class="wrap art__top">
+      <nav class="ann crumbs" aria-label="Breadcrumb"><a href="/writing">Writing</a> <span aria-hidden="true">/</span> <span>{topicName(entry)}</span></nav>
+    </div>
+
+    <div class="art__sheet" data-sheet>
+      <aside class="art__meta" aria-label="About this article">
+        <Sigil signs={sigilOf(entry)} size="lg" />
+        <dl>
+          <div><dt>Published</dt><dd><time datetime={d.date.toISOString().slice(0, 10)}>{longDate(d.date)}</time></dd></div>
+          {d.updated && <div><dt>Updated</dt><dd><time datetime={d.updated.toISOString().slice(0, 10)}>{longDate(d.updated)}</time></dd></div>}
+          <div><dt>Reading time</dt><dd>{minutes} minute{minutes === 1 ? "" : "s"}</dd></div>
+          <div><dt>Filed under</dt><dd>{[topicName(entry), ...d.tags].join(" · ")}</dd></div>
+          <div><dt>Written by</dt><dd>{author}</dd></div>
+        </dl>
+      </aside>
+
+      <div class="art__main">
+        <header class="art__head">
+          <p class="ann">Article</p>
+          <h1>{d.title}</h1>
+          <p class="art__dek">{d.summary}</p>
+        </header>
+        <div class="prose" data-prose>
+          <Content />
+        </div>
+        <footer class="art__end" data-end>
+          <span class="art__mark" aria-hidden="true"></span>
+          <p>{minutes} minute read · {longDate(d.date)} · {author}</p>
+        </footer>
+      </div>
+    </div>
+
+    <section class="art__next" aria-label="What next">
+      <div class="wrap art__next-grid">
+        <div class="art__step">
+          <p class="ann">Next step</p>
+          <p class="art__step-lead">{step.lead}</p>
+          <a class="cart cart--gold" href={step.href}>{step.label}</a>
+        </div>
+        {next && (
+          <a class="art__nextread" href={`/writing/${next.id}`}>
+            <span class="ann">Read next</span>
+            <Sigil signs={sigilOf(next)} />
+            <b>{next.data.title}</b>
+            <span>{readingTime(next.body)} min read · {topicName(next)}</span>
+          </a>
+        )}
+      </div>
+    </section>
+  </article>
+
+  <!-- Progress: the pyramid fills as you read, and its capstone gilds at the end -->
+  <div class="prog" data-prog aria-hidden="true">
+    <svg viewBox="0 0 40 120" width="40" height="120">
+      <defs><clipPath id="prog-tri"><path d="M20 4 L38 116 L2 116 Z" /></clipPath></defs>
+      <path d="M20 4 L38 116 L2 116 Z" fill="rgba(7,19,18,.55)" stroke="rgba(158,216,198,.5)" />
+      <rect x="0" width="40" height="120" y="116" fill="rgba(158,216,198,.38)" clip-path="url(#prog-tri)" data-prog-fill />
+      <path class="prog__cap" d="M20 4 L24.4 18 L15.6 18 Z" />
+    </svg>
+    <span class="ann" data-prog-pct>0%</span>
+  </div>
+</Base>
+
+<script>
+  // Reading progress: how far the reader is through the article's text
+  const prose = document.querySelector<HTMLElement>("[data-prose]");
+  const prog = document.querySelector<HTMLElement>("[data-prog]");
+  const fill = document.querySelector<SVGRectElement>("[data-prog-fill]");
+  const pct = document.querySelector<HTMLElement>("[data-prog-pct]");
+  if (prose && prog && fill && pct) {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = prose.getBoundingClientRect();
+      const total = r.height - window.innerHeight * 0.6;
+      const p = Math.max(0, Math.min(1, (window.innerHeight * 0.4 - r.top) / Math.max(1, total)));
+      fill.setAttribute("y", String(116 - 112 * p));
+      pct.textContent = `${Math.round(p * 100)}%`;
+      prog.classList.toggle("is-done", p >= 0.99);
+      prog.classList.toggle("is-on", r.top < window.innerHeight * 0.5);
+      document.documentElement.style.setProperty("--read", String(p));
+    };
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    addEventListener("resize", update);
+    update();
+  }
+</script>
+
+<style>
+  .art { background: radial-gradient(900px 500px at 50% 0%, rgba(22, 64, 60, 0.45), transparent 70%), var(--zz-deep); padding-top: 120px; }
+  .art__top { margin-bottom: 18px; }
+  .crumbs a { color: inherit; text-decoration: none; }
+  .crumbs a:hover { color: var(--zz-glow); }
+
+  /* The papyrus sheet: a light reading surface inside the dark site */
+  .art__sheet {
+    position: relative; max-width: 1140px; margin: 0 auto; padding: 70px 60px 80px;
+    display: grid; grid-template-columns: 160px minmax(0, 600px); gap: 50px; justify-content: start;
+    background: var(--zz-papyrus); color: var(--zz-ink); border-radius: 8px 8px 0 0;
+    box-shadow: 0 0 0 1px rgba(158, 216, 198, 0.15), 0 30px 80px rgba(0, 0, 0, 0.5);
+  }
+  .art__sheet::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: repeating-linear-gradient(90deg, rgba(125, 95, 26, 0.025) 0 2px, transparent 2px 9px), repeating-linear-gradient(0deg, rgba(125, 95, 26, 0.02) 0 1px, transparent 1px 7px);
+  }
+  .art__meta { position: relative; align-self: start; position: sticky; top: 40px; }
+  .art__meta :global(.sigil) { color: var(--zz-oxide-teal); border-color: var(--zz-oxide-teal); }
+  .art__meta dl { margin: 26px 0 0; }
+  .art__meta dt { font: 500 10.5px var(--zz-font-heading); letter-spacing: 0.24em; text-transform: uppercase; color: var(--zz-stone); margin-top: 20px; }
+  .art__meta dd { margin: 5px 0 0; font-size: 14.5px; color: var(--zz-ink); }
+  .art__main { position: relative; min-width: 0; }
+  .art__head .ann { color: var(--zz-aged-gold); }
+  .art__head h1 { font-size: clamp(34px, 4.2vw, 50px); line-height: 1.07; letter-spacing: -0.02em; color: var(--zz-deep-patina); margin: 14px 0 18px; }
+  .art__dek { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; color: var(--zz-stone); margin: 0 0 36px; }
+
+  /* The text */
+  .prose { font-size: 18.5px; line-height: 1.75; }
+  .prose :global(p) { margin: 0 0 22px; }
+  .prose > :global(p:first-of-type::first-letter) { float: left; font: 700 4.3em/0.8 var(--zz-font-heading); color: var(--zz-oxide-teal); margin: 0.1em 0.12em 0 0; }
+  .prose :global(h2) { font-size: 27px; line-height: 1.25; color: var(--zz-oxide-teal); margin: 44px 0 14px; }
+  .prose :global(h3) { font-size: 21px; color: var(--zz-deep-patina); margin: 32px 0 10px; }
+  .prose :global(a) { color: var(--zz-oxide-teal); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .prose :global(a:hover) { color: var(--zz-deep-patina); }
+  .prose :global(strong) { color: var(--zz-deep-patina); }
+  .prose :global(ul), .prose :global(ol) { margin: 0 0 24px; padding-left: 24px; }
+  .prose :global(li) { margin-bottom: 8px; }
+  .prose :global(li::marker) { color: var(--zz-oxide-teal); }
+  .prose :global(blockquote) { margin: 30px 0; padding: 4px 0 4px 24px; border-left: 3px solid var(--zz-aged-gold); font: 500 22px/1.45 var(--zz-font-heading); color: var(--zz-deep-patina); }
+  .prose :global(blockquote p) { margin: 0; }
+  .prose :global(code) { font: 0.86em/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; background: rgba(26, 107, 95, 0.09); color: var(--zz-deep-patina); padding: 0.12em 0.36em; border-radius: 5px; }
+  .prose :global(pre) { margin: 26px 0 30px; padding: 20px 22px; border-radius: 12px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; box-shadow: inset 0 0 0 1px rgba(158, 216, 198, 0.12); }
+  .prose :global(pre code) { background: none; padding: 0; color: inherit; font-size: inherit; }
+  .prose :global(img) { max-width: 100%; height: auto; border-radius: 10px; }
+  .prose :global(figure) { margin: 30px 0; }
+  .prose :global(figcaption) { font-size: 14px; color: var(--zz-stone); margin-top: 8px; }
+  .prose :global(hr) { border: 0; height: 1px; background: var(--zz-mist); margin: 40px 0; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; font-size: 15.5px; margin: 0 0 26px; }
+  .prose :global(th) { text-align: left; background: var(--zz-deep-patina); color: #fff; padding: 9px 12px; font-weight: 600; }
+  .prose :global(td) { padding: 9px 12px; border-bottom: 1px solid var(--zz-mist); vertical-align: top; }
+  /* Side notes: <aside> in the Markdown sits in the margin on wide screens */
+  .prose :global(aside) { font-size: 14.5px; line-height: 1.55; color: var(--zz-stone); border-left: 2px solid var(--zz-aged-gold); padding: 2px 0 2px 14px; margin: 0 0 22px; }
+  .prose :global(aside strong) { color: var(--zz-ink); }
+  .art__end { display: flex; align-items: center; gap: 16px; margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--zz-mist); color: var(--zz-stone); font-size: 14.5px; }
+  .art__end p { margin: 0; }
+  .art__mark { width: 14px; height: 12px; background: var(--zz-oxide-teal); clip-path: polygon(50% 0, 100% 100%, 0 100%); flex: none; }
+
+  /* What next: the step for this topic, and the next article */
+  .art__next { background: var(--zz-deep-patina); padding: 64px 0 80px; }
+  .art__next-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: center; }
+  .art__next .ann { color: var(--zz-verdigris); }
+  .art__step-lead { font: 700 clamp(22px, 2.4vw, 28px)/1.3 var(--zz-font-heading); color: var(--zz-papyrus); margin: 12px 0 22px; max-width: 520px; }
+  .art__nextread { display: grid; gap: 12px; justify-items: start; padding: 26px 28px; border-radius: var(--radius); border: 1px solid rgba(158, 216, 198, 0.2); background: rgba(7, 19, 18, 0.35); text-decoration: none; transition: border-color 0.2s ease; }
+  .art__nextread:hover { border-color: rgba(184, 240, 222, 0.6); }
+  .art__nextread b { font: 700 20px/1.3 var(--zz-font-heading); color: var(--zz-papyrus); }
+  .art__nextread > span:last-child { color: var(--zz-lichen); font-size: 14px; }
+
+  /* The progress pyramid */
+  .prog { position: fixed; right: 84px; top: 50%; transform: translateY(-50%); z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+  .prog.is-on { opacity: 1; }
+  .prog__cap { fill: rgba(158, 216, 198, 0.5); transition: fill 0.6s ease, filter 0.6s ease; }
+  .prog.is-done .prog__cap { fill: #F3D98B; filter: drop-shadow(0 0 4px rgba(243, 217, 139, 0.9)); }
+  .prog .ann { color: var(--zz-verdigris); }
+
+  @media (min-width: 1240px) {
+    .prose :global(aside) { float: right; clear: right; width: 190px; margin: 6px -225px 16px 0; } /* in the sheet's right margin */
+  }
+  @media (max-width: 1240px) { .prog { right: 72px; } }
+  @media (max-width: 1100px) {
+    .art__sheet { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 50px 40px 60px; margin: 0 20px; }
+    .art__meta { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; order: 0; margin-bottom: 30px; }
+    .art__meta dl { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 0; }
+    .art__meta dt { margin-top: 0; }
+    .prog { display: none; }
+    .art__next-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .art { padding-top: 90px; }
+    .art__sheet { padding: 34px 22px 44px; margin: 0 10px; }
+    .prose { font-size: 17.5px; }
+  }
+  /* Phones: a thin line at the top fills as you read */
+  @media (max-width: 1100px) {
+    .art::before { content: ""; position: fixed; left: 0; top: 0; z-index: 60; height: 3px; width: calc(var(--read, 0) * 100%); background: var(--zz-verdigris); }
+  }
+</style>

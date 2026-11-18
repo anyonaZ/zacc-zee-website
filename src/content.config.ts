@@ -13,6 +13,15 @@ export const FILTERS = {
   "small-business": "Small business",
 } as const;
 
+// Topics on the Writing page. Each one decides the next step offered at the end of an article.
+export const TOPICS = {
+  building: "Building",
+  ai: "AI at work",
+  data: "Data",
+  notes: "Notes",
+} as const;
+type TopicKey = keyof typeof TOPICS;
+
 const frame = z.enum(["phone", "tablet", "desktop", "plain"]);
 
 const work = defineCollection({
@@ -45,4 +54,42 @@ const work = defineCollection({
     }),
 });
 
-export const collections = { work };
+// Public articles: Markdown files written on the laptop (src/content/writing/<slug>.md).
+const writing = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/writing" }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(), // one or two sentences: shown in lists, under the title and in search results
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    topic: z.enum(Object.keys(TOPICS) as [TopicKey, ...TopicKey[]]),
+    tags: z.array(z.string()).default([]),
+    // three of the brand's signs; made from the title when left out (src/scripts/signs.ts)
+    sigil: z.string().optional(),
+    draft: z.boolean().default(false), // drafts show on the dev server only
+  }),
+});
+
+// Sealed scrolls: written in vault/scrolls (ignored by Git) and sealed by `npm run seal`.
+// Only these encrypted files are committed; nobody can read them without the answer.
+const scrolls = defineCollection({
+  loader: glob({ pattern: "*.json", base: "./src/content/scrolls" }),
+  schema: z.object({
+    kind: z.enum(["glimpsed", "hidden"]), // glimpsed: listed on Writing; hidden: shelved only in a chamber
+    chamber: z.string().optional(),
+    date: z.coerce.date(),
+    sigil: z.string(),
+    glyphs: z.string(), // the title in signs, the only title the public sees
+    example: z.boolean().default(false), // shown on the dev server and in the preview only, never live
+    seal: z.object({
+      v: z.literal(1),
+      kdf: z.literal("PBKDF2-SHA256"),
+      iterations: z.number().int(),
+      salt: z.string(),
+      iv: z.string(),
+      data: z.string(),
+    }),
+  }),
+});
+
+export const collections = { work, writing, scrolls };

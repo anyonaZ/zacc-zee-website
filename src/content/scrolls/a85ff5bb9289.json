@@ -1,0 +1,16 @@
+{
+  "kind": "glimpsed",
+  "date": "2026-11-18",
+  "sigil": "𓇌𓋴𓏛",
+  "glyphs": "𓄿𓈖 𓇌𓐍𓄿𓂋𓇌 𓋴𓎡𓂋𓍯𓂋 𓏛",
+  "example": true,
+  "source": "812adf881b",
+  "seal": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iterations": 600000,
+    "salt": "0EyvrLYNXkz+vYf0wuNUsg==",
+    "iv": "a5jFzPUDVTU3CvZn",
+    "data": "MoeK4kxfHtrz33JRFoM+QqitLBh9VHb5aFpGp5fHM9hHr7lZNUAIvMt0gnpdyJ6a0Wbor+rHy5WGM7QfsN1LB8An4/DzrEB0BYaa8Ss94DVvf56rq+kV5A1Mm0R2PRhDwmb3aBkc6kBDilnTMxqjGFNpfFqSFeM5zZzFGbGw1M3jWu+wLOpd/FlQ2OiI3pC4cpP7V2am1XYW0LTgh+fZwncrMy6AqiVpV44/iaH/lDcc5Lb5blI30oruptxZYQMznViJEagtF8BvBfcdYaVfa5GLtos7VPyDMTFOITKtlQJM4Rf0Lx0y/Ew/UKPReLJo1EcIo8OcWsZVCxdGdB1qU3p6qJPE96aDdkWGravQzgD1XuW39brEUNwUY6yiPQe06VZpeXZGsAojxD9TuiadPJXkJVcd6Zu5R9jGUQoH9YqaNIEP3Nxh16dYhBVroB4JygpV1qu7tAkwY3ExO9IRh+kem/izx0OQ"
+  }
+}
