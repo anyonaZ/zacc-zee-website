@@ -69,7 +69,7 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
 | `src/styles/global.css` | Web tones, base type, cartouche buttons, `.course` sections cut at 51°50′, the cursors (`--zz-cur-*` variables) and glint, Rosetta overlay |
 | `src/layouts/Base.astro` | Page shell: head, header, menu, footer, shared scripts |
 | `src/components/` | `Header`, `CrossSection` (rail, bar, menu dialog), `Hero`, `Services`, `GlyphSeam`, `WorkHall` (home preview of featured cases), `AIBand`, `Process`, `CallToAction`, `Footer` (moon phase), `PageStub` |
-| `src/scripts/hero.ts` | Rain and muon specks (pause off screen; still frame for reduced motion and Save-Data) |
+| `src/scripts/hero.ts` | Rain, muon specks and the lamp (pause off screen; still frame for reduced motion, Save-Data and Quiet). The lamp (plan v1, Motion): on desktop a soft warm light follows the pointer across the hero, eased like something carried, and wherever it goes it reveals something: the signs inside the pyramid glow, dust hanging in the air catches the light (seen only in the lamplight), and the muon specks brighten as they pass through. The `.hero__lamp` element in `Hero.astro` is the glow in the air; the rain canvas carries the light on the stone; the muon canvas carries the dust. Off on touch, for reduced motion, Save-Data and Quiet |
 | `src/scripts/rosetta.ts` | Headline translation from signs to English, once per visit |
 | `src/scripts/cursor.ts` | The glint beside Thoth's eye (stage 4 only) |
 | `src/scripts/seeker.ts`, `src/config/seeker.ts`, `scripts/seeker-check.mjs` | The seeker's depth: `reach(stage, key)` for chambers, the key checks, and the tool that makes a check |
