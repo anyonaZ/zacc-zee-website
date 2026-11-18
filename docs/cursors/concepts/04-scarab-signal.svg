@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">04 — Scarab Signal</title>
+  <desc id="desc">A scarab beetle rendered as a compact digital emblem, with segmented shell lines and gold signal nodes. Custom ZaccZee cursor; pointer hotspot is at 4,4.</desc>
+
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF1BF"/>
+      <stop offset="0.55" stop-color="#D9B04C"/>
+      <stop offset="1" stop-color="#9C7428"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F4EFE4"/>
+    </linearGradient>
+  </defs>
+  <!-- Dual outline keeps the cursor readable on both dark and light sections. -->
+  <path d="M4 4 L4 52 L17 39 L28 60 L38 55 L27 34 L51 34 Z"
+        fill="url(#body)" stroke="#9ED8C6" stroke-width="5.2"
+        stroke-linejoin="round"/>
+  <path d="M4 4 L4 52 L17 39 L28 60 L38 55 L27 34 L51 34 Z"
+        fill="none" stroke="#16403C" stroke-width="2.1"
+        stroke-linejoin="round"/>
+
+
+  <!-- Scarab head and antennae -->
+  <path d="M20.8 11.6 Q18.5 8.8 16.1 10.1 M22.8 11.5 Q25.2 8.8 27.5 10.2"
+        fill="none" stroke="#1A6B5F" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="21.8" cy="14.1" r="3.1" fill="url(#gold)" stroke="#16403C" stroke-width="1.1"/>
+  <!-- Shell -->
+  <path d="M13 19.1 Q13.5 14.9 21.8 15.5 Q30.2 14.9 30.7 19.1 L28.8 28.1 Q21.8 33.2 14.8 28.1 Z"
+        fill="#9ED8C6" stroke="#16403C" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M21.8 16.5 V29.6 M15.6 20.2 L20.2 22.2 M28 20.2 L23.4 22.2"
+        fill="none" stroke="#1A6B5F" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M14.2 25.9 L10.8 29.2 M29.4 25.9 L32.8 29.2" stroke="#1A6B5F" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="34.9" cy="18.2" r="1.8" fill="url(#gold)"/>
+  <path d="M31.2 18.2 H33.1 M34.9 20.2 V23" stroke="#9ED8C6" stroke-width="1.2" stroke-linecap="round"/>
+
+</svg>

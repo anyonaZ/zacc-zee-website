@@ -24,19 +24,27 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
 - **Leads are saved before they are emailed**, so a failed email or a used-up free email allowance never loses a brief.
 - **Work happens on branches with a pull request for Zacc to merge.** Keep this file current in every PR.
 
-## 3. State (17 November 2026)
+## 3. State (18 November 2026)
 
 - Plans approved; see `DECISIONS.md` (latest answers: domain in budget, paid features built but off, first three articles chosen, shared door needs 3 seekers, CRM shown without Switchlink's identity).
 - `main`: plans, mock-ups, screenshots, **phase 1** (PR #1: Astro site, brand sync, home page with the pyramid hero, cross-section menu, eye cursor, footer moon) and **phase 2** (PR #2: the Hall of Records, eight case studies as a content collection, portcullis page transitions).
-- Branch `phase-3-selling` (PR open): **phase 3 built**:
+- **Phase 3** (PR #3, merged):
   - **Selling pages:** Services (three services with deliverables, typical length, proof and "Discuss this"), AI for business (where AI helps first, the three-step offer, guardrails, proof, questions), How we work (five phases as pyramid courses, what you own, habits), About (founder story from the repositories, five principles; no photo, no WorldQuant), Privacy (written for Kenya's Data Protection Act, 2019).
   - **Start a project** (`/start`): four steps (idea, business, scope, details), progress drawn as a pyramid of four courses, a draft kept on the device, a review before sending, prefill from "Discuss this", the estimator and the readiness check, and a WhatsApp or email fallback carrying the whole brief if sending fails. Without JavaScript it is one plain form that still works. The thank-you page sets the project's name in a cartouche (`src/scripts/signs.ts` spells it in the brand's fifteen signs, decoration only).
   - **Form back end** (`functions/api/lead.ts`, Cloudflare Pages Function): Turnstile, a honeypot field, at most 5 sends an hour per visitor (only a salted hash of the address, kept a day), saves to D1 (`migrations/0001_leads.sql`), emails Zacc through Resend with reply-to set to the visitor. Visitor emails are built but **off** (`CLIENT_EMAILS`) until a domain is verified in Resend. Leads older than 12 months are deleted on each new send. Tested locally with Wrangler: save, redirect without JavaScript, JSON, honeypot, consent check, rate limit.
   - **Project estimator** (`/estimate`): five questions give a timeline in phases and the project's name in a cartouche; "Use as my brief" carries it into the form. **No prices are shown** until Zacc sets the bands in `src/config/pricing.ts`.
   - **AI readiness check** (`/ai/readiness`): ten questions, scored in the browser, a score drawn as a filling pyramid, the three tasks most worth automating with a pilot for each, Save as PDF (print styles), and an optional "send me this result" that reaches Zacc as a lead.
-  - **Daylight and Quiet modes** (footer switches, remembered on the device, applied before the first paint): Daylight remaps the web tones to papyrus (`src/styles/daylight.css`); the home hero, the Hall, case-study headers, call-to-action bands, the menu and the footer stay dark. Quiet stops the rain, the Rosetta reveal, the eye cursor and the portcullis (`src/scripts/prefs.ts` is the one check every animation uses).
+  - **Daylight and Quiet modes** (footer switches, remembered on the device, applied before the first paint): Daylight remaps the web tones to papyrus (`src/styles/daylight.css`); the home hero, the Hall, case-study headers, call-to-action bands, the menu and the footer stay dark. Quiet stops the rain, the Rosetta reveal, the cursor's glint and the portcullis (`src/scripts/prefs.ts` is the one check every animation uses).
   - **Installable and offline:** `public/manifest.webmanifest`, `public/sw.js` (pages network-first with the last copy kept for offline reading, built files cache-first, `/offline` for pages never opened; forms are never cached). Registered only on HTTPS in production.
-  - Left for phase 5 on purpose: the T hairline beside the founder story (About) and the scroll acrostic in the phase titles (How we work; see the comment in that page before renaming a phase).
+  - Branch `cursor-redesign` (PR open): **the cursors**, redrawn from Zacc's five concepts (`docs/cursors/concepts/`) in the site's own style: a dark Temple Night body with a Verdigris Glow edge, like the line drawings, and every arrow's tip cut at 51°50′. Seen together on the site in `docs/cursors/on-the-site.png`.
+  - **Wedjat** everywhere; when the pointer rests, a gold spark twinkles beside the eye (at most once every 12 seconds; never in Quiet mode or with reduced motion). It replaces the old ring-and-light eye cursor.
+  - **Ankh** (the key of life, light body) on anything that opens: links, buttons, menu, filters, choices.
+  - **Djed** as the text cursor in fields.
+  - **Thoth** on the records (Hall of Records, case studies, the Hall on the home page, Writing) and for help.
+  - **Scarab** pushing the sun while a brief or readiness result is sending (`aria-busy` on the form).
+  - **Wedjat with the eye shut** on anything disabled.
+  - Mouse and trackpad only: phones and tablets, and Windows high-contrast mode, keep the system cursor. Each cursor has a PNG fallback.
+- Left for phase 5 on purpose: the T hairline beside the founder story (About) and the scroll acrostic in the phase titles (How we work; see the comment in that page before renaming a phase).
   - Pages are now built as `about.html` rather than `about/index.html`, so Cloudflare serves `/about` with no redirect.
 - The private preview artifact ("ZaccZee Tech website: preview") holds every page. Its forms cannot send (there is no server behind it), so they show the WhatsApp and email fallback.
 - Not yet done: deployment to Cloudflare Pages and the form back end set-up (needs Zacc's Cloudflare and Resend accounts; steps in the README); the animated logo.
@@ -56,12 +64,14 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
 | `scripts/sync-brand.mjs` | Copies logos, icons and colour tokens from the brand repo; writes `.env.local` from `contact.yml` |
 | `src/config/site.ts` | Site name, tagline, contact details from `PUBLIC_CONTACT_*` (placeholders if empty), WhatsApp link |
 | `src/config/nav.ts` | The public pages in order (each is a course in the cross-section menu) |
-| `src/styles/global.css` | Web tones, base type, cartouche buttons, `.course` sections cut at 51°50′, eye cursor, Rosetta overlay |
+| `src/styles/global.css` | Web tones, base type, cartouche buttons, `.course` sections cut at 51°50′, the cursors (`--zz-cur-*` variables) and glint, Rosetta overlay |
 | `src/layouts/Base.astro` | Page shell: head, header, menu, footer, shared scripts |
 | `src/components/` | `Header`, `CrossSection` (rail, bar, menu dialog), `Hero`, `Services`, `GlyphSeam`, `WorkHall` (home preview of featured cases), `AIBand`, `Process`, `CallToAction`, `Footer` (moon phase), `PageStub` |
 | `src/scripts/hero.ts` | Rain and muon specks (pause off screen; still frame for reduced motion and Save-Data) |
 | `src/scripts/rosetta.ts` | Headline translation from signs to English, once per visit |
-| `src/scripts/cursor.ts` | Eye cursor |
+| `src/scripts/cursor.ts` | The glint beside the cursor's eye |
+| `public/cursors/` | The six cursors (SVG, with PNG fallbacks); drawn by `scripts/make-cursors.py`, PNGs by `scripts/cursor-pngs.py` |
+| `docs/cursors/` | Zacc's original concepts and a picture of the cursors on the site |
 | `src/content.config.ts` | The `work` collection schema and the Work page filters |
 | `src/content/work/*.md` | One case study per file: facts, outcomes, images, links, then the story in Markdown |
 | `src/assets/cases/<slug>/` | Case-study screenshots (optimised to WebP at build) |
@@ -83,15 +93,17 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
 
 Run it: see the README (`npm install`, `npm run brand`, `npm run dev`).
 
+**The cursors:** set a cursor only through the variables in `global.css` (`var(--zz-cur-link)` and so on), never a bare `cursor: pointer`, so touch screens and high-contrast mode fall back cleanly. Add `data-cursor="thoth"` to any section that is a record. To redraw: edit `scripts/make-cursors.py`, run `python3 scripts/make-cursors.py public/cursors` then `python3 scripts/cursor-pngs.py public/cursors`, and bump `VERSION` in `public/sw.js` (cursor files keep their names, and the service worker keeps them cache-first). If the eye moves, move `AT_X`/`AT_Y` in `src/scripts/cursor.ts`. Cursors stay 32 px: Chrome drops larger ones near the edges of the window.
+
 **To add a case study:** put its screenshots in `src/assets/cases/<slug>/`, copy an existing file in `src/content/work/`, fill in the front matter (set `featured: true` to show it on the home page, `order` for its place), and write the story below it. Quote any list item that contains a colon. `npm run check` validates it.
 
 ## 5. Phases
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1. Foundation and signature UI | Astro, brand sync, tokens, cross-section navigation, home page (capstone, rain, muon specks, Rosetta reveal) | Done (PR #1, merged) |
+| 1. Foundation and signature UI | Astro, brand sync, tokens, cross-section navigation, home page (capstone, rain, muon specks, Rosetta reveal); cursors redrawn 18 Nov | Done (PR #1, merged); cursors in PR |
 | 2. Work | Hall of Records page, case-study template, eight case studies with screenshots, portcullis transitions | Done (PR #2, merged) |
-| 3. Selling pages | Services, AI for business, How we work, About, Privacy, Start a project + form back end; estimator, AI readiness check, Daylight/Quiet modes, installable | Built, in PR |
+| 3. Selling pages | Services, AI for business, How we work, About, Privacy, Start a project + form back end; estimator, AI readiness check, Daylight/Quiet modes, installable | Done (PR #3, merged) |
 | 4. Writing (next) | Index, article page, sigils, share images, RSS, Keystatic editor, sealed scrolls; first three articles | Not started |
 | 5. The Inner Pyramid | Map, instruments, chambers, thresholds, time/place doors, sealing; Two Truths, living sky, voice door, empty coffer, cartouche keepsake, hidden pixels | Not started |
 | 6. Polish and launch | Speed, accessibility, search, analytics, domain, launch | Not started |
@@ -99,12 +111,14 @@ Run it: see the README (`npm install`, `npm run brand`, `npm run dev`).
 
 ## 6. Next steps
 
-1. Zacc reviews the preview and the phase 3 PR, and answers the open questions below (the price bands matter most).
+1. Zacc reviews the cursor PR (try it with a mouse: rest on the page to see the glint), and answers the open questions below (the price bands matter most).
 2. Zacc connects the repo to Cloudflare Pages and sets up the form back end, following the README: D1 database and binding, Turnstile widget and keys, a Resend API key, `LEAD_TO_EMAIL`. Then send a test brief from the preview link.
 3. Once the domain is bought and verified in Resend: set `LEAD_FROM_EMAIL` and switch `CLIENT_EMAILS` on, so visitors get a confirmation and their readiness result.
 4. Phase 4, Writing: index, article page, sigils, share images, RSS, Keystatic editor, sealed and glimpsed scrolls, and the first three articles (AI agents at work, taking M-Pesa payments safely, profit leaks in shop data).
 
 ## 7. Open questions for Zacc
+
+- **Cursors:** keep Thoth as the default on the records pages, or Wedjat everywhere? Keep the glint's gold (the cursor is the one gold element allowed beside the capstone)?
 
 - **KES price bands** for the estimator (`src/config/pricing.ts`, `price` per kind of project). Until then it shows timelines only.
 - **Budget choices** in the brief form are proposals (under 100,000; 100,000 to 300,000; 300,000 to 750,000; 750,000 to 2,000,000; over 2,000,000; not sure yet). Confirm or change.

@@ -20,6 +20,8 @@ interface Props {
 const { title, description = site.description, current = Astro.url.pathname, heroLogo = false, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: software, data and AI`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// The records (the Hall of Records, case studies and Writing) are Thoth's: his cursor is the default there
+const records = /^\/(work|writing)(\/|\.html|$)/.test(current);
 ---
 <!doctype html>
 <html lang="en">
@@ -53,7 +55,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
   </head>
-  <body>
+  <body data-cursor={records ? "thoth" : undefined}>
     <a class="skip" href="#main">Skip to content</a>
     <Header current={current} heroLogo={heroLogo} />
     <main id="main">
@@ -61,7 +63,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <Footer />
     <CrossSection current={current} />
-    <div class="eye-cursor" aria-hidden="true"></div>
+    <div class="glint" aria-hidden="true"></div>
     <script>
       import "../scripts/rosetta";
       import "../scripts/cursor";

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">03 — Ankh Circuit</title>
+  <desc id="desc">An ankh, the Egyptian symbol of life, reduced to a clean geometric mark with circuit terminals and gold signal points. Custom ZaccZee cursor; pointer hotspot is at 4,4.</desc>
+
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF1BF"/>
+      <stop offset="0.55" stop-color="#D9B04C"/>
+      <stop offset="1" stop-color="#9C7428"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F4EFE4"/>
+    </linearGradient>
+  </defs>
+  <!-- Dual outline keeps the cursor readable on both dark and light sections. -->
+  <path d="M4 4 L4 52 L17 39 L28 60 L38 55 L27 34 L51 34 Z"
+        fill="url(#body)" stroke="#9ED8C6" stroke-width="5.2"
+        stroke-linejoin="round"/>
+  <path d="M4 4 L4 52 L17 39 L28 60 L38 55 L27 34 L51 34 Z"
+        fill="none" stroke="#16403C" stroke-width="2.1"
+        stroke-linejoin="round"/>
+
+
+  <!-- Ankh loop -->
+  <path d="M21.4 9.8 C14.5 9.8 13 19.2 21.4 23.5 C29.8 19.2 28.3 9.8 21.4 9.8 Z"
+        fill="none" stroke="#1A6B5F" stroke-width="2.8"/>
+  <path d="M21.4 23.4 V34.2 M13.1 25.8 H29.7" stroke="#1A6B5F" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M21.4 29.7 V34.2" stroke="url(#gold)" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Tiny circuit terminals -->
+  <circle cx="13.1" cy="25.8" r="1.7" fill="url(#gold)"/>
+  <circle cx="29.7" cy="25.8" r="1.7" fill="url(#gold)"/>
+  <path d="M21.4 7.5 V5.8 M31.8 17.8 H35.5" stroke="#9ED8C6" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="21.4" cy="5.8" r="1.4" fill="url(#gold)"/>
+  <circle cx="35.5" cy="17.8" r="1.4" fill="url(#gold)"/>
+
+</svg>
