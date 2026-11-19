@@ -75,11 +75,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <Footer />
     <CrossSection current={current} />
-    <div class="glint" aria-hidden="true"></div>
     <script>
       import "../scripts/rosetta";
       import "../scripts/seeker";
-      import "../scripts/cursor";
       import "../scripts/modes";
       // The installable site: pages and files are kept for reading offline (see public/sw.js)
       if ("serviceWorker" in navigator && import.meta.env.PROD && location.protocol === "https:") {

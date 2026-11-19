@@ -1,5 +1,5 @@
-// How deep a seeker has gone into the Inner Pyramid. Each depth changes the cursor (global.css,
-// "The cursors"); public visitors stay at 0. Stage 4 means the code is broken: Thoth, and the glint.
+// How deep a seeker has gone into the Inner Pyramid; public visitors stay at 0. From stage 1, the first
+// code cracked, the pyramid cursor's capstone glows as a red sun (global.css, "The cursors").
 //
 // A chamber proves a depth by handing the page a key when it opens (scripts/seeker.ts, `reach`).
 // Only the hash of each key is kept here, so nobody can reach a stage by editing their browser's
