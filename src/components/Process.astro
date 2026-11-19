@@ -1,9 +1,11 @@
 ---
+// The same five phases as the How we work page, in short
 const steps = [
-  { t: "Talk", d: "A call to understand the problem, the people and what success looks like." },
-  { t: "Plan", d: "A written plan in phases, with a price agreed for each phase." },
-  { t: "Build", d: "A preview link at the end of every phase, so you see progress early." },
-  { t: "Hand over", d: "The code, the logins and a short handbook. It is all yours." },
+  { t: "Hear", d: "A call to understand the problem, the people and what success looks like." },
+  { t: "Outline", d: "A written plan in phases, with a price agreed for each phase." },
+  { t: "Raise", d: "A preview link at the end of every phase, so you see progress early." },
+  { t: "Unveil", d: "The system goes live with your data, and your staff are trained." },
+  { t: "Support", d: "The code, the logins and a short handbook. It is all yours." },
 ];
 ---
 <section class="section process" aria-labelledby="process-title">
@@ -21,7 +23,7 @@ const steps = [
 </section>
 
 <style>
-  .process__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .process__row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
   .process__row::before { content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 1px; background: var(--zz-line); }
   .process__row li { position: relative; padding: 0 24px 0 0; }
   .process__n { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--zz-abyss); border: 1px solid var(--zz-line); color: var(--zz-glow); font: 700 14px var(--zz-font-heading); }

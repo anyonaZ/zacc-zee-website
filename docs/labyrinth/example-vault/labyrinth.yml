@@ -1,0 +1,13 @@
+# The Inner Pyramid's settings. In your real vault (vault/labyrinth.yml, never committed) keep the
+# secret private: every chamber's key and address is made from it. Changing it moves every chamber
+# and resets every seeker's progress, so set it once.
+# This EXAMPLE secret is in the repository, so anyone who reads the repository could open the example
+# chambers. That is fine for placeholders; your real vault gets its own secret on its first seal.
+secret: 65af03adc14bfecba48060147cc6ff7e318778e20bdad353f9f33b1984292bd8
+
+# Words typed anywhere on the public site that open the Entrance (thresholds "the band" and "the scroll").
+# The band: the words of the glyph band between sections. The scroll: the first letters of the five
+# phase titles on How we work (Hear, Outline, Raise, Unveil, Support).
+words:
+  band: know thyself
+  scroll: horus

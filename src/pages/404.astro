@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 <Base title="Page not found" description="This page does not exist.">
   <section class="lost">
     <div class="wrap">
-      <p class="ann">404 · This passage has collapsed</p>
+      <p class="ann">404 · This passage has collapsed<button type="button" class="crack" data-threshold aria-label="A crack in the fallen stone"></button></p>
       <h1>We could not find that page.</h1>
       <p>It may have moved, or the link may be wrong. These will take you somewhere useful:</p>
       <div class="btns">
@@ -19,5 +19,8 @@ import Base from "../layouts/Base.astro";
   .lost { min-height: 80svh; padding: 180px 0 90px; background: radial-gradient(700px 500px at 30% 30%, rgba(22, 64, 60, 0.45), transparent 70%), #040b0a; }
   .lost h1 { font-size: clamp(36px, 5vw, 58px); color: var(--zz-verdigris); margin: 16px 0 18px; max-width: 760px; }
   .lost p { color: var(--zz-lichen); max-width: 560px; }
+  /* a crack in the fallen stone: the corridor goes on (a threshold, scripts/thresholds.ts) */
+  .crack { display: inline-block; width: 14px; height: 14px; margin-left: 10px; vertical-align: -2px; padding: 0; border: 0; background: linear-gradient(115deg, transparent 45%, rgba(158, 216, 198, 0.35) 47%, transparent 52%) no-repeat; cursor: var(--zz-cur-near); }
+  .crack:focus-visible { outline: 2px solid var(--zz-glow); outline-offset: 3px; }
   .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 </style>

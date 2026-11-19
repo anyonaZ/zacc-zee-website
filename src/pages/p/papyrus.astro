@@ -1,0 +1,150 @@
+---
+// The seeker's papyrus: what they have found in the Inner Pyramid, the map, and a restore code to
+// carry it to another browser. Everything is read from this browser's storage; nothing is sent.
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Your papyrus" description="What you have found, kept in this browser." noindex>
+  <section class="pp">
+    <div class="wrap pp__wrap">
+      <p class="ann">The seeker's papyrus</p>
+      <h1>Your papyrus</h1>
+      <p class="pp__lede">What you have found, kept in this browser only. Nothing here is sent anywhere.</p>
+
+      <p class="pp__blank" data-blank>Your papyrus is blank.</p>
+
+      <div data-full hidden>
+        <figure class="pp__map">
+          <svg data-map role="img" aria-label="A cross-section of the pyramid, with the chambers you have found lit"></svg>
+          <figcaption class="ann">North is on the left.</figcaption>
+        </figure>
+
+        <h2>Chambers found</h2>
+        <ol class="pp__list" data-list></ol>
+
+        <h2>Signs gathered</h2>
+        <p class="pp__signs" data-signs></p>
+
+        <h2>What you carry</h2>
+        <p data-carry></p>
+      </div>
+
+      <section class="pp__carry" aria-labelledby="carry-h">
+        <h2 id="carry-h">Carry it to another browser</h2>
+        <div data-has-code hidden>
+          <p>Your restore code holds every key you have found. Keep it to yourself.</p>
+          <button type="button" class="cart cart--line" data-show-code>Show my restore code</button>
+          <div data-code-box hidden>
+            <label for="pp-code" class="pp__label">Your restore code</label>
+            <textarea id="pp-code" rows="4" readonly data-code></textarea>
+            <button type="button" class="cart cart--line cart--small" data-copy>Copy it</button>
+          </div>
+        </div>
+        <form class="pp__restore" data-restore autocomplete="off">
+          <label for="pp-bring" class="pp__label">Bring a restore code</label>
+          <textarea id="pp-bring" rows="3" spellcheck="false" required></textarea>
+          <button type="submit" class="cart cart--line">Restore</button>
+          <p class="pp__msg" role="status" aria-live="polite" data-msg></p>
+        </form>
+        <div data-burn-box hidden>
+          <button type="button" class="pp__burn" data-burn>Burn this papyrus</button>
+          <p class="pp__msg" role="status" aria-live="polite" data-burn-msg></p>
+        </div>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { read, restore, restoreCode, burn, signs, order } from "../../scripts/papyrus";
+  import { drawMap } from "../../scripts/map";
+
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const TOOLS: Record<string, string> = { torch: "a torch", scanner: "a scanner", rod: "a measuring rod" };
+
+  function show(): void {
+    const p = read();
+    const found = Object.entries(p.found).filter(([, f]) => f.name).sort(([, a], [, b]) => order(a.number) - order(b.number));
+    $("[data-blank]").hidden = found.length > 0;
+    $("[data-full]").hidden = found.length === 0;
+    $("[data-has-code]").hidden = found.length === 0;
+    $("[data-burn-box]").hidden = found.length === 0;
+    if (!found.length) return;
+    drawMap($<HTMLElement>("[data-map]") as unknown as SVGSVGElement, p);
+    $("[data-list]").replaceChildren(...found.map(([slug, f]) => {
+      const li = document.createElement("li");
+      const a = Object.assign(document.createElement("a"), { href: `/p/${slug}`, textContent: f.name });
+      const meta = Object.assign(document.createElement("span"), { className: "pp__meta", textContent: `${f.number ? `${f.number} · ` : ""}found ${new Date(f.at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}` });
+      li.append(a, " ", meta);
+      if (f.sign) li.append(Object.assign(document.createElement("span"), { className: "glyphs pp__sign", textContent: f.sign, ariaHidden: "true" }));
+      return li;
+    }));
+    const s = signs(p);
+    $("[data-signs]").innerHTML = "";
+    $("[data-signs]").append(s.length ? Object.assign(document.createElement("span"), { className: "glyphs", textContent: s.join(" "), ariaHidden: "true" }) : "None yet.", s.length ? Object.assign(document.createElement("span"), { className: "sr-only", textContent: `${s.length} signs` }) : "");
+    const carry = p.gives.map((g) => TOOLS[g]).filter(Boolean);
+    $("[data-carry]").textContent = carry.length ? `You carry ${carry.join(", ").replace(/, ([^,]*)$/, " and $1")}.` : "Nothing yet.";
+  }
+
+  $("[data-show-code]").addEventListener("click", () => {
+    $<HTMLTextAreaElement>("[data-code]").value = restoreCode();
+    $("[data-code-box]").hidden = false;
+    $<HTMLTextAreaElement>("[data-code]").select();
+  });
+  $("[data-copy]").addEventListener("click", async () => {
+    const code = $<HTMLTextAreaElement>("[data-code]");
+    try { await navigator.clipboard.writeText(code.value); $("[data-copy]").textContent = "Copied"; } catch { code.select(); }
+  });
+  $<HTMLFormElement>("[data-restore]").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const box = $<HTMLTextAreaElement>("#pp-bring");
+    const ok = restore(box.value);
+    $("[data-msg]").textContent = ok ? "Restored. Your papyrus now holds what the code carried." : "That is not a restore code.";
+    if (ok) { box.value = ""; show(); }
+  });
+  let armed = false;
+  $("[data-burn]").addEventListener("click", () => {
+    if (!armed) {
+      armed = true;
+      $("[data-burn]").textContent = "Burn it: press again to forget everything here";
+      $("[data-burn-msg]").textContent = "Every key in this papyrus will be gone from this browser. Copy your restore code first if you want to keep them.";
+      return;
+    }
+    burn();
+    location.reload();
+  });
+  show();
+</script>
+
+<style>
+  .pp { min-height: 100svh; padding: 140px 0 120px; background: radial-gradient(700px 520px at 50% 20%, rgba(22, 64, 60, 0.4), transparent 70%), var(--zz-deep); }
+  .pp__wrap { max-width: 860px; }
+  [hidden] { display: none !important; }
+  h1 { font-size: clamp(36px, 5vw, 58px); color: var(--zz-verdigris); margin: 14px 0 14px; }
+  h2 { font-size: 22px; color: var(--zz-verdigris); margin: 44px 0 14px; }
+  .pp__lede, .pp__blank { color: var(--zz-lichen); }
+  .pp__blank { margin-top: 40px; font-style: italic; }
+  .pp__map { margin: 40px 0 0; padding: 20px; border-radius: 18px; border: 1px solid var(--zz-line-faint); background: rgba(10, 26, 25, 0.6); }
+  .pp__map svg { width: 100%; height: auto; }
+  .pp__map figcaption { margin-top: 8px; }
+  .pp__map :global(.map__ground) { stroke: var(--zz-line); stroke-width: 1; fill: none; stroke-dasharray: 2 5; }
+  .pp__map :global(.map__face) { stroke: var(--zz-line); stroke-width: 1.4; fill: rgba(158, 216, 198, 0.03); }
+  .pp__map :global(.map__passage) { stroke: rgba(158, 216, 198, 0.2); stroke-width: 1.4; fill: none; }
+  .pp__map :global(.map__room) { fill: rgba(158, 216, 198, 0.06); stroke: rgba(158, 216, 198, 0.22); stroke-width: 1; }
+  .pp__map :global(.map__room.is-found) { fill: rgba(184, 240, 222, 0.35); stroke: var(--zz-glow); }
+  .pp__map :global(.map__room.is-void) { fill: none; stroke: var(--zz-glow); stroke-dasharray: 3 3; }
+  .pp__map :global(.map__hit) { fill: transparent; stroke: none; }
+  .pp__map :global(.map__label) { fill: var(--zz-mist); font: 600 11px var(--zz-font-heading); letter-spacing: 0.06em; }
+  .pp__map :global(a) { cursor: var(--zz-cur-link); }
+  .pp__list { padding-left: 22px; }
+  .pp__list :global(li) { margin: 8px 0; }
+  .pp__list :global(a) { color: var(--zz-verdigris); }
+  .pp__list :global(.pp__meta) { color: var(--zz-lichen); font-size: 14px; }
+  .pp__list :global(.pp__sign) { margin-left: 10px; color: var(--zz-verdigris); }
+  .pp__signs { font-size: 30px; color: var(--zz-verdigris); letter-spacing: 0.1em; }
+  .pp__carry { margin-top: 60px; padding-top: 10px; border-top: 1px solid var(--zz-line-faint); }
+  .pp__label { display: block; margin: 22px 0 10px; font: 500 11px var(--zz-font-heading); letter-spacing: 0.22em; text-transform: uppercase; color: var(--zz-ann); }
+  textarea { width: 100%; font: 14px ui-monospace, Menlo, Consolas, monospace; color: var(--zz-papyrus); background: var(--zz-field); border: 1px solid var(--zz-edge); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; word-break: break-all; cursor: var(--zz-cur-text); }
+  textarea:focus { outline: 2px solid var(--zz-glow); border-color: transparent; }
+  .pp__msg { min-height: 1.6em; margin: 12px 0 0; color: var(--zz-lichen); }
+  .pp__burn { margin-top: 36px; background: transparent; border: 0; padding: 0; color: var(--zz-lichen); text-decoration: underline; font: inherit; cursor: var(--zz-cur-link); }
+</style>

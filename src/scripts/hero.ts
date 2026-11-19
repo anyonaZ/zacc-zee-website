@@ -47,6 +47,15 @@ export function startHero(): void {
   let size = 20;
   let goldAt = performance.now() + 20000;
 
+  // A column falling in gold is a threshold: clicked while it falls, it opens the Inner Pyramid
+  hero.addEventListener("click", (e) => {
+    if ((e.target as Element).closest("a, button, input, label")) return;
+    const r = rainCanvas.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top, lineH = size * 1.2;
+    const hit = columns.find((c) => c.gold && Math.abs(x - (c.x + size / 2)) < size && y > c.y - lineH && y < c.y + c.name.length * lineH + lineH);
+    if (hit) window.dispatchEvent(new Event("zz-threshold"));
+  });
+
   // The lamp: eased towards the pointer so it moves like something carried, not a cursor.
   const lampEl = hero.querySelector<HTMLElement>("[data-lamp]");
   const lamp = { x: 0, y: 0, tx: 0, ty: 0, on: false, glow: 0, offX: 0, offY: 0 };
@@ -167,7 +176,7 @@ export function startHero(): void {
   function step(dt: number, now: number): void {
     const h = rainCanvas!.clientHeight;
     const lineH = size * 1.2;
-    // now and then one column falls in gold (in phase 5 it becomes a threshold)
+    // now and then one column falls in gold: a threshold into the Inner Pyramid while it falls
     if (now > goldAt) {
       const c = columns[Math.floor(Math.random() * columns.length)];
       if (c) { c.gold = true; c.y = -c.name.length * lineH; }

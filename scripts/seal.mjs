@@ -1,4 +1,6 @@
-// npm run seal: seal every scroll in vault/scrolls (ignored by Git) into src/content/scrolls.
+// npm run seal: seal every scroll in vault/scrolls (ignored by Git) into src/content/scrolls, then
+// every chamber in vault/chambers (scripts/seal-chambers.mjs; guide: docs/labyrinth/README.md).
+// npm run seal -- --example: seal only the example chambers in docs/labyrinth/example-vault.
 //
 // A scroll is a Markdown file with a front matter block:
 //   ---
@@ -21,6 +23,8 @@ import { webcrypto as crypto, createHash } from "node:crypto";
 import { join, basename } from "node:path";
 import { parse as parseYaml } from "yaml";
 import { marked } from "marked";
+import { normalize } from "./seal-common.mjs";
+import { sealChambers } from "./seal-chambers.mjs";
 
 const VAULT = "vault/scrolls";
 const OUT = "src/content/scrolls";
@@ -32,10 +36,6 @@ const BY_LETTER = {
 const SCROLL = "𓏛";
 const SMALL = new Set(["a", "an", "and", "the", "to", "of", "in", "on", "for", "with", "your", "you", "is", "it", "how", "why", "what", "my", "our", "we", "i", "at", "by", "or"]);
 
-/** The answer as typed, made forgiving: same rules as normalize() in src/scripts/unseal.ts */
-export function normalize(answer) {
-  return answer.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-}
 
 const spell = (w) => [...w.toLowerCase()].map((c) => BY_LETTER[c] ?? "").join("");
 const signWords = (title) => {
@@ -74,6 +74,10 @@ function split(source, file) {
 }
 
 const prune = process.argv.includes("--prune");
+if (process.argv.includes("--example")) {
+  try { await sealChambers({ example: true }); process.exit(0); }
+  catch (err) { console.error(String(err.message ?? err)); process.exit(1); }
+}
 await mkdir(VAULT, { recursive: true });
 await mkdir(OUT, { recursive: true });
 const files = (await readdir(VAULT)).filter((f) => f.endsWith(".md"));
@@ -115,4 +119,6 @@ for (const f of (await readdir(OUT)).filter((x) => x.endsWith(".json") && !made.
   if (prune && (stillHere || files.length)) { await unlink(join(OUT, f)); console.log(`removed old ${f}`); }
   else console.log(`note: ${OUT}/${f} has no matching scroll in the vault${stillHere ? " (an older seal of a scroll you changed)" : ""}; run with --prune to remove it`);
 }
+// Chambers come after scrolls: a hidden scroll travels inside the chamber that shelves it
+try { await sealChambers(); } catch (err) { problems++; console.error(String(err.message ?? err)); }
 process.exit(problems ? 1 : 0);

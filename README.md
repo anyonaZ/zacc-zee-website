@@ -26,7 +26,8 @@ Other commands:
 | `npm run build` | Builds the site into `dist/` |
 | `npm run preview` | Serves the built site |
 | `npm run check` | Type and template checks (site and form back end) |
-| `npm run seal` | Seals the scrolls in `vault/scrolls/` into `src/content/scrolls/` (see HANDOFF.md) |
+| `npm run seal` | Seals the scrolls in `vault/scrolls/` and the chambers in `vault/chambers/` (see `docs/labyrinth/README.md`) |
+| `npm run seal -- --example` | Seals the example chambers in `docs/labyrinth/example-vault/` |
 | `npm run db:local` | Creates the leads database on your laptop (once) |
 | `npm run dev:functions` | Builds the site and runs it with the form back end at http://localhost:8788 |
 | `BRAND_DIR=/path npm run brand` | Uses a brand repository somewhere else |

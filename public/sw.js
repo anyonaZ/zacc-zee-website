@@ -3,7 +3,7 @@
 // is shown when the signal drops, and /offline when a page was never opened.
 // Built files (/_astro/, fonts, brand, images): cache first, since their names change
 // whenever their content does. Form posts and other sites are never touched.
-const VERSION = "zz-v4"; // bumped when cached files change in place (the pyramid cursors, 19 Nov)
+const VERSION = "zz-v5"; // bumped when cached files change in place (the glyph font, for the Inner Pyramid, 19 Nov)
 const PAGES = `${VERSION}-pages`;
 const FILES = `${VERSION}-files`;
 const PRECACHE = ["/", "/offline", "/manifest.webmanifest", "/brand/icons/icon-192.png", "/fonts/zz-glyphs.woff2"];

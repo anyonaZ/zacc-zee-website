@@ -4,7 +4,8 @@
 
    Most of the page follows from remapping the web tones below. A few places stay dark on
    purpose ("dark islands"): the home hero and its rain, the stone records of the Hall,
-   the case-study headers, the call-to-action bands, the menu and the footer. Brand rule:
+   the case-study headers, the call-to-action bands, the menu and the footer, and everything inside
+   the Inner Pyramid (its chambers, the papyrus, the false door): no daylight reaches in there. Brand rule:
    logos are never recoloured, and dark logos only ever sit on dark ground. */
 
 html[data-theme="daylight"] {
@@ -28,8 +29,8 @@ html[data-theme="daylight"] {
 }
 
 /* Dark islands: the original tones come back inside them */
-html[data-theme="daylight"] body:has(.hero, .case__hero, .lost) .top,
-html[data-theme="daylight"] :is(.hero, .hall, .hall-full, .case__hero, .case__next, .cta, .estimate, .next, .foot, .xsec, .lost, .seam, .rail, .bar, .art__next, .sc) {
+html[data-theme="daylight"] body:has(.hero, .case__hero, .lost, .ch, .pp, .false) .top,
+html[data-theme="daylight"] :is(.hero, .hall, .hall-full, .case__hero, .case__next, .cta, .estimate, .next, .foot, .xsec, .lost, .seam, .rail, .bar, .art__next, .sc, .ch, .pp, .false) {
   color-scheme: dark;
   --zz-abyss: #071312;
   --zz-temple-night: #0c1f1e;
@@ -71,8 +72,8 @@ html[data-theme="daylight"] :focus-visible { outline-color: #1a6b5f; }
 
 /* The header: dark over a dark island (home hero, case-study header, 404); on papyrus
    elsewhere, where the light logo (made for light backgrounds) replaces the dark one. */
-html[data-theme="daylight"] body:not(:has(.hero, .case__hero, .lost)) .top__logo--dark { display: none; }
-html[data-theme="daylight"] body:not(:has(.hero, .case__hero, .lost)) .top__logo--light { display: block; }
+html[data-theme="daylight"] body:not(:has(.hero, .case__hero, .lost, .ch, .pp, .false)) .top__logo--dark { display: none; }
+html[data-theme="daylight"] body:not(:has(.hero, .case__hero, .lost, .ch, .pp, .false)) .top__logo--light { display: block; }
 
 
 /* The menu rail floats over light and dark sections alike: give it its own dark ground */

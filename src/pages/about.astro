@@ -78,6 +78,7 @@ const principles = [
         </ul>
       </div>
     </div>
+    <span class="hairline" data-threshold aria-hidden="true"></span>
   </section>
 
   <section class="section principles course" aria-labelledby="principles-title">
@@ -94,7 +95,10 @@ const principles = [
 </Base>
 
 <style>
-  .story { background: var(--zz-temple-night); }
+  .story { position: relative; background: var(--zz-temple-night); }
+  /* a single hairline, easy to miss: a threshold into the Inner Pyramid (scripts/thresholds.ts) */
+  .hairline { position: absolute; left: 50%; bottom: 46px; width: 140px; height: 1px; margin-left: -70px; background: rgba(158, 216, 198, 0.14); }
+  .hairline::before { content: ""; position: absolute; inset: -3px 0; }
   .story__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; align-items: start; }
   .story h2 { font-size: clamp(30px, 4vw, 44px); color: var(--zz-verdigris); margin: 14px 0 8px; }
   .story__role { color: var(--zz-glow); font-weight: 600; }

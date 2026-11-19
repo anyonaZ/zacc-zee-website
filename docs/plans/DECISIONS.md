@@ -2,6 +2,22 @@
 
 The record of what Zacc approved, changed or turned down. Newest first. The plan PDFs in this folder are the detail; this file says which parts of them stand.
 
+## 20 November 2026: the Inner Pyramid stays out of search engines
+
+- Zacc: the pyramid's pages must not be crawlable. `robots.txt` forbids `/p/` and `/sanctum`; the pages also send `noindex, nofollow` (HTML and `X-Robots-Tag`), and stay out of the sitemap.
+
+## 19 November 2026: the Inner Pyramid, part A (built for review)
+
+Zacc asked to proceed to phase 5. Choices made while building, for Zacc to confirm or change:
+
+- **Two parts.** Part A is the walkable pyramid: sealing, chambers, doors, papyrus, map and thresholds. Part B is the instruments of the sky: the living sky over Giza, the seked rod and hidden pixels. The lights of other seekers, the collective door (3 seekers) and the muon game stay in phase 7, since they need a server.
+- **Every chamber is encrypted, and the vault's secret makes every key and address.** Only the Entrance is open to anyone who finds a threshold. Doors that open to an action (stillness, compass, a held note, night, the mark outside the box, the scanner) are honest gates, not locks; the guide says so.
+- **Hints come from Zacc, not from AI.** The eye shows the hints written for each chamber, one at a time (the AI Guardian stays off, as decided on 17 November).
+- **The example pyramid ships with placeholder words**, shown only on the dev server and in the preview. The live site has no chambers until Zacc seals his own.
+- **How we work's phases were renamed** Hear, Outline, Raise, Unveil, Support, so they spell the scroll threshold's word (plan v1, "The scroll"). The home page shows the same five.
+- **No daylight inside the pyramid:** chambers stay dark in Daylight mode.
+- **Doors that need a phone or a microphone also open with a word**, so nobody is shut out by their device or their voice.
+
 ## 19 November 2026: the pyramid cursor
 
 - **The cursor is a pyramid** whose apex is the pointer's tip, crowned with a glowing gold capstone. Over a clickable link the capstone lifts off on a band of light, with rays.

@@ -22,7 +22,7 @@ const zzCode = {
 };
 
 // Pages kept out of the sitemap: sealed scrolls, thank-you and offline pages, and anything private
-const PRIVATE = /\/(writing\/scroll\/|start\/thanks|offline|404)/;
+const PRIVATE = /\/(writing\/scroll\/|start\/thanks|offline|404|p\/|sanctum)/;
 
 export default defineConfig({
   // Replace with the real domain once it is bought (see HANDOFF.md).

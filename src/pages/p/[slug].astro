@@ -1,0 +1,160 @@
+---
+// A chamber of the Inner Pyramid. The page carries only the sealed chamber; the seeker's papyrus
+// holds its key (only the Entrance carries its own). Nothing here says which chamber it is.
+import Base from "../../layouts/Base.astro";
+import { chambers, type Chamber } from "../../lib/labyrinth";
+import { articles, glimpsed, shortDate } from "../../lib/writing";
+
+export async function getStaticPaths() {
+  return (await chambers()).map((c) => ({ params: { slug: c.id }, props: { chamber: c } }));
+}
+interface Props { chamber: Chamber }
+const { chamber } = Astro.props;
+// For a chamber that lists the newest finds: the newest public writing, which is no secret
+const newest = [
+  ...(await articles()).slice(0, 3).map((a) => ({ title: a.data.title, href: `/writing/${a.id}`, date: shortDate(a.data.date), t: a.data.date.getTime() })),
+  ...(await glimpsed()).slice(0, 2).map((s) => ({ title: `A sealed scroll ${s.data.glyphs}`, href: `/writing/scroll/${s.id}`, date: shortDate(s.data.date), t: s.data.date.getTime() })),
+].sort((a, b) => b.t - a.t).slice(0, 4).map(({ t, ...rest }) => rest);
+---
+<Base title="A chamber" description="A chamber of the Inner Pyramid." noindex>
+  <section class="ch" data-chamber={chamber.id}>
+    <div class="wrap ch__wrap">
+      <nav class="ch__tools" aria-label="The seeker's tools" data-tools hidden>
+        <a href="/p/papyrus" class="ch__tool"><span class="glyphs" aria-hidden="true">𓏛</span><span>Papyrus and map</span></a>
+        <button type="button" class="ch__tool" data-torch hidden aria-pressed="false">Raise the torch</button>
+        <button type="button" class="ch__tool" data-scanner hidden aria-pressed="false"><span>Scanner</span></button>
+        <button type="button" class="ch__tool" data-eye hidden><span class="glyphs" aria-hidden="true">𓁹</span><span>Ask the eye</span></button>
+      </nav>
+
+      <div class="ch__sealed" data-sealed hidden>
+        <p class="ch__door-glyph glyphs" aria-hidden="true">𓉐</p>
+        <h1>A sealed chamber</h1>
+        <p>Its door is closed to this browser. Chambers open to those who found the way in.</p>
+        <p data-moved hidden>This browser once held its key, but the chamber has been sealed again since. Find your way back in.</p>
+        <p>Found it on another device? Bring your restore code to <a href="/p/papyrus">your papyrus</a>.</p>
+        <noscript><p>Chambers open only in a browser with JavaScript.</p></noscript>
+      </div>
+
+      <article class="ch__open" data-open hidden tabindex="-1">
+        <div class="ch__lit" data-lit>
+          <header class="ch__head">
+            <p class="ann" data-num></p>
+            <h1 data-name></h1>
+            <p class="ch__purpose" data-purpose></p>
+          </header>
+          <div class="ch__text" data-text></div>
+          <div data-layers></div>
+        </div>
+        <p class="ch__sign" data-sign></p>
+        <div class="ch__gifts" data-gifts></div>
+        <ol class="ch__hints" data-hints hidden aria-label="What the eye said"></ol>
+        <div data-extras></div>
+        <section class="ch__doors" data-doors aria-label="Ways on"></section>
+      </article>
+      <p class="sr-only" role="status" aria-live="polite" data-live></p>
+    </div>
+  </section>
+  <script type="application/json" id="chamber-seal" set:html={JSON.stringify({ seal: chamber.data.seal, ...(chamber.data.entrance ? { entrance: chamber.data.entrance } : {}) })} />
+  <script type="application/json" id="chamber-newest" set:html={JSON.stringify(newest)} />
+</Base>
+
+<script>
+  import "../../scripts/chamber";
+</script>
+
+<style>
+  .ch { min-height: 100svh; padding: 130px 0 120px; background: radial-gradient(700px 520px at 50% 22%, rgba(22, 64, 60, 0.42), transparent 70%), var(--zz-deep); }
+  .ch__wrap { position: relative; max-width: 860px; }
+  [hidden] { display: none !important; }
+
+  .ch__tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px; }
+  .ch__tool { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--zz-line); background: transparent; color: var(--zz-verdigris); font: 500 13px var(--zz-font-heading); letter-spacing: 0.06em; text-decoration: none; cursor: var(--zz-cur-link); }
+  .ch__tool:hover { background: rgba(158, 216, 198, 0.08); }
+  .ch__tool[aria-pressed="true"] { background: rgba(184, 240, 222, 0.14); border-color: var(--zz-glow); }
+  .ch__tool:disabled { opacity: 0.55; cursor: var(--zz-cur-no); }
+  .ch__tool .glyphs { font-size: 17px; }
+
+  .ch__sealed { display: grid; justify-items: center; text-align: center; padding: 60px 0; }
+  .ch__sealed h1 { font-size: clamp(30px, 4.5vw, 46px); color: var(--zz-verdigris); margin: 24px 0 16px; }
+  .ch__sealed p { color: var(--zz-lichen); max-width: 520px; }
+  .ch__sealed a { color: var(--zz-verdigris); }
+  .ch__door-glyph { font-size: 64px; color: rgba(158, 216, 198, 0.5); margin: 0; }
+
+  .ch__open:focus { outline: none; }
+  .ch__head h1 { font-size: clamp(34px, 5vw, 56px); color: var(--zz-verdigris); margin: 12px 0 14px; }
+  .ch__purpose { font-style: italic; color: var(--zz-lichen); font-size: 19px; margin-bottom: 36px; }
+  .ch__text, .ch__lit :global(.ch__layer) { font-size: 18.5px; line-height: 1.75; color: var(--zz-papyrus); }
+  .ch__lit :global(.ch__layer) { margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--zz-line-faint); }
+  .ch__lit :global(.ch__layer:focus) { outline: none; }
+  .ch__text :global(h2), .ch__lit :global(.ch__layer h2) { font-size: 25px; color: var(--zz-verdigris); margin: 34px 0 12px; }
+  .ch__text :global(a) { color: var(--zz-verdigris); }
+  .ch__text :global(em) { color: var(--zz-mist); }
+
+  /* the torch: only the words near its light can be read; the rest stay as dim stone */
+  .ch__lit.is-dark {
+    --tx: 50%; --ty: 120px;
+    -webkit-mask-image: radial-gradient(circle var(--torch, 210px) at var(--tx) var(--ty), #000 40%, rgba(0, 0, 0, 0.12) 100%);
+    mask-image: radial-gradient(circle var(--torch, 210px) at var(--tx) var(--ty), #000 40%, rgba(0, 0, 0, 0.12) 100%);
+    animation: flicker 3.2s ease-in-out infinite;
+  }
+  @property --torch { syntax: "<length>"; inherits: false; initial-value: 210px; }
+  @keyframes flicker { 0%, 100% { --torch: 210px; } 37% { --torch: 198px; } 61% { --torch: 218px; } 83% { --torch: 204px; } }
+  @media (prefers-reduced-motion: reduce) { .ch__lit.is-dark { animation: none; } }
+
+  .ch__sign { display: flex; align-items: center; gap: 16px; margin: 40px 0 0; color: var(--zz-lichen); }
+  .ch__sign :global(.glyphs) { font-size: 40px; color: var(--zz-verdigris); }
+  .ch__gifts :global(p) { margin: 22px 0 0; padding: 14px 18px; border-left: 2px solid var(--zz-glow); color: var(--zz-mist); background: rgba(184, 240, 222, 0.05); }
+  .ch__hints { margin: 34px 0 0; padding: 18px 22px 18px 40px; border-radius: 14px; background: var(--zz-well); border: 1px solid var(--zz-line-faint); color: var(--zz-mist); }
+  .ch__hints :global(li) { margin: 6px 0; }
+  .ch__hints :global(li:focus) { outline: none; }
+
+  .ch :global(.ch__panel) { margin-top: 46px; padding: 30px 32px; border-radius: 18px; border: 1px solid var(--zz-line-faint); background: rgba(10, 26, 25, 0.6); }
+  .ch :global(.ch__panel h2), .ch :global(.ch__door h2) { font-size: 22px; color: var(--zz-verdigris); margin: 0 0 14px; }
+  .ch :global(.ch__note) { color: var(--zz-lichen); font-size: 15px; }
+  .ch :global(.ch__field) { margin: 16px 0; }
+  .ch :global(.ch__field label), .ch :global(.ch__form > label) { display: block; font: 500 11px var(--zz-font-heading); letter-spacing: 0.22em; text-transform: uppercase; color: var(--zz-ann); margin-bottom: 10px; }
+  .ch :global(input), .ch :global(textarea) { width: 100%; font: 17px var(--zz-font-body); color: var(--zz-papyrus); background: var(--zz-field); border: 1px solid var(--zz-edge); border-radius: 12px; padding: 13px 14px; cursor: var(--zz-cur-text); }
+  .ch :global(textarea) { resize: vertical; }
+  .ch :global(input:focus), .ch :global(textarea:focus) { outline: 2px solid var(--zz-glow); border-color: transparent; }
+  .ch :global(.ch__row) { display: flex; gap: 12px; }
+  .ch :global(.ch__row input) { flex: 1; min-width: 0; }
+  .ch :global(.ch__msg) { min-height: 1.6em; margin: 12px 0 0; color: var(--zz-lichen); }
+  .ch :global(.ch__form[aria-busy="true"]) { cursor: var(--zz-cur-busy); }
+  .ch :global(.ch__mirror dd), .ch :global(.ch__coffer dd) { margin: 4px 0 16px; color: var(--zz-mist); font-style: italic; }
+  .ch :global(.ch__coffer dt) { color: var(--zz-lichen); }
+  .ch :global(.ch__cartouche) { font-size: 40px; text-align: center; color: var(--zz-verdigris); margin: 0 0 10px; min-height: 1.4em; }
+  .ch :global(.ch__scroll) { padding: 18px 0; border-top: 1px solid var(--zz-line-faint); }
+  .ch :global(.ch__scroll-title) { font-size: 24px; letter-spacing: 0.18em; color: rgba(158, 216, 198, 0.7); }
+  .ch :global(.ch__scroll-text) { margin-top: 20px; padding: 36px 40px; border-radius: 8px; background: var(--zz-papyrus); color: var(--zz-ink); line-height: 1.7; }
+  .ch :global(.ch__scroll-text h1) { font-size: 30px; color: var(--zz-deep-patina); margin-bottom: 18px; }
+  .ch :global(.ch__newest) { margin: 0; padding-left: 20px; }
+  .ch :global(.ch__newest a) { color: var(--zz-verdigris); }
+  .ch :global(.ch__pit) { margin-top: 40px; }
+  .ch :global(.ch__pit a) { color: var(--zz-lichen); }
+
+  /* the doors out */
+  .ch__doors { display: grid; gap: 22px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--zz-line-faint); }
+  .ch :global(.ch__door) { padding: 26px 28px; border-radius: 18px; border: 1px solid var(--zz-line); background: rgba(10, 26, 25, 0.55); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .ch :global(.ch__door.is-opening) { opacity: 0; transform: scale(0.97); }
+  .ch :global(.ch__door > .cart) { margin-top: 6px; }
+  .ch :global(.ch__sign-input) { font-size: 28px; letter-spacing: 0.14em; }
+  .ch :global(.ch__palette) { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .ch :global(.ch__palette button), .ch :global(.ch__clear) { min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--zz-line-faint); background: var(--zz-well); color: var(--zz-verdigris); font-size: 22px; cursor: var(--zz-cur-link); }
+  .ch :global(.ch__clear) { margin-top: 8px; padding: 0 14px; font: 500 13px var(--zz-font-heading); }
+  .ch :global(.ch__palette button:hover) { background: rgba(158, 216, 198, 0.1); }
+  .ch :global(.ch__still) { --still: 0; }
+  .ch :global(.ch__feather) { font-size: 48px; margin: 6px 0; color: var(--zz-verdigris); opacity: calc(0.18 + var(--still) * 0.82); transform: translateY(calc((1 - var(--still)) * -10px)); }
+  .ch :global(.ch__outside) { position: relative; }
+  .ch :global(.ch__box) { padding: 26px 28px; border: 2px solid var(--zz-line); border-radius: 4px; background: rgba(10, 26, 25, 0.55); }
+  .ch :global(.ch__mark) { position: absolute; right: -54px; bottom: -6px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: rgba(158, 216, 198, 0.32); font-size: 22px; cursor: var(--zz-cur-near); border-radius: 50%; }
+  .ch :global(.ch__mark:hover), .ch :global(.ch__mark:focus-visible) { color: var(--zz-glow); cursor: var(--zz-cur-link); }
+  @media (max-width: 1000px) { .ch :global(.ch__mark) { right: 6px; bottom: -52px; } .ch :global(.ch__outside) { margin-bottom: 56px; } }
+
+  /* the scanner: hidden doors show as glowing outlines */
+  .ch :global([data-scan-only]) { display: none; }
+  :global(html[data-scan="on"]) .ch :global([data-scan-only]) { display: block; }
+  :global(html[data-scan="on"]) .ch :global([data-door]) { outline: 1px dashed var(--zz-glow); outline-offset: 6px; box-shadow: 0 0 26px -6px rgba(184, 240, 222, 0.6); }
+  :global(html[data-scan="on"]) .ch { background-image: repeating-linear-gradient(0deg, rgba(184, 240, 222, 0.035) 0 1px, transparent 1px 4px), radial-gradient(700px 520px at 50% 22%, rgba(22, 64, 60, 0.42), transparent 70%); }
+
+  @media (max-width: 600px) { .ch :global(.ch__row) { flex-direction: column; } .ch :global(.ch__panel), .ch :global(.ch__door) { padding: 22px 20px; } .ch :global(.ch__scroll-text) { padding: 26px 22px; } }
+</style>
