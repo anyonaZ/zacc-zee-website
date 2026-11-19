@@ -2,6 +2,25 @@
 
 The record of what Zacc approved, changed or turned down. Newest first. The plan PDFs in this folder are the detail; this file says which parts of them stand.
 
+## 20 November 2026: Seshat, our own web technology (plan v1 approved)
+
+Plan: [2026-11-20_seshat-plan-v1.pdf](2026-11-20_seshat-plan-v1.pdf). Zacc's answers to its twelfth section:
+
+1. **The plan is approved.**
+2. **The names stay:** Seshat (the technology), the Reckoner (time and sky), Medu (the language), tablets (sealed files), the Spark (the threshold runner), the Lamp (the engine).
+3. **Rust.**
+4. **Repository:** `anyonaZ/seshat-tech` (private), separate from this one.
+5. **Wait for Seshat:** the site launches with the Inner Pyramid already on Seshat (not "launch first").
+6. **All four time doors:** the full moon, the added days (Pagume), the star and the moon (Borana), Sirius returns.
+7. **The Borana reckoning is included,** credited plainly, with no claims beyond the scholarship.
+8. **A foundation deposit in every build,** openable from the deepest chamber.
+9. **Part B of the Inner Pyramid waits** for the Lamp (S5) instead of being built in JavaScript now.
+10. **The Lamp keeps the look the chambers already have** (dark stone, the torch, Verdigris type), so no separate mock-up is needed.
+
+Also from Zacc: Seshat must be **adaptable to any project, robust, lightweight, more powerful than the usual tools, and private** ("very crucial"). These are written into `PRINCIPLES.md` and `PRIVACY.md` in `anyonaZ/seshat-tech`.
+
+Earlier the same day: the chambers need no screen-reader copy, and a determined expert who takes Seshat apart counts as the keen eye. Plan PDFs follow the brand guide in `anyonaZ/zacc-zee-brand`.
+
 ## 20 November 2026: the Ethiopian calendar and an exact moon
 
 - Zacc: information meant for the public uses the Gregorian calendar (article dates, work periods, certificates, the privacy notice, the copyright year), but the site's own calendar is the Ethiopian one, kept low-key: today's date under the footer moon, a small Ethiopian line under each article's date, and every date inside the Inner Pyramid. (Replaces a first version, the same day, that showed all dates in the Ethiopian calendar.)

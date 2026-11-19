@@ -24,7 +24,9 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
 - **Leads are saved before they are emailed**, so a failed email or a used-up free email allowance never loses a brief.
 - **Work happens on branches with a pull request for Zacc to merge.** Keep this file current in every PR.
 
-## 3. State (19 November 2026)
+## 3. State (20 November 2026)
+
+- **Seshat, our own web technology** (plan approved 20 November; `docs/plans/2026-11-20_seshat-plan-v1.pdf`, decisions in `DECISIONS.md`). It is built in its own private repository, `anyonaZ/seshat-tech`, and brought into this site by branches here (`seshat-tablets`, `seshat-spark`, `seshat-lamp`, `seshat-sky`). **S1, the Reckoner** (time and sky: calendars, the Moon, the Sun, 1,630 stars, risings, Sirius's return, the Borana reading) is built and tested in `seshat-tech` PR #1. The Inner Pyramid's Part B waits for the Lamp (S5), and **the site launches with the pyramid on Seshat** (Zacc's choice). Read `seshat-tech/HANDOFF.md` for its state.
 
 - Plans approved; see `DECISIONS.md` (latest answers: domain in budget, paid features built but off, first three articles chosen, shared door needs 3 seekers, CRM shown without Switchlink's identity).
 - `main`: plans, mock-ups, screenshots, **phase 1** (PR #1: Astro site, brand sync, home page with the pyramid hero, cross-section menu, eye cursor, footer moon) and **phase 2** (PR #2: the Hall of Records, eight case studies as a content collection, portcullis page transitions).
@@ -140,15 +142,16 @@ Run it: see the README (`npm install`, `npm run brand`, `npm run dev`).
 | 2. Work | Hall of Records page, case-study template, eight case studies with screenshots, portcullis transitions | Done (PR #2, merged) |
 | 3. Selling pages | Services, AI for business, How we work, About, Privacy, Start a project + form back end; estimator, AI readiness check, Daylight/Quiet modes, installable | Done (PR #3, merged) |
 | 4. Writing | Index, article page, sigils, share images, RSS, sitemap, sealed and glimpsed scrolls; first three articles (no browser editor: Zacc, 18 Nov) | Done (PR #8, merged) |
-| 5. The Inner Pyramid | **A:** sealed chambers, the example pyramid, chamber page, torch, scanner, eye, papyrus and map, restore code, eight thresholds, false door, Two Truths, voice door, compass, night, empty coffer, cartouche keepsake, shelf. **B (next):** the living sky over Giza, the seked rod and the Antechamber's measurement, hidden pixels in share images | A built, in PR; B next |
-| 6. Polish and launch | Speed, accessibility, search, analytics, domain, launch | Not started |
+| 5. The Inner Pyramid | **A:** sealed chambers, the example pyramid, chamber page, torch, scanner, eye, papyrus and map, restore code, eight thresholds, false door, Two Truths, voice door, compass, night, empty coffer, cartouche keepsake, shelf. **B:** the living sky over Giza, the seked rod and the Antechamber's measurement, hidden pixels in share images | A merged (PR #11); B waits for the Lamp (Seshat S5) |
+| Seshat | Our own technology (separate repo `anyonaZ/seshat-tech`): S1 the Reckoner, S2 Medu and tablets, S3 the Spark, S4 the Lamp, S5 Part B on the Lamp, S6 settle | S1 built (seshat-tech PR #1); S2 next |
+| 6. Polish and launch | Speed, accessibility, search, analytics, domain, launch. **After Seshat** (Zacc, 20 Nov) | Not started |
 | 7. After launch | Proposals, portal, demos, Kiswahili, Workshop, seekers' lights, collective door (3 seekers), muon game, dated scrolls, physical keys, AR; paid features built but off | Not started |
 
 ## 6. Next steps
 
 1. Zacc reviews the pyramid cursor PR (#10) and the phase 5 part A PR. To walk the example: `npm run dev`, type "know thyself" on any page, then follow `docs/labyrinth/example-vault/walkthrough.md`.
 2. Zacc writes his own chambers: `cp -r docs/labyrinth/example-vault vault`, set `secret: REPLACE`, write the words, `npm run seal`, commit `src/content/chambers/` and `src/labyrinth/real.json` (guide: `docs/labyrinth/README.md`).
-3. Phase 5 part B: the living sky over Giza in the Star Shafts, the seked rod and the Antechamber's measurement, hidden pixels in share images.
+3. Seshat: Zacc merges PR #12 here and `seshat-tech` PR #1, installs Rust on the laptop (`sudo pacman -S rustup && rustup default stable && rustup target add wasm32-unknown-unknown`), then S2 (Medu and tablets) begins. Phase 5 part B is built on the Lamp in S5.
 4. Zacc connects the repo to Cloudflare Pages and sets up the form back end, following the README: D1 database and binding, Turnstile widget and keys, a Resend API key, `LEAD_TO_EMAIL`. Then send a test brief from the preview link.
 5. Once the domain is bought and verified in Resend: set `LEAD_FROM_EMAIL` and switch `CLIENT_EMAILS` on, so visitors get a confirmation and their readiness result.
 6. Zacc reads the three articles before launch.
