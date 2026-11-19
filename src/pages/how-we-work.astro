@@ -3,35 +3,36 @@ import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import CallToAction from "../components/CallToAction.astro";
 
-// Phase 5 note: the first letters of these titles are a threshold of the labyrinth
-// (plan v1, "The scroll"). Rename them only together with the chamber word.
+// The first letters of these titles spell a word that opens the Inner Pyramid when typed anywhere
+// on the site (the threshold "the scroll"). Rename them only together with `words.scroll` in the
+// vault's labyrinth.yml, then run `npm run seal`. The home page (components/Process.astro) uses them too.
 const phases = [
   {
-    title: "Talk",
+    title: "Hear",
     what: "A call to understand the problem, the people who will use the system, and what success looks like for you.",
     see: "A short written summary of what we heard, so you can correct anything we got wrong.",
     decide: "Whether you want a plan.",
   },
   {
-    title: "Plan",
+    title: "Outline",
     what: "A written plan that splits the work into phases. Each phase ends with something you can use, and has its own price.",
     see: "The plan, with sketches of the main screens where they help.",
     decide: "Whether to start the first phase. Nothing is built before you agree.",
   },
   {
-    title: "Build",
+    title: "Raise",
     what: "One phase at a time. Every phase ends with a preview link you can open on your phone or laptop.",
     see: "Working software at the end of each phase, not slides. Changes are cheaper now than after launch.",
     decide: "Approve the phase, ask for changes, or stop. You keep what has been built.",
   },
   {
-    title: "Launch",
+    title: "Unveil",
     what: "We move the system to its real home, bring in your data, test it with real users and train your staff.",
     see: "The live system and a short training session for the people who will use it.",
     decide: "The launch date, and who gets access first.",
   },
   {
-    title: "Hand over and care",
+    title: "Support",
     what: "You receive everything: the code, the logins and a handbook that explains how it is built and how to change it.",
     see: "A handover meeting, and the handbook in your own repository.",
     decide: "Whether you want us to look after it, or your own team takes it from here.",
@@ -74,6 +75,7 @@ const habits = [
           </li>
         ))}
       </ol>
+      <p class="outside" aria-hidden="true"><span data-threshold>There is a door outside the box.</span></p>
     </div>
   </section>
 
@@ -101,6 +103,10 @@ const habits = [
 </Base>
 
 <style>
+  /* invisible until selected (select all to see it): a threshold into the Inner Pyramid */
+  .phases .wrap { position: relative; }
+  .outside { position: absolute; right: var(--gutter); bottom: -8px; margin: 0; font-size: 12px; letter-spacing: 0.12em; color: transparent; user-select: text; }
+  .outside ::selection, .outside::selection { color: var(--zz-glow); background: rgba(184, 240, 222, 0.12); }
   .phases { background: var(--zz-temple-night); padding: 70px 0 100px; }
   .phases__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
   .phase { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 44px; align-items: start; padding: 34px 0; border-top: 1px solid var(--zz-line-faint); }

@@ -192,3 +192,11 @@ html :is([aria-busy="true"], [aria-busy="true"] *) { cursor: var(--zz-cur-busy) 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
+
+/* The Inner Pyramid's thresholds (scripts/thresholds.ts). A threshold looks like nothing; only the
+   cursor leans in when it is near one. Going through dims the page before the Entrance opens. */
+[data-threshold] { cursor: var(--zz-cur-near); }
+html.zz-entering body { transition: opacity 0.7s ease, filter 0.7s ease; opacity: 0; filter: brightness(0.3); }
+.top__home { -webkit-touch-callout: none; }
+.top__home img { transition: filter 0.4s ease; }
+.top__home.is-holding img { transition: filter 3s linear; filter: drop-shadow(0 0 10px rgba(184, 240, 222, 0.9)) brightness(1.25); }

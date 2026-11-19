@@ -92,4 +92,16 @@ const scrolls = defineCollection({
   }),
 });
 
-export const collections = { work, writing, scrolls };
+// The Inner Pyramid's chambers: written in vault/chambers (ignored by Git) and sealed by `npm run seal`
+// (or the placeholders in docs/labyrinth/example-vault, by `npm run seal -- --example`). Each file is
+// one chamber, encrypted with its own key; only the Entrance carries its key in the open.
+const chambers = defineCollection({
+  loader: glob({ pattern: "*.json", base: "./src/content/chambers" }),
+  schema: z.object({
+    set: z.enum(["real", "example"]), // example chambers show on the dev server and in the preview only
+    entrance: z.string().optional(),
+    seal: z.object({ iv: z.string(), data: z.string() }),
+  }),
+});
+
+export const collections = { work, writing, scrolls, chambers };

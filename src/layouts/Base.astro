@@ -25,6 +25,7 @@ const { title, description = site.description, current = Astro.url.pathname, her
 const shareImage = new URL(image, Astro.site);
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: software, data and AI`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+import { LABYRINTH } from "../scripts/labyrinth-public";
 ---
 <!doctype html>
 <html lang="en">
@@ -75,9 +76,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <Footer />
     <CrossSection current={current} />
+    {LABYRINTH && <Fragment set:html={"<!-- There is more under this site than its pages. Seekers: open the console and type enter() -->"} />}
     <script>
       import "../scripts/rosetta";
       import "../scripts/seeker";
+      import "../scripts/thresholds";
       import "../scripts/modes";
       // The installable site: pages and files are kept for reading offline (see public/sw.js)
       if ("serviceWorker" in navigator && import.meta.env.PROD && location.protocol === "https:") {

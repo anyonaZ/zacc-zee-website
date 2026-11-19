@@ -1,0 +1,25 @@
+---
+// A false door. robots.txt forbids /sanctum, so the curious come here; it leads nowhere.
+// The real ways in are in plain sight (scripts/thresholds.ts).
+import Base from "../layouts/Base.astro";
+---
+<Base title="The sanctum" description="A door that leads nowhere." noindex>
+  <section class="false">
+    <div class="wrap false__wrap">
+      <p class="false__glyph glyphs" aria-hidden="true">𓉐</p>
+      <p class="ann">A false door</p>
+      <h1>This door was painted on the stone.</h1>
+      <p>The builders carved false doors for spirits to pass through. People have to find the real ones.</p>
+      <p>They are not hidden where you were told not to look. They are in plain sight.</p>
+      <a class="cart cart--line" href="/">Back to the surface</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .false { min-height: 90svh; padding: 180px 0 100px; background: radial-gradient(600px 460px at 50% 30%, rgba(22, 64, 60, 0.4), transparent 70%), var(--zz-deep); text-align: center; }
+  .false__wrap { max-width: 640px; }
+  .false__glyph { font-size: 72px; color: rgba(158, 216, 198, 0.35); margin: 0 0 20px; }
+  h1 { font-size: clamp(32px, 4.6vw, 50px); color: var(--zz-verdigris); margin: 14px 0 22px; }
+  p { color: var(--zz-lichen); }
+  .cart { margin-top: 18px; }
+</style>

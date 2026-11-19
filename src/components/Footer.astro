@@ -76,7 +76,7 @@ const year = new Date().getFullYear();
 </style>
 
 <script>
-  // The real phase of the moon tonight. (In phase 5 the full moon also opens a door.)
+  // The real phase of the moon tonight.
   const SYNODIC = 29.530588853;
   const KNOWN_NEW = Date.UTC(2000, 0, 6, 18, 14) / 86400000; // a new moon, in days since 1970
   const age = (((Date.now() / 86400000 - KNOWN_NEW) % SYNODIC) + SYNODIC) % SYNODIC;
@@ -97,4 +97,6 @@ const year = new Date().getFullYear();
     const names = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"];
     label.textContent = names[Math.round(phase * 8) % 8];
   }
+  // At full moon the moon itself is a threshold into the Inner Pyramid (scripts/thresholds.ts)
+  if (Math.abs(phase - 0.5) < 1 / 16) document.querySelector("[data-moon]")?.setAttribute("data-threshold", "");
 </script>
