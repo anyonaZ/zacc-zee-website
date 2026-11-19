@@ -4,7 +4,7 @@ The record of what Zacc approved, changed or turned down. Newest first. The plan
 
 ## 20 November 2026: the Ethiopian calendar and an exact moon
 
-- Zacc: the site uses the Ethiopian calendar, except dates that must match the Gregorian calendar for the public, such as his certificate dates. As built: shown dates read like "9 Hidar 2019 E.C."; certificates, the privacy notice's date, the copyright year and machine-readable dates stay Gregorian (proposed; Zacc to confirm the copyright and privacy choices).
+- Zacc: information meant for the public uses the Gregorian calendar (article dates, work periods, certificates, the privacy notice, the copyright year), but the site's own calendar is the Ethiopian one, kept low-key: today's date under the footer moon, a small Ethiopian line under each article's date, and every date inside the Inner Pyramid. (Replaces a first version, the same day, that showed all dates in the Ethiopian calendar.)
 - Zacc: the footer moon must be exact to the hour. It is now computed astronomically (within minutes).
 
 ## 20 November 2026: the Inner Pyramid stays out of search engines

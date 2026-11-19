@@ -1,8 +1,7 @@
 ---
 import { contact, detailsLine, site } from "../config/site";
 import { courses } from "../config/nav";
-// The copyright line keeps the Gregorian year, like other dates that must match the outside world
-// (the rest of the site uses the Ethiopian calendar: src/scripts/ethiopian.ts)
+// The copyright line is public information, so it keeps the Gregorian year (src/scripts/ethiopian.ts)
 const year = new Date().getFullYear();
 ---
 <footer class="foot">
@@ -35,6 +34,7 @@ const year = new Date().getFullYear();
         <path data-moon-lit d="" fill="rgba(184,240,222,.55)" />
       </svg>
       <p class="ann" data-moon-label>Moon</p>
+      <p class="foot__ec" data-ec></p>
     </div>
   </div>
   <div class="wrap foot__modes" role="group" aria-label="Display" data-modes hidden>
@@ -59,6 +59,8 @@ const year = new Date().getFullYear();
   .foot a:hover { color: var(--zz-glow); }
   .foot__moon { text-align: center; }
   .foot__moon .moon { margin: 0 auto 10px; }
+  /* today, by the site's own calendar: no label, no explanation */
+  .foot__ec { margin: 6px 0 0; font-size: 11.5px; letter-spacing: 0.08em; color: var(--zz-lichen); opacity: 0.7; }
   .foot__modes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 40px; }
   .foot__modes[hidden] { display: none; }
   .foot__modes button { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; border: 1px solid var(--zz-line-faint); background: none; color: var(--zz-lichen); font: 500 14px var(--zz-font-body); cursor: var(--zz-cur-link); }
@@ -78,6 +80,7 @@ const year = new Date().getFullYear();
 </style>
 
 <script>
+  import { ethiopian, MONTHS } from "../scripts/ethiopian";
   // The real phase of the moon now, from the positions of the Moon and the Sun (Jean Meeus,
   // Astronomical Algorithms, chapters 25 and 47: the larger terms, good to about a minute of time).
   // The phase is how far the Moon has moved ahead of the Sun in the sky: 0 new, 0.5 full.
@@ -106,6 +109,13 @@ const year = new Date().getFullYear();
     return ((((moon - sun) % 360) + 360) % 360) / 360;
   }
   const phase = moonPhase(Date.now());
+
+  // Today in the Ethiopian calendar, by the visitor's own clock: the site's own calendar, quietly
+  const ec = document.querySelector<HTMLElement>("[data-ec]");
+  if (ec) {
+    const e = ethiopian(new Date());
+    ec.textContent = `${e.day} ${MONTHS[e.month - 1]} ${e.year}`;
+  }
   const lit = document.querySelector<SVGPathElement>("[data-moon-lit]");
   const label = document.querySelector<HTMLElement>("[data-moon-label]");
   if (lit) {

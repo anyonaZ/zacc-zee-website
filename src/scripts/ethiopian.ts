@@ -1,12 +1,15 @@
-// The site keeps time by the Ethiopian calendar (Zacc, 20 Nov 2026): 12 months of 30 days and a
+// The site's own calendar is the Ethiopian one, kept low-key (Zacc, 20 Nov 2026): 12 months of 30 days and a
 // 13th month, Pagume, of 5 days (6 in the year before a Gregorian leap year); the year starts on
 // 1 Meskerem (11 September, or 12 September before a Gregorian leap year) and runs 7 to 8 years
 // behind the Gregorian count. Shown dates carry "E.C." (Ethiopian Calendar, joined to the year by a
 // no-break space) so nobody mistakes the year.
 //
-// Kept in the Gregorian calendar on purpose: dates that must match a document in the outside world
-// (Zacc's certificates on About, the privacy notice and the copyright line), and dates for machines
-// (the `datetime` attribute of <time>, structured data, RSS, the sitemap), which are always ISO.
+// Information meant for the public reads in the Gregorian calendar: article dates, work periods and
+// statuses, Zacc's certificates, the privacy notice, the copyright line; dates for machines (the
+// `datetime` attribute of <time>, structured data, RSS, the sitemap) are always ISO. The Ethiopian
+// calendar runs underneath: today's date beside the footer moon, the Ethiopian day of every article
+// (as a small line on the article page and a tooltip in the list), and everything inside the Inner
+// Pyramid (the papyrus, the keepsake, the newest finds).
 // Works on the server and in the browser; no dependencies.
 
 export const MONTHS = ["Meskerem", "Tikimt", "Hidar", "Tahsas", "Tir", "Yekatit", "Megabit", "Miyazya", "Ginbot", "Sene", "Hamle", "Nehase", "Pagume"];
@@ -57,15 +60,4 @@ export function ecDay(iso: string): string {
 /** "2019 E.C." */
 export function ecYear(date: Date, utc = false): string {
   return `${ethiopian(date, utc).year}\u00a0E.C.`;
-}
-
-/**
- * A span of Gregorian years written in content ("2026", "2025–2026") as Ethiopian years. A Gregorian
- * year overlaps two Ethiopian ones, so "2026" becomes "2018–2019 E.C.". Anything else is returned as is.
- */
-export function ecPeriod(period: string): string {
-  const years = period.match(/\b(19|20)\d\d\b/g);
-  if (!years || !/^[\s\d–-]+$/.test(period)) return period;
-  const first = Number(years[0]) - 8, last = Number(years[years.length - 1]) - 7;
-  return `${first}–${last}\u00a0E.C.`;
 }

@@ -31,9 +31,11 @@ export function readingTime(body = ""): number {
   return Math.max(1, Math.round(words / 230));
 }
 
-// Dates are shown in the Ethiopian calendar (src/scripts/ethiopian.ts); <time datetime> stays ISO
-export const longDate = (d: Date) => ecDate(d, true);
-export const shortDate = (d: Date) => ecDate(d, true);
+// Public dates read in the Gregorian calendar; the Ethiopian day goes alongside, low-key
+// (src/scripts/ethiopian.ts). <time datetime> stays ISO.
+export const longDate = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+export const shortDate = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+export const ethiopianDate = (d: Date) => ecDate(d, true);
 
 /** The next step offered at the end of an article, matched to its topic. */
 export const NEXT_STEP: Record<keyof typeof TOPICS, { lead: string; label: string; href: string }> = {

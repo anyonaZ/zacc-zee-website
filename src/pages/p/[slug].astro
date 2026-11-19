@@ -3,17 +3,18 @@
 // holds its key (only the Entrance carries its own). Nothing here says which chamber it is.
 import Base from "../../layouts/Base.astro";
 import { chambers, type Chamber } from "../../lib/labyrinth";
-import { articles, glimpsed, shortDate } from "../../lib/writing";
+import { articles, glimpsed, ethiopianDate } from "../../lib/writing";
 
 export async function getStaticPaths() {
   return (await chambers()).map((c) => ({ params: { slug: c.id }, props: { chamber: c } }));
 }
 interface Props { chamber: Chamber }
 const { chamber } = Astro.props;
-// For a chamber that lists the newest finds: the newest public writing, which is no secret
+// For a chamber that lists the newest finds: the newest public writing, which is no secret.
+// Inside the pyramid, dates keep the site's own (Ethiopian) calendar.
 const newest = [
-  ...(await articles()).slice(0, 3).map((a) => ({ title: a.data.title, href: `/writing/${a.id}`, date: shortDate(a.data.date), t: a.data.date.getTime() })),
-  ...(await glimpsed()).slice(0, 2).map((s) => ({ title: `A sealed scroll ${s.data.glyphs}`, href: `/writing/scroll/${s.id}`, date: shortDate(s.data.date), t: s.data.date.getTime() })),
+  ...(await articles()).slice(0, 3).map((a) => ({ title: a.data.title, href: `/writing/${a.id}`, date: ethiopianDate(a.data.date), t: a.data.date.getTime() })),
+  ...(await glimpsed()).slice(0, 2).map((s) => ({ title: `A sealed scroll ${s.data.glyphs}`, href: `/writing/scroll/${s.id}`, date: ethiopianDate(s.data.date), t: s.data.date.getTime() })),
 ].sort((a, b) => b.t - a.t).slice(0, 4).map(({ t, ...rest }) => rest);
 ---
 <Base title="A chamber" description="A chamber of the Inner Pyramid." noindex>
