@@ -2,6 +2,12 @@
 
 The record of what Zacc approved, changed or turned down. Newest first. The plan PDFs in this folder are the detail; this file says which parts of them stand.
 
+## 19 November 2026: the pyramid cursor
+
+- **The cursor is a pyramid** whose apex is the pointer's tip, crowned with a glowing gold capstone. Over a clickable link the capstone lifts off on a band of light, with rays.
+- **Once a seeker has cracked a code in the site, the capstone glows as a red sun.** As built, the first cracked code does it; this can be narrowed to the final code alone (HANDOFF.md, section 7).
+- This replaces the five-symbol ladder chosen on 18 November (Wedjat, Djed, Scarab, Ankh, Thoth) and its glint. The concepts and the ladder drawing stay in `docs/cursors/` for the record.
+
 ## 17 November 2026, later: Zacc's answers
 
 - **Domain name:** within budget; Zacc will buy one. Until then the site runs on its free Cloudflare Pages address.

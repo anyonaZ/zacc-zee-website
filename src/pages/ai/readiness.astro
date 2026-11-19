@@ -165,7 +165,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
   /* Save as PDF or print: the result only, on white, with the company name at the top */
   @media print {
-    :global(header.top), :global(footer.foot), :global(.xsec), :global(button.rail), :global(button.bar), :global(.glint), :global(.skip) { display: none !important; }
+    :global(header.top), :global(footer.foot), :global(.xsec), :global(button.rail), :global(button.bar), :global(.skip) { display: none !important; }
     .rd { padding: 0; background: #fff; }
     .rd__head, .rd__quiz, .rd__actions, .rd__send, noscript { display: none !important; }
     .rd__result { border: 0; background: #fff; padding: 0; margin: 0; color: #14201F; }

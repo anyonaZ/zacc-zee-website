@@ -74,8 +74,6 @@ html[data-theme="daylight"] :focus-visible { outline-color: #1a6b5f; }
 html[data-theme="daylight"] body:not(:has(.hero, .case__hero, .lost)) .top__logo--dark { display: none; }
 html[data-theme="daylight"] body:not(:has(.hero, .case__hero, .lost)) .top__logo--light { display: block; }
 
-/* The cursors already read on papyrus (dark body, light edge); the glint needs a darker halo */
-html[data-theme="daylight"] .glint { filter: drop-shadow(0 0 1.5px rgba(125, 95, 26, 0.9)); }
 
 /* The menu rail floats over light and dark sections alike: give it its own dark ground */
 html[data-theme="daylight"] .rail { background: #0c1f1e; }
