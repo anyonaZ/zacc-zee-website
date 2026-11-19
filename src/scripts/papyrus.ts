@@ -8,7 +8,7 @@ export interface Found {
   number: string | null;
   place: string;
   sign: string | null;
-  at: string; // the day it was first opened, YYYY-MM-DD
+  at: string; // the day it was first opened, YYYY-MM-DD by the seeker's own clock (shown in the Ethiopian calendar)
 }
 
 export interface Papyrus {
@@ -23,6 +23,12 @@ export interface Papyrus {
 }
 
 const KEY = "zz-papyrus";
+
+/** Today by the seeker's own clock, YYYY-MM-DD. */
+export function today(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 const empty = (): Papyrus => ({ v: 1, found: {}, gives: [], mirror: {}, hints: {}, layers: {} });
 
 export function read(): Papyrus {

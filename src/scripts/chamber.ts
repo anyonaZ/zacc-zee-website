@@ -2,7 +2,7 @@
 // (src/pages/p/[slug].astro); its key comes from the seeker's papyrus (or, for the Entrance, from
 // the page). Everything here is drawn from the decrypted chamber, written by Zacc on his laptop.
 import { openWith, unwrap, unseal, normalize, type Locked, type Wrapped, type Seal } from "./unseal";
-import { read, update, signs as gathered, type Papyrus } from "./papyrus";
+import { read, update, today, signs as gathered, type Papyrus } from "./papyrus";
 import { reach } from "./seeker";
 import { calm } from "./prefs";
 import { BY_LETTER, SCROLL, toSigns } from "./signs";
@@ -87,7 +87,7 @@ async function main(): Promise<void> {
   const c = JSON.parse(text) as Chamber;
   const first = !read().found[slug]?.name;
   const p = update((pp) => {
-    pp.found[slug] = { key, name: c.name, number: c.number, place: c.place, sign: c.sign, at: pp.found[slug]?.at ?? new Date().toISOString().slice(0, 10) };
+    pp.found[slug] = { key, name: c.name, number: c.number, place: c.place, sign: c.sign, at: pp.found[slug]?.at ?? today() };
     pp.gives = [...new Set([...pp.gives, ...c.gives])];
   });
   if (c.stage && c.stageKey) void reach(c.stage, c.stageKey);
@@ -303,7 +303,7 @@ async function go(exit: Exit, words: string, where: HTMLElement): Promise<boolea
   const text = await unwrap(exit.wrap, words);
   if (!text) return false;
   const { slug: to, key } = JSON.parse(text) as { slug: string; key: string };
-  update((pp) => { pp.found[to] = { ...(pp.found[to] ?? { name: "", number: null, place: "", sign: null, at: new Date().toISOString().slice(0, 10) }), key }; });
+  update((pp) => { pp.found[to] = { ...(pp.found[to] ?? { name: "", number: null, place: "", sign: null, at: today() }), key }; });
   where.classList.add("is-opening");
   announce("The door opens.");
   setTimeout(() => { location.href = `/p/${to}`; }, calm() ? 0 : 650);

@@ -2,6 +2,11 @@
 
 The record of what Zacc approved, changed or turned down. Newest first. The plan PDFs in this folder are the detail; this file says which parts of them stand.
 
+## 20 November 2026: the Ethiopian calendar and an exact moon
+
+- Zacc: the site uses the Ethiopian calendar, except dates that must match the Gregorian calendar for the public, such as his certificate dates. As built: shown dates read like "9 Hidar 2019 E.C."; certificates, the privacy notice's date, the copyright year and machine-readable dates stay Gregorian (proposed; Zacc to confirm the copyright and privacy choices).
+- Zacc: the footer moon must be exact to the hour. It is now computed astronomically (within minutes).
+
 ## 20 November 2026: the Inner Pyramid stays out of search engines
 
 - Zacc: the pyramid's pages must not be crawlable. `robots.txt` forbids `/p/` and `/sanctum`; the pages also send `noindex, nofollow` (HTML and `X-Robots-Tag`), and stay out of the sitemap.

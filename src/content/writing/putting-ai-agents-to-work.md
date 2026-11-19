@@ -8,7 +8,7 @@ tags: [Agents]
 
 Most companies meet AI as a chat window. Someone asks it a question, copies the answer somewhere, and moves on. That saves a few minutes. The bigger gains come when an AI agent owns a small, repeatable job, keeps a record of everything it did, and hands its work to the next step, while a person stays in charge of the decisions that matter.
 
-I have run my own quantitative research this way since October: three AI agents, each with one job, working on a schedule. This article describes how that works and what carries over to an ordinary business.
+I have run my own quantitative research this way since Tikimt: three AI agents, each with one job, working on a schedule. This article describes how that works and what carries over to an ordinary business.
 
 ## What an agent is
 

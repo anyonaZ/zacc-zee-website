@@ -8,7 +8,7 @@ featured: false
 client: Own quantitative research
 role: Design of the pipeline, prompts, tools and records
 period: 2026
-status: Running every week since late October 2026.
+status: Running every week since Tikimt 2019 E.C.
 stack: [Scheduled Claude sessions, Python standard library, Git, JSON Lines ledgers, Branded PDF reports]
 outcomes:
   - Three agents with one job each, handing work to the next on a schedule

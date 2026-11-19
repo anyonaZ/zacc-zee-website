@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import Frame from "../../components/Frame.astro";
 import Diagram from "../../components/Diagram.astro";
 import { contact } from "../../config/site";
+import { ecPeriod } from "../../scripts/ethiopian";
 
 export async function getStaticPaths() {
   const all = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
@@ -31,7 +32,7 @@ const wide = d.gallery.filter((g) => g.frame !== "phone" && g.frame !== "tablet"
         <dl class="facts">
           <div><dt>Client</dt><dd>{d.client}</dd></div>
           <div><dt>Role</dt><dd>{d.role}</dd></div>
-          <div><dt>When</dt><dd>{d.period}</dd></div>
+          <div><dt>When</dt><dd>{ecPeriod(d.period)}</dd></div>
           <div><dt>Where it stands</dt><dd>{d.status}</dd></div>
         </dl>
         <ul class="stack" aria-label="Built with">{d.stack.map((s) => <li>{s}</li>)}</ul>

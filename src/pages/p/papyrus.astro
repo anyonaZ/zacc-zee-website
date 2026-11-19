@@ -56,6 +56,7 @@ import Base from "../../layouts/Base.astro";
 
 <script>
   import { read, restore, restoreCode, burn, signs, order } from "../../scripts/papyrus";
+  import { ecDay } from "../../scripts/ethiopian";
   import { drawMap } from "../../scripts/map";
 
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
@@ -73,7 +74,7 @@ import Base from "../../layouts/Base.astro";
     $("[data-list]").replaceChildren(...found.map(([slug, f]) => {
       const li = document.createElement("li");
       const a = Object.assign(document.createElement("a"), { href: `/p/${slug}`, textContent: f.name });
-      const meta = Object.assign(document.createElement("span"), { className: "pp__meta", textContent: `${f.number ? `${f.number} · ` : ""}found ${new Date(f.at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}` });
+      const meta = Object.assign(document.createElement("span"), { className: "pp__meta", textContent: `${f.number ? `${f.number} · ` : ""}found ${ecDay(f.at)}` });
       li.append(a, " ", meta);
       if (f.sign) li.append(Object.assign(document.createElement("span"), { className: "glyphs pp__sign", textContent: f.sign, ariaHidden: "true" }));
       return li;
