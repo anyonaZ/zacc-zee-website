@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Sigil from "../../components/Sigil.astro";
 import { TOPICS } from "../../content.config";
-import { articles, glimpsed, sigilOf, topicName, readingTime, shortDate } from "../../lib/writing";
+import { articles, glimpsed, sigilOf, topicName, readingTime, shortDate, ethiopianDate } from "../../lib/writing";
 
 const list = await articles();
 const scrolls = await glimpsed();
@@ -40,7 +40,7 @@ const used = Object.entries(TOPICS).filter(([k]) => list.some((a) => a.data.topi
               <p>{r.a.data.summary}</p>
             </div>
             <span class="wr__cat">{topicName(r.a)}</span>
-            <span class="wr__date"><time datetime={r.a.data.date.toISOString().slice(0, 10)}>{shortDate(r.a.data.date)}</time><br />{readingTime(r.a.body)} min read</span>
+            <span class="wr__date"><time datetime={r.a.data.date.toISOString().slice(0, 10)} title={ethiopianDate(r.a.data.date)}>{shortDate(r.a.data.date)}</time><br />{readingTime(r.a.body)} min read</span>
           </li>
         ) : (
           <li class="wr__row wr__row--sealed" data-topic="sealed">

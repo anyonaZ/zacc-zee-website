@@ -1,6 +1,7 @@
 ---
 import { contact, detailsLine, site } from "../config/site";
 import { courses } from "../config/nav";
+// The copyright line is public information, so it keeps the Gregorian year (src/scripts/ethiopian.ts)
 const year = new Date().getFullYear();
 ---
 <footer class="foot">
@@ -33,6 +34,7 @@ const year = new Date().getFullYear();
         <path data-moon-lit d="" fill="rgba(184,240,222,.55)" />
       </svg>
       <p class="ann" data-moon-label>Moon</p>
+      <p class="foot__ec" data-ec></p>
     </div>
   </div>
   <div class="wrap foot__modes" role="group" aria-label="Display" data-modes hidden>
@@ -57,6 +59,8 @@ const year = new Date().getFullYear();
   .foot a:hover { color: var(--zz-glow); }
   .foot__moon { text-align: center; }
   .foot__moon .moon { margin: 0 auto 10px; }
+  /* today, by the site's own calendar: no label, no explanation */
+  .foot__ec { margin: 6px 0 0; font-size: 11.5px; letter-spacing: 0.08em; color: var(--zz-lichen); opacity: 0.7; }
   .foot__modes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 40px; }
   .foot__modes[hidden] { display: none; }
   .foot__modes button { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; border: 1px solid var(--zz-line-faint); background: none; color: var(--zz-lichen); font: 500 14px var(--zz-font-body); cursor: var(--zz-cur-link); }
@@ -76,11 +80,42 @@ const year = new Date().getFullYear();
 </style>
 
 <script>
-  // The real phase of the moon tonight.
-  const SYNODIC = 29.530588853;
-  const KNOWN_NEW = Date.UTC(2000, 0, 6, 18, 14) / 86400000; // a new moon, in days since 1970
-  const age = (((Date.now() / 86400000 - KNOWN_NEW) % SYNODIC) + SYNODIC) % SYNODIC;
-  const phase = age / SYNODIC; // 0 new, 0.5 full
+  import { ethiopian, MONTHS } from "../scripts/ethiopian";
+  // The real phase of the moon now, from the positions of the Moon and the Sun (Jean Meeus,
+  // Astronomical Algorithms, chapters 25 and 47: the larger terms, good to about a minute of time).
+  // The phase is how far the Moon has moved ahead of the Sun in the sky: 0 new, 0.5 full.
+  function moonPhase(when: number): number {
+    const d2r = Math.PI / 180;
+    const T = (when / 86400000 + 2440587.5 - 2451545) / 36525; // Julian centuries since J2000
+    const D = (297.8501921 + 445267.1114034 * T - 0.0018819 * T * T) * d2r; // Moon's elongation
+    const M = (357.5291092 + 35999.0502909 * T - 0.0001536 * T * T) * d2r; // Sun's anomaly
+    const Mp = (134.9633964 + 477198.8675055 * T + 0.0087414 * T * T) * d2r; // Moon's anomaly
+    const F = (93.272095 + 483202.0175233 * T - 0.0036539 * T * T) * d2r; // Moon's argument of latitude
+    const E = 1 - 0.002516 * T; // the Earth's orbit grows rounder
+    const sin = Math.sin;
+    const moon = 218.3164477 + 481267.88123421 * T - 0.0015786 * T * T
+      + 6.288774 * sin(Mp) + 1.274027 * sin(2 * D - Mp) + 0.658314 * sin(2 * D) + 0.213618 * sin(2 * Mp)
+      - 0.185116 * E * sin(M) - 0.114332 * sin(2 * F) + 0.058793 * sin(2 * D - 2 * Mp) + 0.057066 * E * sin(2 * D - M - Mp)
+      + 0.053322 * sin(2 * D + Mp) + 0.045758 * E * sin(2 * D - M) - 0.040923 * E * sin(M - Mp) - 0.03472 * sin(D)
+      - 0.030383 * E * sin(M + Mp) + 0.015327 * sin(2 * D - 2 * F) - 0.012528 * sin(Mp + 2 * F) + 0.01098 * sin(Mp - 2 * F)
+      + 0.010675 * sin(4 * D - Mp) + 0.010034 * sin(3 * Mp) + 0.008548 * sin(4 * D - 2 * Mp) - 0.007888 * E * sin(2 * D + M - Mp)
+      - 0.006766 * E * sin(2 * D + M) - 0.005163 * sin(D - Mp) + 0.004987 * E * sin(D + M) + 0.004036 * E * sin(2 * D - M + Mp)
+      + 0.003994 * sin(2 * D + 2 * Mp) + 0.003861 * sin(4 * D) + 0.003665 * sin(2 * D - 3 * Mp) - 0.002689 * E * sin(M - 2 * Mp)
+      - 0.002602 * sin(2 * D - Mp + 2 * F) + 0.00239 * E * sin(2 * D - M - 2 * Mp) - 0.002348 * sin(D + Mp) + 0.002236 * E * E * sin(2 * D - 2 * M)
+      - 0.00212 * E * sin(M + 2 * Mp) - 0.002069 * E * E * sin(2 * M);
+    const sun = 280.46646 + 36000.76983 * T + 0.0003032 * T * T
+      + (1.914602 - 0.004817 * T) * sin(M) + (0.019993 - 0.000101 * T) * sin(2 * M) + 0.000289 * sin(3 * M)
+      - 0.00569; // aberration (nutation is the same for both, so it cancels)
+    return ((((moon - sun) % 360) + 360) % 360) / 360;
+  }
+  const phase = moonPhase(Date.now());
+
+  // Today in the Ethiopian calendar, by the visitor's own clock: the site's own calendar, quietly
+  const ec = document.querySelector<HTMLElement>("[data-ec]");
+  if (ec) {
+    const e = ethiopian(new Date());
+    ec.textContent = `${e.day} ${MONTHS[e.month - 1]} ${e.year}`;
+  }
   const lit = document.querySelector<SVGPathElement>("[data-moon-lit]");
   const label = document.querySelector<HTMLElement>("[data-moon-label]");
   if (lit) {
@@ -94,8 +129,11 @@ const year = new Date().getFullYear();
     lit.setAttribute("d", `M${cx} ${cy - r} A${r} ${r} 0 0 ${sweepOuter} ${cx} ${cy + r} A${rx} ${r} 0 0 ${sweepInner} ${cx} ${cy - r} Z`);
   }
   if (label) {
-    const names = ["New moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"];
-    label.textContent = names[Math.round(phase * 8) % 8];
+    // The four main phases are moments; the moon carries their name for the 12 hours either side
+    const HALF_DAY = 0.5 / 29.530588853; // 12 hours, as a share of the moon's cycle
+    const main = [[0, "New moon"], [0.25, "First quarter"], [0.5, "Full moon"], [0.75, "Last quarter"], [1, "New moon"]] as const;
+    const at = main.find(([p]) => Math.abs(phase - p) <= HALF_DAY);
+    label.textContent = at ? at[1] : phase < 0.25 ? "Waxing crescent" : phase < 0.5 ? "Waxing gibbous" : phase < 0.75 ? "Waning gibbous" : "Waning crescent";
   }
   // At full moon the moon itself is a threshold into the Inner Pyramid (scripts/thresholds.ts)
   if (Math.abs(phase - 0.5) < 1 / 16) document.querySelector("[data-moon]")?.setAttribute("data-threshold", "");

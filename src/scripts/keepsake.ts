@@ -1,6 +1,7 @@
 // The keepsake from the last Relieving Chamber: the seeker's name in the builders' signs, set in a
 // cartouche on papyrus, with a red builder's mark in the corner. Drawn on the device, saved as a PNG.
 import { toSigns } from "./signs";
+import { ecYear } from "./ethiopian";
 
 const PAPYRUS = "#F4EFE4", INK = "#14201F", GOLD = "#D9B04C", AGED = "#7D5F1A", OCHRE = "#A63A24";
 
@@ -57,7 +58,7 @@ export async function keepsake(name: string): Promise<Blob | null> {
   g.textAlign = "left";
   g.fillText("FOUND IN THE RELIEVING CHAMBERS", 80, h - 120);
   g.fillStyle = "rgba(166, 58, 36, 0.75)";
-  g.fillText(`ZACCZEE TECH · ${new Date().getFullYear()}`, 80, h - 86);
+  g.fillText(`ZACCZEE TECH · ${ecYear(new Date())}`, 80, h - 86);
 
   return new Promise((done) => c.toBlob(done, "image/png"));
 }

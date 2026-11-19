@@ -3,7 +3,7 @@ import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Sigil from "../../components/Sigil.astro";
 import { contact, site } from "../../config/site";
-import { articles, sigilOf, topicName, readingTime, longDate, NEXT_STEP, type Article } from "../../lib/writing";
+import { articles, sigilOf, topicName, readingTime, longDate, ethiopianDate, NEXT_STEP, type Article } from "../../lib/writing";
 
 export async function getStaticPaths() {
   const all = await articles();
@@ -51,8 +51,8 @@ const ld = {
       <aside class="art__meta" aria-label="About this article">
         <Sigil signs={sigilOf(entry)} size="lg" />
         <dl>
-          <div><dt>Published</dt><dd><time datetime={d.date.toISOString().slice(0, 10)}>{longDate(d.date)}</time></dd></div>
-          {d.updated && <div><dt>Updated</dt><dd><time datetime={d.updated.toISOString().slice(0, 10)}>{longDate(d.updated)}</time></dd></div>}
+          <div><dt>Published</dt><dd><time datetime={d.date.toISOString().slice(0, 10)}>{longDate(d.date)}</time><span class="art__ec">{ethiopianDate(d.date)}</span></dd></div>
+          {d.updated && <div><dt>Updated</dt><dd><time datetime={d.updated.toISOString().slice(0, 10)}>{longDate(d.updated)}</time><span class="art__ec">{ethiopianDate(d.updated)}</span></dd></div>}
           <div><dt>Reading time</dt><dd>{minutes} minute{minutes === 1 ? "" : "s"}</dd></div>
           <div><dt>Filed under</dt><dd>{[topicName(entry), ...d.tags].join(" · ")}</dd></div>
           <div><dt>Written by</dt><dd>{author}</dd></div>
@@ -132,6 +132,8 @@ const ld = {
 </script>
 
 <style>
+  /* the site's own calendar, under the public date */
+  .art__ec { display: block; margin-top: 2px; font-size: 12.5px; opacity: 0.72; }
   .art { background: radial-gradient(900px 500px at 50% 0%, rgba(22, 64, 60, 0.45), transparent 70%), var(--zz-deep); padding-top: 120px; }
   .art__top { margin-bottom: 18px; }
   .crumbs a { color: inherit; text-decoration: none; }
