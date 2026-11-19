@@ -2,6 +2,10 @@
 
 The record of what Zacc approved, changed or turned down. Newest first. The plan PDFs in this folder are the detail; this file says which parts of them stand.
 
+## 20 November 2026: the Inner Pyramid stays out of search engines
+
+- Zacc: the pyramid's pages must not be crawlable. `robots.txt` forbids `/p/` and `/sanctum`; the pages also send `noindex, nofollow` (HTML and `X-Robots-Tag`), and stay out of the sitemap.
+
 ## 19 November 2026: the Inner Pyramid, part A (built for review)
 
 Zacc asked to proceed to phase 5. Choices made while building, for Zacc to confirm or change:

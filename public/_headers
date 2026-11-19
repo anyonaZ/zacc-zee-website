@@ -1,0 +1,7 @@
+# Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/).
+# The Inner Pyramid stays out of search engines: robots.txt forbids crawling it, and these headers
+# tell any crawler that fetches a page anyway not to index it or follow its links.
+/p/*
+  X-Robots-Tag: noindex, nofollow
+/sanctum
+  X-Robots-Tag: noindex, nofollow

@@ -139,6 +139,8 @@ Every threshold leads to the Entrance. The code is in `src/scripts/thresholds.ts
 
 `/sanctum` is a false door: `robots.txt` forbids it, so the curious go and look, and find a painted door.
 
+Search engines are kept out of the whole pyramid. `robots.txt` forbids crawling `/p/` (the chambers and the papyrus) and `/sanctum`. Each page also says `noindex, nofollow` in its HTML and in an `X-Robots-Tag` header (`public/_headers`). The pages are left out of the sitemap. Listing `/p/` in `robots.txt` shows that the folder exists, but nothing in it opens without a key.
+
 If you rename the How we work phases, change `words.scroll` to match and seal again.
 
 ## 5. How it works, and what it cannot protect
