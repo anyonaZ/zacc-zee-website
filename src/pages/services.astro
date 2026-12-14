@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import CallToAction from "../components/CallToAction.astro";
+import NextStop from "../components/NextStop.astro";
 import { services, alsoOffer } from "../config/offer";
 
 const work = await getCollection("work");
@@ -10,7 +11,7 @@ const title = (slug: string) => work.find((w) => w.id === slug)?.data.title ?? s
 ---
 <Base title="Services" description="Web and mobile apps with M-Pesa payments, AI agents and automation, and data analysis: what you receive with each, and how long it usually takes.">
   <PageHero ann="Services" title="What you can hire us for" rosetta
-    lead="Three kinds of work, often in the same project: the product, the data behind it, and the AI that makes it faster. Each one is delivered in phases, with a price agreed for each phase." />
+    lead="Three kinds of work, often in one project: AI that takes repetitive work off your team, the apps and payment systems your customers use, and data that shows where the money goes. Each is delivered in phases, with a price agreed in writing before each phase starts." />
 
   <section class="svc-list" aria-label="Services">
     <div class="wrap">
@@ -29,7 +30,7 @@ const title = (slug: string) => work.find((w) => w.id === slug)?.data.title ?? s
               <div><dt class="ann">Typical length</dt><dd>{s.weeks}</dd></div>
               <div><dt class="ann">See it in our work</dt><dd>{s.proof.map((p, i) => <>{i > 0 && ", "}<a href={`/work/${p}`}>{title(p)}</a></>)}</dd></div>
             </dl>
-            <a class="cart cart--line cart--small" href={`/start?type=${s.id}`}>Discuss this</a>
+            <a class="cart cart--line cart--small" href={`/start?type=${s.id}`}>Talk to us about this</a>
           </div>
         </article>
       ))}
@@ -38,7 +39,7 @@ const title = (slug: string) => work.find((w) => w.id === slug)?.data.title ?? s
 
   <section class="also" aria-labelledby="also-title">
     <div class="wrap">
-      <h2 id="also-title">We also do</h2>
+      <h2 id="also-title">Smaller jobs we also take on</h2>
       <ul class="also__row">
         {alsoOffer.map((a) => (
           <li>
@@ -54,7 +55,7 @@ const title = (slug: string) => work.find((w) => w.id === slug)?.data.title ?? s
   <section class="estimate course" aria-labelledby="estimate-title">
     <div class="wrap estimate__inner">
       <div>
-        <p class="ann">Before you call</p>
+        <p class="ann">Before you talk to us</p>
         <h2 id="estimate-title">How long would it take?</h2>
         <p>Answer five quick questions and see a rough timeline, broken into phases. It takes about a minute, and you can send the result to us as your brief.</p>
       </div>
@@ -62,6 +63,7 @@ const title = (slug: string) => work.find((w) => w.id === slug)?.data.title ?? s
     </div>
   </section>
 
+  <NextStop current="/services" />
   <CallToAction />
 </Base>
 

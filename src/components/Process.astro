@@ -11,14 +11,15 @@ const steps = [
 <section class="section process" aria-labelledby="process-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="process-title">How we work</h2>
-      <p>One phase at a time. Each one ends with something you can use.</p>
+      <h2 id="process-title">How a project runs</h2>
+      <p>Five phases. Each one ends with something you can use, and nothing new starts until you say yes.</p>
     </div>
     <ol class="process__row">
       {steps.map((s, i) => (
         <li><span class="process__n">{String(i + 1).padStart(2, "0")}</span><h3>{s.t}</h3><p>{s.d}</p></li>
       ))}
     </ol>
+    <p class="process__more"><a href="/how-we-work">What you see, decide and own in each phase →</a></p>
   </div>
 </section>
 
@@ -29,6 +30,9 @@ const steps = [
   .process__n { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--zz-abyss); border: 1px solid var(--zz-line); color: var(--zz-glow); font: 700 14px var(--zz-font-heading); }
   .process__row h3 { font-size: 22px; margin: 20px 0 8px; color: var(--zz-papyrus); }
   .process__row p { color: var(--zz-lichen); font-size: 15.5px; margin: 0; }
+  .process__more { margin: 36px 0 0; }
+  .process__more a { color: var(--zz-verdigris); text-decoration: none; font-weight: 600; }
+  .process__more a:hover { color: var(--zz-glow); }
   @media (max-width: 900px) {
     .process__row { grid-template-columns: 1fr; gap: 28px; }
     .process__row::before { left: 22px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }

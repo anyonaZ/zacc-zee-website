@@ -26,10 +26,27 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    id: "app",
+    id: "ai",
     n: "01",
-    title: "Products and platforms",
-    text: "Web apps, Android apps and back-office systems, from first sketch to launch.",
+    title: "AI agents and automation",
+    text: "AI that takes repetitive work off your team, such as reading documents, answering customers and drafting reports, with a person approving what matters.",
+    items: ["Reading statements and KYC documents", "Customer support on WhatsApp and web", "Reports and research drafted for you"],
+    for: "Fintechs, lenders and other companies that want AI to save real hours, and want to know where to start and how to keep it safe.",
+    deliverables: [
+      "A readiness session: where time and money go, and a ranked list of tasks worth automating",
+      "One pilot agent on one process, using your real data, measured against how the work is done today",
+      "Access rules, human review steps and a log of everything the agent does",
+      "Training for the staff who will work with it",
+      "A monthly report on time and money saved",
+    ],
+    weeks: "A readiness session in about a week; a pilot in 3 to 6 weeks",
+    proof: ["research-ai-agents", "field-sales-crm"],
+  },
+  {
+    id: "app",
+    n: "02",
+    title: "Apps and payment platforms",
+    text: "Web apps, Android apps and back-office systems with M-Pesa built in, from first sketch to launch.",
     items: ["Marketplaces and booking", "M-Pesa and bank payments", "CRMs and internal tools"],
     for: "Businesses that need their own app, marketplace, booking system or internal tool, rather than another spreadsheet.",
     deliverables: [
@@ -43,27 +60,10 @@ export const services: Service[] = [
     proof: ["i12farm", "field-sales-crm", "point-of-sale"],
   },
   {
-    id: "ai",
-    n: "02",
-    title: "AI agents and automation",
-    text: "AI set up inside the way your company already works, with people in control.",
-    items: ["Customer and sales assistants", "Reading documents and statements", "Research and reporting agents"],
-    for: "Companies that want AI to save real hours, but want to know where to start and how to keep it safe.",
-    deliverables: [
-      "A readiness session: where time and money go, and a ranked list of tasks worth automating",
-      "One pilot agent on one process, using your real data, measured against how the work is done today",
-      "Access rules, human review steps and a log of everything the agent does",
-      "Training for the staff who will work with it",
-      "A monthly report on time and money saved",
-    ],
-    weeks: "A readiness session in about a week; a pilot in 3 to 6 weeks",
-    proof: ["research-ai-agents", "field-sales-crm"],
-  },
-  {
     id: "data",
     n: "03",
     title: "Data and analytics",
-    text: "Turn sales, stock and payment records into decisions you can act on this week.",
+    text: "We go through your sales, stock and payment records and show you where money is leaking, in a report you can act on.",
     items: ["Profit leaks and fraud signals", "Health scores and forecasts", "Branded client reports"],
     for: "Shops, restaurants, lenders and other businesses with records they never have time to study.",
     deliverables: [

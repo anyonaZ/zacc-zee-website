@@ -11,8 +11,12 @@ const steps = [
     <div>
       <p class="ann">AI for business</p>
       <h2 id="ai-title">Put AI agents to work inside your company</h2>
-      <p class="ai__lead">We find the tasks worth automating, build a small pilot on your real data, and roll it out only once it pays for itself.</p>
-      <a class="cart cart--line" href="/ai">How we set up AI</a>
+      <p class="ai__lead">We find the tasks worth automating, build a small pilot on your real data, and roll it out only when the numbers show it saves time or money.</p>
+      <p class="ai__for">Built for the work fintechs and lenders repeat every day: reading statements, checking KYC documents, matching payments and answering “my payment failed” messages.</p>
+      <div class="ai__btns">
+        <a class="cart cart--line" href="/ai">See how we set up AI</a>
+        <a class="ai__check" href="/ai/readiness">Take the 3-minute readiness check →</a>
+      </div>
     </div>
     <ol class="ai__steps">
       {steps.map((s, i) => (
@@ -27,7 +31,11 @@ const steps = [
   .ai { background: radial-gradient(800px 400px at 85% 50%, rgba(158, 216, 198, 0.07), transparent 60%), var(--zz-temple-night); }
   .ai__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
   .ai h2 { font-size: clamp(30px, 4vw, 44px); color: var(--zz-verdigris); margin: 14px 0 0; }
-  .ai__lead { color: var(--zz-lichen); margin: 20px 0 30px; max-width: 460px; }
+  .ai__lead { color: var(--zz-lichen); margin: 20px 0 14px; max-width: 460px; }
+  .ai__for { color: var(--zz-papyrus); font-size: 15.5px; margin: 0 0 30px; max-width: 460px; }
+  .ai__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+  .ai__check { color: var(--zz-verdigris); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .ai__check:hover { color: var(--zz-glow); }
   .ai__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .ai__steps li { display: flex; gap: 16px; align-items: center; padding: 16px 18px; border-radius: 14px; background: var(--zz-glass); border: 1px solid rgba(158,216,198,.14); }
   .ai__steps b { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--zz-verdigris); color: var(--zz-temple-night); font: 700 13px var(--zz-font-heading); }

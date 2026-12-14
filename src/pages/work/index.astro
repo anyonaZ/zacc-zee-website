@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import Stela from "../../components/Stela.astro";
 import CallToAction from "../../components/CallToAction.astro";
+import NextStop from "../../components/NextStop.astro";
 import { FILTERS } from "../../content.config";
 import plateCurves from "../../assets/cases/lab/plate-detection-curves.png";
 
@@ -16,7 +17,7 @@ const filters = Object.entries(FILTERS).filter(([k]) => used.has(k as keyof type
     <div class="wrap">
       <p class="ann">The Hall of Records</p>
       <h1 data-rosetta>Selected work</h1>
-      <p class="lead">Systems we have designed and built, in production, in pilot or in daily use. Each record shows the problem, what we built, how, and where it stands.</p>
+      <p class="lead">Systems we have designed and built, now in production, in pilot or in daily use. Each record shows the problem, what we built, how we built it, and where it stands today. Use the filters to see one kind of work.</p>
       <div class="filters" data-filter-bar hidden>
         <span class="ann">Show</span>
         <button type="button" data-filter="all" aria-pressed="true">All</button>
@@ -56,6 +57,7 @@ const filters = Object.entries(FILTERS).filter(([k]) => used.has(k as keyof type
     </div>
   </section>
 
+  <NextStop current="/work" />
   <CallToAction />
 </Base>
 

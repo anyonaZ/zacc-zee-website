@@ -1,6 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Sigil from "../../components/Sigil.astro";
+import NextStop from "../../components/NextStop.astro";
+import CallToAction from "../../components/CallToAction.astro";
 import { TOPICS } from "../../content.config";
 import { articles, glimpsed, sigilOf, topicName, readingTime, shortDate, ethiopianDate } from "../../lib/writing";
 
@@ -21,7 +23,7 @@ const used = Object.entries(TOPICS).filter(([k]) => list.some((a) => a.data.topi
     <div class="wrap">
       <header class="wr__intro">
         <h1 data-rosetta>Writing</h1>
-        <p>Plain notes on building software, putting AI to work and reading data, from the workshop at ZaccZee Tech.</p>
+        <p>Practical notes on putting AI to work, taking M-Pesa payments safely and finding money in your own records. Written from real projects, in plain words, and each one ends with a step you can take.</p>
       </header>
 
       <div class="wr__bar" role="group" aria-label="Show topics" data-topics hidden>
@@ -56,6 +58,8 @@ const used = Object.entries(TOPICS).filter(([k]) => list.some((a) => a.data.topi
       </ol>
     </div>
   </section>
+  <NextStop current="/writing" />
+  <CallToAction />
 </Base>
 
 <script>

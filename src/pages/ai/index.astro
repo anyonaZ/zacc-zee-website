@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import Diagram from "../../components/Diagram.astro";
+import NextStop from "../../components/NextStop.astro";
 import { services } from "../../config/offer";
 
 const ai = services.find((s) => s.id === "ai")!;
@@ -10,17 +11,17 @@ const uses = [
   {
     area: "Sales and customer service",
     items: [
-      "Answer common questions on WhatsApp and your website, day and night",
+      "Answer common questions on WhatsApp and your website, in English and Kiswahili, day and night",
       "Ask new enquiries the right questions and book calls",
       "Hand the conversation to a person whenever it needs one",
     ],
   },
   {
-    area: "Finance and operations",
+    area: "Fintech, lending and finance",
     items: [
-      "Read invoices, statements and KYC documents into your system",
-      "Match payments to customers and chase what is overdue",
-      "Flag unusual transactions for a person to check",
+      "Read M-Pesa and bank statements into a cash-flow summary",
+      "Check KYC documents and flag what is missing",
+      "Match payments to customers, chase what is overdue and flag unusual transactions for a person to check",
     ],
   },
   {
@@ -99,7 +100,7 @@ const faq = [
 ---
 <Base title="AI for business" description="How ZaccZee Tech puts AI agents to work inside a company: where AI helps first, a readiness session, a measured pilot, guardrails, and answers to common questions.">
   <PageHero ann="AI for business" title="AI agents that do real work, with people in control" rosetta
-    lead="Most companies know AI could help, but not where to start or how to keep it safe. We find the tasks worth automating, prove one on your real data, and roll it out only once it pays for itself.">
+    lead="Most companies know AI could help, but not where to start or how to keep it safe. We find the tasks worth automating, prove one on your real data, and roll it out only when the numbers show it saves time or money.">
     <div class="hero-btns">
       <a class="cart cart--gold" href="/ai/readiness">Take the 3-minute readiness check</a>
       <a class="cart cart--line" href="/start?type=ai">Book a readiness session</a>
@@ -110,7 +111,7 @@ const faq = [
     <div class="wrap">
       <div class="section-head">
         <h2 id="uses-title">Where AI helps first</h2>
-        <p>Start with work that is repeated every day, follows rules, and takes hours. These are the tasks we see most often.</p>
+        <p>Start with work that is repeated every day, follows clear rules and takes hours. These are the tasks we see most often, especially in fintechs and lenders.</p>
       </div>
       <ul class="uses__grid">
         {uses.map((u) => (
@@ -194,6 +195,8 @@ const faq = [
       </div>
     </div>
   </section>
+
+  <NextStop current="/ai" />
 </Base>
 
 <style>

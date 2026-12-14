@@ -1,0 +1,46 @@
+---
+// "Next stop": at the foot of an inner page, one plain link to the next page in the menu, so a
+// visitor is always led on to a page they have not seen. The order comes from config/nav.ts
+// (Start a project is left out: every page already offers it). A page without a line below
+// falls back to its menu note.
+import { courses } from "../config/nav";
+
+interface Props {
+  /** The current page's address, as in config/nav.ts */
+  current: string;
+}
+const { current } = Astro.props;
+
+const teasers: Record<string, string> = {
+  "/work": "Real systems: a farm marketplace with M-Pesa, a CRM for a payments company, AI agents that run every week.",
+  "/services": "What you receive with each kind of work, and how long it usually takes.",
+  "/ai": "Where AI saves time first, how a pilot is measured, and how you stay in control.",
+  "/lab": "AI projects we are building for Kenyan fintechs, and what each one shows.",
+  "/writing": "Practical articles on AI agents, M-Pesa payments and finding profit leaks in your records.",
+  "/how-we-work": "Five phases, a price agreed for each, and everything handed over in your name.",
+  "/about": "Who builds your system, what he has built, and the rules he keeps.",
+};
+
+const stops = courses.filter((c) => c.href !== "/" && c.href !== "/start");
+const at = stops.findIndex((c) => c.href === current);
+const next = stops[(at + 1) % stops.length];
+---
+{next && (
+  <nav class="next-stop" aria-label="Next page">
+    <div class="wrap">
+      <a href={next.href}>
+        <span class="ann">Next</span>
+        <span class="next-stop__title">{next.label} <span aria-hidden="true">→</span></span>
+        <span class="next-stop__text">{teasers[next.href] ?? next.note}</span>
+      </a>
+    </div>
+  </nav>
+)}
+
+<style>
+  .next-stop { background: var(--zz-deep); border-top: 1px solid var(--zz-line); }
+  .next-stop a { display: grid; gap: 6px; padding: 40px 0; text-decoration: none; }
+  .next-stop__title { font: 700 clamp(24px, 3vw, 34px) var(--zz-font-heading); color: var(--zz-papyrus); transition: color .2s ease; }
+  .next-stop__text { color: var(--zz-lichen); font-size: 16px; max-width: 620px; }
+  .next-stop a:hover .next-stop__title, .next-stop a:focus-visible .next-stop__title { color: var(--zz-glow); }
+</style>
