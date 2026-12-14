@@ -70,6 +70,7 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
   - The Ethiopian calendar is the site's own calendar, kept low-key (`src/scripts/ethiopian.ts`, checked against browsers' built-in Ethiopian calendar for every day from 1990 to 2040): today's date under the footer moon ("11 Hidar 2019", no label), a small line under each article's Gregorian date ("9 Hidar 2019 E.C."), a tooltip on the dates in the writing list, and every date inside the Inner Pyramid (papyrus "found" dates, the keepsake's year, the newest finds).
   - The footer moon is now computed from the positions of the Moon and the Sun (Meeus, *Astronomical Algorithms*, chapters 25 and 47). Checked against PyEphem for 320 new, quarter and full moons, 2020 to 2026: the worst error was 3 minutes. The four main phases carry their name for 12 hours either side of the exact moment. The full-moon door stays open for about 1.8 days either side, as before.
 - **Temporary hosting on Hostinger** (Zacc, Nov–Dec 2026): until the site's own hosting is bought, it runs as a subdomain of i12farm.com on Hostinger. Pages are built as `about.html` (`build.format: "file"`), which Cloudflare serves at `/about` but Hostinger did not, so every page but the home page gave 404. `public/.htaccess` (14 Dec) serves `/about` from `about.html` (also `/ai` beside the `ai/` folder), uses our own `404.html`, and sends the Inner Pyramid's `X-Robots-Tag`, as `_headers` does on Cloudflare. Cloudflare ignores the file. No database there: `/api/lead` does not exist on Hostinger, so the forms show their WhatsApp/email fallback (Zacc does not need stored submissions yet). The Neon project is unused and can be deleted. Plan for later: a Hostinger KVM 1 server, with the leads in SQLite (the tables are already SQLite, written for D1).
+- **AI Lab** (`/lab`, branch `ai-lab`, Zacc, 14 Dec 2026): a page presenting five Claude projects for Kenyan fintechs: the M-Pesa statement analyst (**being built**, by Zacc in its own project; plan: the artifact "M-Pesa statement analyst" in the claude.ai project), the compliance copilot, the Swahili/Sheng/English support agent, the loan application reviewer and an open-source Daraja MCP server (all **planned**). Each shows the problem, what it will do, what it proves, and its status. The page promises a write-up per project (problem, hours saved, cost per 1,000 runs in KES, what went wrong). **No demos, dates or results are shown until they exist.** All the words and statuses live in `src/config/lab.ts`: change `status` as a project moves and add `demo` or `writeup` links only once they work. "AI Lab" sits in the menu after AI for business, so the header now has seven links; below 1,240 px their gap narrows so they stay on one line down to 961 px. axe: no WCAG A/AA problems on `/lab` in either theme.
 - Not yet done: deployment to Cloudflare Pages and the form back end set-up (needs Zacc's Cloudflare and Resend accounts; steps in the README); the animated logo.
 
 ### Case-study content notes
@@ -117,6 +118,7 @@ The company website for ZaccZee Tech: a portfolio that wins clients for app buil
 | `src/config/pricing.ts` | Estimator rules (weeks, factors) and price bands (null until Zacc sets them); the brief form's budget choices |
 | `src/config/readiness.ts` | The readiness check's ten questions, scoring, levels and the six tasks it can suggest |
 | `src/pages/services.astro`, `ai/index.astro`, `how-we-work.astro`, `about.astro`, `privacy.astro` | The selling pages and the privacy notice |
+| `src/pages/lab.astro`, `src/config/lab.ts` | The AI Lab page; its five projects, statuses and the write-up promise |
 | `src/pages/start/index.astro`, `start/thanks.astro`, `src/scripts/brief.ts` | The project brief and its cartouche ending |
 | `src/pages/estimate.astro`, `src/scripts/estimate.ts` | The estimator |
 | `src/pages/ai/readiness.astro`, `src/scripts/readiness.ts` | The AI readiness check |
@@ -156,6 +158,7 @@ Run it: see the README (`npm install`, `npm run brand`, `npm run dev`).
 4. Zacc connects the repo to Cloudflare Pages and sets up the form back end, following the README: D1 database and binding, Turnstile widget and keys, a Resend API key, `LEAD_TO_EMAIL`. Then send a test brief from the preview link.
 5. Once the domain is bought and verified in Resend: set `LEAD_FROM_EMAIL` and switch `CLIENT_EMAILS` on, so visitors get a confirmation and their readiness result.
 6. Zacc reads the three articles before launch.
+7. AI Lab: when the statement analyst works, set its `status`, add its `demo` and `writeup` links in `src/config/lab.ts`, and publish the write-up as an article (topic `ai`).
 
 ## 7. Open questions for Zacc
 

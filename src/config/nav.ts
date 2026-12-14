@@ -10,6 +10,7 @@ export const courses: Course[] = [
   { href: "/work", label: "Work", note: "Case studies" },
   { href: "/services", label: "Services", note: "What you can hire us for" },
   { href: "/ai", label: "AI for business", note: "Agents and automation" },
+  { href: "/lab", label: "AI Lab", note: "Projects we are building" },
   { href: "/writing", label: "Writing", note: "Articles and notes" },
   { href: "/how-we-work", label: "How we work", note: "Phases and handover" },
   { href: "/about", label: "About", note: "The founder" },
