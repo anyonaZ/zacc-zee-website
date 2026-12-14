@@ -1,0 +1,21 @@
+# Hostinger (LiteSpeed/Apache) only. Cloudflare Pages ignores this file.
+# The site builds pages as about.html, work.html, ai/readiness.html (build.format "file"),
+# but links to /about, /work, /ai/readiness. Serve the matching .html for those addresses.
+
+Options -MultiViews
+DirectorySlash Off
+RewriteEngine On
+
+# /about or /about/  ->  about.html  (also /ai -> ai.html even though an ai/ folder exists)
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L]
+
+# Our own 404 page instead of the host's
+ErrorDocument 404 /404.html
+
+# Keep the Inner Pyramid out of search engines (same as public/_headers on Cloudflare)
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/(p/|sanctum)#">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </If>
+</IfModule>
