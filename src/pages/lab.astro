@@ -1,0 +1,133 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { labProjects, statusLabel, writeupParts } from "../config/lab";
+
+const building = labProjects.filter((p) => p.status === "building").length;
+const planned = labProjects.filter((p) => p.status === "planned").length;
+---
+<Base title="AI Lab" description="Five working AI projects for Kenyan fintechs, built in the open: an M-Pesa statement analyst, a compliance copilot, a Swahili and Sheng support agent, a loan application reviewer and an open-source M-Pesa MCP server.">
+  <PageHero ann="AI Lab" title="Working AI for Kenyan fintechs, built in the open" rosetta
+    lead="Five projects, each aimed at a problem every Kenyan payments, lending or savings company knows. For each one we will publish how it was built, the hours it saves, what it costs to run and what went wrong, so you can judge our work before you hire us.">
+    <div class="hero-btns">
+      <a class="cart cart--gold" href="#projects">See the five projects</a>
+      <a class="cart cart--line" href="/start?type=ai">Talk to us about your own</a>
+    </div>
+  </PageHero>
+
+  <section class="section state" aria-labelledby="state-title">
+    <div class="wrap state__inner">
+      <h2 id="state-title" class="ann">Where the lab stands</h2>
+      <p><strong>{building} being built now, {planned} planned.</strong> Nothing on this page is a mock-up. A project gets a live demo and a write-up here only once it works, and the dates are not promised until then.</p>
+    </div>
+  </section>
+
+  <section class="section projects" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-title">The five projects</h2>
+        <p>All five are built on Claude, Anthropic’s AI model, and each one proves a different way of putting it to work.</p>
+      </div>
+      <ol class="projects__list">
+        {labProjects.map((p, i) => (
+          <li class="proj" id={p.id} data-status={p.status}>
+            <div class="proj__side">
+              <span class="proj__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <p class={`proj__status proj__status--${p.status}`}>{statusLabel[p.status]}</p>
+            </div>
+            <div class="proj__body">
+              <h3>{p.name}</h3>
+              <p class="proj__tag">{p.tagline}</p>
+              <div class="proj__cols">
+                <div>
+                  <h4>The problem</h4>
+                  <p>{p.problem}</p>
+                </div>
+                <div>
+                  <h4>What it will do</h4>
+                  <ul>{p.does.map((d) => <li>{d}</li>)}</ul>
+                </div>
+              </div>
+              {p.note && <p class="proj__note">{p.note}</p>}
+              <p class="proj__shows"><span class="ann">What it proves</span> {p.shows.map((s) => <span class="chip">{s}</span>)}</p>
+              {(p.demo || p.writeup) && (
+                <p class="proj__links">
+                  {p.demo && <a href={p.demo}>Try the demo →</a>}
+                  {p.writeup && <a href={p.writeup}>Read the write-up →</a>}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section writeups course" aria-labelledby="writeups-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="writeups-title">Every project comes with an honest write-up</h2>
+        <p>Demos are easy to make look good. The numbers and the mistakes are what tell you whether something will work in your company.</p>
+      </div>
+      <ul class="writeups__grid">
+        {writeupParts.map((w) => <li><h3>{w.t}</h3><p>{w.d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section next" aria-labelledby="next-title">
+    <div class="wrap next__inner">
+      <p class="ann">Your version</p>
+      <h2 id="next-title">Does your team handle statements, compliance questions, support tickets or loan files?</h2>
+      <p>These projects are starting points. We build the version that fits your systems, your data and your rules, starting with one measured pilot.</p>
+      <div class="hero-btns">
+        <a class="cart cart--glow" href="/start?type=ai">Start a project</a>
+        <a class="cart cart--line" href="/ai">How we bring AI into a company</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .state { background: var(--zz-temple-night); padding-block: 40px; }
+  .state__inner { max-width: 860px; }
+  .state h2 { margin: 0 0 10px; }
+  .state p { color: var(--zz-lichen); margin: 0; }
+  .state strong { color: var(--zz-papyrus); }
+  .projects { background: var(--zz-abyss); }
+  .projects__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+  .proj { display: grid; grid-template-columns: 150px 1fr; gap: 28px; padding: 34px 32px; border-radius: var(--radius); background: var(--zz-glass); border: 1px solid rgba(158, 216, 198, 0.14); scroll-margin-top: 100px; }
+  .proj[data-status="building"] { border-color: rgba(184, 240, 222, 0.45); }
+  .proj__n { display: block; font: 700 44px/1 var(--zz-font-heading); color: var(--zz-verdigris); }
+  .proj__status { display: inline-block; margin: 14px 0 0; padding: 5px 12px; border-radius: 999px; font: 600 12px var(--zz-font-heading); letter-spacing: 0.06em; text-transform: uppercase; }
+  .proj__status--building { background: var(--zz-glow); color: var(--zz-temple-night); }
+  .proj__status--planned { border: 1px solid var(--zz-line); color: var(--zz-lichen); }
+  .proj h3 { font-size: clamp(24px, 2.6vw, 30px); color: var(--zz-papyrus); margin: 0 0 6px; }
+  .proj__tag { color: var(--zz-verdigris); font-size: 17px; margin: 0 0 22px; }
+  .proj__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .proj h4 { font: 600 13px var(--zz-font-heading); letter-spacing: 0.12em; text-transform: uppercase; color: var(--zz-lichen); margin: 0 0 10px; }
+  .proj__cols p { color: var(--zz-lichen); font-size: 15.5px; margin: 0; }
+  .proj__cols ul { list-style: none; margin: 0; padding: 0; }
+  .proj__cols li { padding: 8px 0; border-top: 1px solid rgba(158, 216, 198, 0.1); color: var(--zz-papyrus); font-size: 15.5px; line-height: 1.5; }
+  .proj__cols li:first-child { border-top: 0; padding-top: 0; }
+  .proj__note { margin: 22px 0 0; padding: 14px 18px; border-left: 2px solid var(--zz-glow); background: rgba(158, 216, 198, 0.06); border-radius: 0 10px 10px 0; color: var(--zz-papyrus); font-size: 15px; }
+  .proj__shows { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 22px 0 0; }
+  .proj__shows .ann { margin-right: 6px; }
+  .chip { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--zz-line); color: var(--zz-lichen); font-size: 13.5px; }
+  .proj__links { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 20px 0 0; }
+  .proj__links a { color: var(--zz-glow); font-weight: 600; text-decoration: none; }
+  .writeups { background: radial-gradient(700px 300px at 20% 0%, rgba(158, 216, 198, 0.08), transparent 70%), var(--zz-temple-night); }
+  .writeups__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .writeups__grid li { padding: 24px; border-radius: 14px; border-left: 2px solid var(--zz-verdigris); background: var(--zz-glass); }
+  .writeups h3 { font-size: 18px; color: var(--zz-papyrus); margin: 0 0 8px; }
+  .writeups p { color: var(--zz-lichen); font-size: 15px; margin: 0; }
+  .next { background: var(--zz-deep-patina); text-align: center; }
+  .next__inner { max-width: 760px; }
+  .next .ann { color: var(--zz-verdigris); }
+  .next h2 { font-size: clamp(28px, 3.6vw, 42px); color: var(--zz-papyrus); margin: 14px 0 14px; }
+  .next p { color: var(--zz-papyrus); opacity: 0.85; }
+  .next .hero-btns { justify-content: center; }
+  @media (max-width: 1000px) { .writeups__grid { grid-template-columns: 1fr 1fr; } .proj__cols { grid-template-columns: 1fr; gap: 22px; } }
+  @media (max-width: 700px) { .proj { grid-template-columns: 1fr; gap: 10px; padding: 26px 22px; } .proj__side { display: flex; align-items: center; gap: 14px; } .proj__status { margin: 0; } .writeups__grid { grid-template-columns: 1fr; } }
+</style>
