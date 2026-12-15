@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import CallToAction from "../components/CallToAction.astro";
+import NextStop from "../components/NextStop.astro";
 import { contact } from "../config/site";
 
 // FOR ZACC TO CHECK: the founder story below is written from the repositories.
@@ -46,8 +47,8 @@ const principles = [
 ];
 ---
 <Base title="About" description={`ZaccZee Tech is a software company founded by ${founder}. We build apps, payment systems, data tools and AI agents for businesses, in clear phases.`}>
-  <PageHero ann="About" title="A small company that builds carefully" rosetta
-    lead="ZaccZee Tech builds software for businesses: apps and platforms, payment systems, data tools and AI agents. We stay small on purpose, so the person you talk to is the person who builds." />
+  <PageHero ann="About" title="The person you talk to is the person who builds" rosetta
+    lead="ZaccZee Tech is a small software company that builds AI agents, apps, M-Pesa payment systems and data tools for businesses, mostly in Kenya. We stay small on purpose: no account managers, no hand-offs, and you always know who is responsible." />
 
   <section class="section story" aria-labelledby="story-title">
     <div class="wrap story__grid">
@@ -92,6 +93,7 @@ const principles = [
     </div>
   </section>
 
+  <NextStop current="/about" />
   <CallToAction />
 </Base>
 

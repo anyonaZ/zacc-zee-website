@@ -7,13 +7,13 @@ export interface Course {
 
 export const courses: Course[] = [
   { href: "/", label: "Home", note: "The capstone" },
-  { href: "/work", label: "Work", note: "Case studies" },
-  { href: "/services", label: "Services", note: "What you can hire us for" },
-  { href: "/ai", label: "AI for business", note: "Agents and automation" },
-  { href: "/lab", label: "AI Lab", note: "Projects we are building" },
-  { href: "/writing", label: "Writing", note: "Articles and notes" },
-  { href: "/how-we-work", label: "How we work", note: "Phases and handover" },
-  { href: "/about", label: "About", note: "The founder" },
+  { href: "/work", label: "Work", note: "Case studies, in real use" },
+  { href: "/services", label: "Services", note: "What you receive, and how long" },
+  { href: "/ai", label: "AI for business", note: "Agents that save your team hours" },
+  { href: "/lab", label: "AI Lab", note: "AI projects for Kenyan fintechs" },
+  { href: "/writing", label: "Writing", note: "Practical articles" },
+  { href: "/how-we-work", label: "How we work", note: "Five phases; you own everything" },
+  { href: "/about", label: "About", note: "Who builds your system" },
   { href: "/start", label: "Start a project", note: "The entrance" },
 ];
 

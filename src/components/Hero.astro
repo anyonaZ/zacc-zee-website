@@ -8,13 +8,14 @@
   <div class="hero__lamp" data-lamp aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <p class="ann hero__eyebrow">Software · Data · AI — Kenya and beyond</p>
-      <h1 id="hero-title" data-rosetta>We build the systems your business will <em>run on</em>.</h1>
-      <p class="hero__lead">Web and mobile apps, payment platforms and AI agents for companies that plan to grow. Built in clear phases and handed over with everything you need.</p>
+      <p class="ann hero__eyebrow">AI · Apps · M-Pesa payments · Built in Kenya</p>
+      <h1 id="hero-title" data-rosetta>AI and software that take <em>hours of work</em> off your team.</h1>
+      <p class="hero__lead">For Kenyan fintechs and growing businesses: AI agents that read statements, answer customers and draft reports, and the apps and M-Pesa payment systems they plug into. Built in phases you can see, and handed over in your name.</p>
       <div class="hero__ctas">
         <a class="cart cart--glow" href="/start">Start a project</a>
-        <a class="cart cart--line" href="/work">See the work</a>
+        <a class="cart cart--line" href="/work">See what we have built</a>
       </div>
+      <p class="hero__alt"><a href="/ai/readiness">Not sure where AI fits? Take the 3-minute readiness check →</a></p>
     </div>
 
     <figure class="pyr" aria-label="ZaccZee Tech. The Tech you need is with us">
@@ -56,10 +57,10 @@
   </div>
   <div class="wrap hero__proof">
     <span class="ann">Recent work</span>
-    <span>M-Pesa marketplace</span>
-    <span>Field-sales CRM</span>
-    <span>Research AI agents</span>
-    <span>Android research app</span>
+    <a href="/work/i12farm">M-Pesa farm marketplace</a>
+    <a href="/work/field-sales-crm">CRM for a payments company</a>
+    <a href="/work/research-ai-agents">AI agents that run every week</a>
+    <a href="/work/hypolab">Android research app</a>
   </div>
   <p class="hero__descend ann" aria-hidden="true">Descend ↓</p>
 </section>
@@ -88,6 +89,9 @@
   .hero h1 em { font-style: normal; color: var(--zz-glow); text-shadow: 0 0 30px rgba(158, 216, 198, 0.35); }
   .hero__lead { font-size: clamp(17px, 1.4vw, 19px); color: var(--zz-lichen); max-width: 480px; margin: 26px 0 36px; }
   .hero__ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero__alt { margin: 20px 0 0; font-size: 15px; }
+  .hero__alt a { color: var(--zz-verdigris); text-decoration: none; border-bottom: 1px solid rgba(158, 216, 198, 0.3); }
+  .hero__alt a:hover { color: var(--zz-glow); border-color: currentColor; }
 
   .pyr { position: relative; margin: 0; padding: 0 0 120px; }
   .pyr__box { position: relative; aspect-ratio: 820 / 522; }
@@ -110,6 +114,8 @@
 
   .hero__proof { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 8px; font: 600 13.5px var(--zz-font-body); color: var(--zz-papyrus); }
   .hero__proof .ann { color: rgba(169, 184, 180, 0.7); }
+  .hero__proof a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(158, 216, 198, 0.2); }
+  .hero__proof a:hover { color: var(--zz-glow); border-color: currentColor; }
   .hero__descend { position: absolute; left: var(--gutter); bottom: 22px; }
 
   @media (max-width: 960px) {

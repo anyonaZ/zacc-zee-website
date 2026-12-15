@@ -17,7 +17,7 @@ export const site = {
   name: "ZaccZee Tech",
   tagline: "The Tech you need is with us",
   description:
-    "ZaccZee Tech builds web and mobile apps, payment platforms and AI agents for businesses in Kenya and beyond, in clear phases.",
+    "ZaccZee Tech builds AI agents, web and mobile apps and M-Pesa payment systems for Kenyan fintechs and growing businesses, in clear phases you can see.",
 };
 
 export const contact = {

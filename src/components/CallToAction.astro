@@ -4,12 +4,13 @@ import { contact } from "../config/site";
 <section class="section cta course" aria-labelledby="cta-title">
   <div class="wrap cta__inner">
     <p class="ann">The entrance</p>
-    <h2 id="cta-title">Have something in mind?</h2>
-    <p class="cta__lead">Tell us about it in four short steps, or send a WhatsApp message. You will hear back within one working day.</p>
+    <h2 id="cta-title">Tell us what you want to build or fix</h2>
+    <p class="cta__lead">Four short steps, about five minutes, or one WhatsApp message. You will hear back within one working day with our honest view and a suggested first step.</p>
     <div class="cta__btns">
       <a class="cart cart--gold" href="/start">Start a project</a>
       {contact.whatsappUrl && <a class="cart cart--line" href={contact.whatsappUrl} rel="noopener">Message on WhatsApp</a>}
     </div>
+    <p class="cta__alt">Not ready to talk? <a href="/estimate">Get a rough timeline</a> or <a href="/ai/readiness">check your AI readiness</a> first.</p>
   </div>
 </section>
 
@@ -20,4 +21,7 @@ import { contact } from "../config/site";
   .cta h2 { font-size: clamp(32px, 4.4vw, 52px); color: var(--zz-papyrus); margin: 14px 0 16px; }
   .cta__lead { color: var(--zz-lichen); font-size: 18px; margin: 0 auto 32px; max-width: 540px; }
   .cta__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .cta__alt { margin: 26px 0 0; color: var(--zz-lichen); font-size: 15px; }
+  .cta__alt a { color: var(--zz-verdigris); }
+  .cta__alt a:hover { color: var(--zz-glow); }
 </style>

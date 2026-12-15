@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
+import NextStop from "../components/NextStop.astro";
 import { labProjects, statusLabel, writeupParts } from "../config/lab";
 
 const building = labProjects.filter((p) => p.status === "building").length;
@@ -86,6 +87,8 @@ const planned = labProjects.filter((p) => p.status === "planned").length;
       </div>
     </div>
   </section>
+
+  <NextStop current="/lab" />
 </Base>
 
 <style>

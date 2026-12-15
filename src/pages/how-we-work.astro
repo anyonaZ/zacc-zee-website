@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import CallToAction from "../components/CallToAction.astro";
+import NextStop from "../components/NextStop.astro";
 
 // The first letters of these titles spell a word that opens the Inner Pyramid when typed anywhere
 // on the site (the threshold "the scroll"). Rename them only together with `words.scroll` in the
@@ -99,6 +100,7 @@ const habits = [
     </div>
   </section>
 
+  <NextStop current="/how-we-work" />
   <CallToAction />
 </Base>
 

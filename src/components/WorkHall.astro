@@ -3,13 +3,14 @@
 import { getCollection } from "astro:content";
 import Stela from "./Stela.astro";
 
-const records = (await getCollection("work", (e) => e.data.featured)).sort((a, b) => a.data.order - b.data.order);
+const all = await getCollection("work");
+const records = all.filter((e) => e.data.featured).sort((a, b) => a.data.order - b.data.order);
 ---
 <section class="section hall" aria-labelledby="hall-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="hall-title">Selected work</h2>
-      <p>Real systems, in production or pilot. Each case study shows the problem, what we built and how.</p>
+      <h2 id="hall-title">Real systems, in real use</h2>
+      <p>Not mock-ups. Each case study shows the problem, what we built, how, and where it stands today.</p>
     </div>
     <ul class="hall__row" data-hall>
       {records.map((r) => (
@@ -17,7 +18,7 @@ const records = (await getCollection("work", (e) => e.data.featured)).sort((a, b
           image={r.data.card ?? r.data.hero} wide={!r.data.card && Boolean(r.data.hero)} diagram={r.data.diagram} />
       ))}
     </ul>
-    <p class="hall__more"><a class="cart cart--line cart--small" href="/work">See all the work</a></p>
+    <p class="hall__more"><a class="cart cart--line cart--small" href="/work">See all {all.length} case studies</a></p>
   </div>
 </section>
 
