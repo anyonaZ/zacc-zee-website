@@ -44,9 +44,10 @@ const isCurrent = (href: string) => current === href || current.startsWith(`${hr
   .top__logo { height: 30px; width: auto; }
   .top__logo--light { display: none; } /* shown on papyrus in Daylight mode (daylight.css) */
   .top__nav { margin-left: auto; display: flex; gap: 28px; font-size: 14.5px; }
-  .top__nav a { color: var(--zz-lichen); text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; }
+  .top__nav a { color: var(--zz-lichen); text-decoration: none; white-space: nowrap; padding: 6px 0; border-bottom: 1px solid transparent; }
   .top__nav a:hover { color: var(--zz-glow); }
   .top__nav a[aria-current="page"] { color: var(--zz-glow); border-bottom-color: rgba(184, 240, 222, 0.5); }
+  @media (max-width: 1240px) { .top__nav { gap: 18px; font-size: 14px; } }
   @media (max-width: 960px) {
     .top__inner { height: 68px; padding-right: var(--gutter); }
     .top__nav, .top__cta { display: none; }
